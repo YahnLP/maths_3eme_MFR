@@ -124588,6 +124588,36 @@ const handleTelemetryModalOptOut = () => {
   (0,log/* default */.A)('User opted out of telemetry');
 };
 
+// MODIFICATION du 4 décembre 2026 (Parcours maths 3e MFR, Formaxion Landes) par rapport à scratch-gui 5.3.0 :
+// (1) charge un exercice .sb3 du dossier sb3/ avec ?sb3=nom ; (2) affiche un lien vers le code source (AGPL-3.0, article 13).
+const SOURCE_URL = 'https://github.com/YahnLP/maths_3eme_MFR/tree/main/scratch/source';
+const addSourceLink = () => {
+  const a = document.createElement('a');
+  a.href = SOURCE_URL;
+  a.target = '_blank';
+  a.rel = 'noopener';
+  a.textContent = 'Code source de cet éditeur (AGPL-3.0)';
+  a.style.cssText = 'position:fixed;right:6px;bottom:2px;z-index:9999;font:11px sans-serif;background:#fff;color:#2447c9;padding:1px 6px;border-radius:4px;opacity:.85';
+  document.body.appendChild(a);
+};
+const onVmInit = vm => {
+  window.vm = vm;
+  addSourceLink();
+  const m = window.location.search.match(/[?&]sb3=([a-z0-9_-]+)/i);
+  if (!m) return;
+  let tries = 0;
+  const timer = setInterval(() => {
+    tries++;
+    if (tries > 60) clearInterval(timer);
+    if (vm.runtime.targets.length > 0) {
+      clearInterval(timer);
+      setTimeout(() => {
+        fetch("sb3/".concat(m[1], ".sb3")).then(r => r.arrayBuffer()).then(b => vm.loadProject(b));
+      }, 1500);
+    }
+  }, 500);
+};
+
 /*
  * Render the GUI playground. This is a separate function because importing anything
  * that instantiates the VM causes unsupported browsers to crash
@@ -124634,6 +124664,7 @@ const handleTelemetryModalOptOut = () => {
     canEditTitle: true,
     backpackVisible: true,
     showComingSoon: true,
+    onVmInit: onVmInit,
     backpackHost: backpackHost,
     canSave: false,
     onClickLogo: onClickLogo

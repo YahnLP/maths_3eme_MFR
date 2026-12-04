@@ -8,4 +8,4 @@ Adresse : https://yahnlp.github.io/maths_3eme_MFR/ (à ne pas changer pendant la
 
 ## Scratch
 
-Le dossier `scratch/` contient une copie de l’éditeur Scratch 3 (AGPL-3.0), ouverte depuis la séquence « Programmer ». Voir `scratch/LISEZMOI.txt`.
+Le dossier `scratch/` contient une copie modifiée de l’éditeur Scratch 3 (AGPL-3.0), utilisée par l’atelier de la séquence « Programmer ». Voir `LICENCES.md` et `scratch/LISEZMOI.txt`.

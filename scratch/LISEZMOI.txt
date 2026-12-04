@@ -1,4 +1,16 @@
-Copie de l'éditeur Scratch 3 (scratch-gui 5.3.0) hébergée avec ce parcours.
-Code source : https://github.com/scratchfoundation/scratch-gui (licence AGPL-3.0, voir LICENSE).
-Scratch est un projet de la Fondation Scratch (https://scratch.mit.edu). Cette copie n'est pas officielle.
-Compilée sans modification du code, avec un fichier micro:bit vide (extension micro:bit non disponible).
+ÉDITEUR SCRATCH HÉBERGÉ AVEC LE PARCOURS « MATHS 3e MFR »
+
+Ce dossier contient une copie MODIFIÉE de l'éditeur Scratch 3 (scratch-gui 5.3.0, commit dae2a97a5bb0cd8a7513fafd60f9e7488f2a89a4),
+publiée par Formaxion Landes (parcours maths 3e MFR) sous licence GNU Affero General Public License v3 (AGPL-3.0). Voir LICENSE.
+
+- Auteur d'origine : Scratch Foundation / MIT — https://github.com/scratchfoundation/scratch-gui
+- Cette copie n'est ni officielle, ni approuvée, ni parrainée par la Scratch Foundation, le MIT ou l'équipe Scratch.
+- MODIFICATIONS (4 décembre 2026) : voir source/modifications.patch. Elles se limitent à :
+  1. le chargement d'un exercice de départ (.sb3 du dossier sb3/) avec l'adresse ?sb3=exN ;
+  2. un lien « Code source de cet éditeur » affiché en bas à droite.
+- CODE SOURCE COMPLET et instructions de compilation : dossier source/ (README-SOURCE.md et archive .tar.gz).
+- Licences des composants tiers : THIRD-PARTY-LICENSES.txt.
+- Marques : « Scratch », le logo et le Chat Scratch sont des marques du MIT (voir TRADEMARK). Elles figurent ici seulement parce qu'elles
+  font partie de l'éditeur d'origine, que l'on utilise pour apprendre la programmation.
+- Les exercices sb3/ex1.sb3 à ex6.sb3 ont été créés pour ce parcours (script source/sb3gen.py). Ils utilisent le Chat Scratch d'origine.
+- Compilé avec un fichier micro:bit vide : l'extension micro:bit ne fonctionne pas.

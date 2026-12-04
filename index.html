@@ -5693,10 +5693,97 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     svg += '<text class="svgtxt" x="' + (g + M.goal[0] * c + c / 2) + '" y="' + (g + M.goal[1] * c + c / 2 + 8) + '" text-anchor="middle" font-size="26">★</text><circle class="seg on" cx="' + (g + r.x * c + c / 2) + '" cy="' + (g + r.y * c + c / 2) + '" r="12"/><text class="svgtxt on" x="' + (g + r.x * c + c / 2) + '" y="' + (g + r.y * c + c / 2 + 5) + '" text-anchor="middle">' + ['→', '↓', '←', '↑'][r.d] + '</text>';
     svg += '<text class="svgtxt sm" x="' + (g + c / 2) + '" y="' + (g + PG.n * c + 16) + '" text-anchor="middle">départ</text></svg>';
     var msg = '<p style="margin:0" aria-live="polite">' + (r.bad ? '<strong>' + r.bad + '</strong>' : ok ? '<strong>Bravo : le défi est réussi avec ' + w.prog.length + ' blocs !</strong>' : 'Défi : ' + M.t + '. <span class="muted">Indice : ' + M.hint + '</span>') + '</p>';
-    var sc = '<section class="card"><h3 style="margin:0">Le vrai Scratch</h3><p style="margin:0">Tu peux aussi programmer avec Scratch, l’éditeur de blocs utilisé en classe. Il s’ouvre dans un nouvel onglet, en français, sans compte. Idées : dessiner un carré avec une boucle, faire compter un score, faire parler le lutin quand on clique.</p><p style="margin:0"><a class="btn small" href="scratch/index.html?locale=fr" target="_blank" rel="noopener">Ouvrir Scratch (nouvel onglet)</a></p><p class="small muted" style="margin:0">Pense à enregistrer ton projet avec Fichier, puis Sauvegarder sur votre ordinateur.</p></section>';
+    var sc = '<section class="card"><h3 style="margin:0">Atelier Scratch : ' + atCount() + ' exercice' + (atCount() > 1 ? 's' : '') + ' réussi' + (atCount() > 1 ? 's' : '') + ' sur ' + AT.length + '</h3><p style="margin:0">Six exercices progressifs avec le vrai Scratch : l’énoncé et les étapes sont affichés à côté de l’éditeur, et un bouton vérifie ton programme. Fais-les dans l’ordre, de préférence sur ordinateur ou tablette.</p><p style="margin:0"><button type="button" class="btn small" data-act="atelier-open" data-n="' + Math.min(atCount(), AT.length - 1) + '">' + (atCount() ? 'Continuer l’atelier' : 'Ouvrir l’atelier') + '</button> <a class="btn quiet small" href="scratch/index.html?locale=fr" target="_blank" rel="noopener">Scratch libre (nouvel onglet)</a></p></section>';
     var ev = '<section class="card"><h3 style="margin:0">Événement et variable</h3><p style="margin:0">Quand on <strong>appuie sur espace</strong> : score ← score + 5, puis si score &gt; 10 alors vies ← vies + 1 (une seule fois).</p><p style="margin:0" aria-live="polite">Score : <strong>' + w.score + '</strong> · Vies : <strong>' + w.vies + '</strong></p><p style="margin:0"><button type="button" class="btn small" data-act="prog-key">Appuyer sur espace</button> <button type="button" class="btn quiet small" data-act="prog-reset">Remettre à zéro</button></p></section>';
     return tabs + msg + '<div class="row" style="flex-wrap:wrap;gap:6px">' + pal + '</div>' + '<div class="row" style="flex-wrap:wrap;align-items:flex-start;gap:12px"><div style="flex:1 1 140px"><ol style="list-style:none;padding:0;margin:0">' + lines + '</ol><p style="margin:4px 0">' + del + '</p></div><div style="flex:1 1 220px;max-width:320px">' + svg + '</div></div>' + ev + sc;
   }
+  /* ---------- Atelier Scratch : énoncé, étapes guidées, vérification, avec le vrai Scratch dans un cadre ---------- */
+  var AT = [
+    { t: 'Un premier programme', c: 'Instructions exécutées dans l’ordre', start: [0, 0, 90],
+      en: 'Le chat doit avancer jusqu’à la position x = 100, puis dire « Bonjour » pendant 2 secondes.',
+      st: ['Clique sur le drapeau vert : le chat avance de 10 pas. Regarde sa position x sous la scène.', 'Change le nombre du bloc « avancer de 10 pas » pour que le chat arrive à x = 100.', 'Ajoute le bloc « dire Bonjour pendant 2 secondes » (catégorie Apparence) sous le bloc « avancer ».', 'Clique sur « Vérifier mon programme ».'],
+      ind: 'Il y a déjà 10 pas dans le programme. Il en faut 100 en tout : change le 10 en 100 (ou ajoute un deuxième bloc avancer de 90).',
+      sol: 'quand drapeau vert cliqué → avancer de 100 pas → dire « Bonjour » pendant 2 secondes.' },
+    { t: 'Une boucle pour dessiner un carré', c: 'Boucle « répéter »', start: [-60, -60, 90],
+      en: 'Le programme dessine un seul côté. Utilise une boucle pour dessiner un carré complet de côté 50, et revenir au point de départ.',
+      st: ['Clique sur le drapeau vert : le chat trace un seul côté.', 'Prends le bloc « répéter 10 fois » (catégorie Contrôle). Glisse-le juste sous « stylo en position d’écriture » : il entoure les blocs situés en dessous.', 'Change le 10 en 4 : un carré a 4 côtés.', 'Clique sur « Vérifier mon programme ».'],
+      ind: 'Dans la boucle, il doit y avoir « avancer de 50 pas » et « tourner de 90 degrés ». Le chat répète ces deux blocs 4 fois.',
+      sol: 'quand drapeau vert → effacer tout → stylo en position d’écriture → répéter 4 fois [ avancer de 50 pas ; tourner ↻ de 90 degrés ].' },
+    { t: 'Triangle et hexagone', c: 'Boucle et angles : 360 ÷ nombre de côtés', start: [-30, -40, 90],
+      en: 'Le programme dessine un carré. Modifie-le pour dessiner d’abord un triangle équilatéral, puis un hexagone (6 côtés).',
+      st: ['Lance le programme : 4 côtés et un angle de 90°. Remarque : 4 × 90 = 360.', 'Pour un triangle : 3 côtés. Calcule l’angle : 360 ÷ 3. Change les deux nombres du programme et lance-le.', 'Pour un hexagone : 6 côtés. Calcule l’angle : 360 ÷ 6. Essaie.', 'Laisse ton programme sur l’une des deux figures et clique sur « Vérifier mon programme ».'],
+      ind: 'Triangle : répéter 3 fois, tourner de 120 degrés. Hexagone : répéter 6 fois, tourner de 60 degrés.',
+      sol: 'Triangle : répéter 3 fois [ avancer de 60 ; tourner de 120 ]. Hexagone : répéter 6 fois [ avancer de 60 ; tourner de 60 ].' },
+    { t: 'Un score avec événement et condition', c: 'Variable, événement, condition « si »', start: [0, 0, 90],
+      en: 'Quand on appuie sur la touche espace, le score augmente de 5. Quand le score dépasse 10, le chat doit dire « Gagné ! ».',
+      st: ['Va dans Variables et coche la case devant « score » pour l’afficher sur la scène. Lance le drapeau vert, puis appuie plusieurs fois sur la touche espace.', 'Sous « ajouter 5 à score », ajoute un bloc « si … alors » (Contrôle).', 'Dans la condition, mets « … > … » (Opérateurs), puis le bloc « score » (Variables) à gauche et 10 à droite.', 'Dans le « si », ajoute « dire Gagné ! » (Apparence). Teste, puis clique sur « Vérifier mon programme ».'],
+      ind: 'La condition est : score > 10. Le bloc « dire Gagné ! » doit être à l’intérieur du « si ».',
+      sol: 'quand espace pressé → ajouter 5 à score → si score > 10 alors dire « Gagné ! ».' },
+    { t: 'Deux scripts en parallèle', c: 'Scripts qui s’exécutent en même temps', start: [-40, -80, 90],
+      en: 'Le chat dessine un cercle. Ajoute un deuxième script pour qu’il dise « Je dessine un cercle ! » pendant qu’il dessine.',
+      st: ['Lance le programme et regarde le cercle se dessiner.', 'Prends un nouveau bloc « quand drapeau vert cliqué » (Événements) et pose-le à côté, sans le coller au premier script.', 'Colle dessous le bloc « dire Je dessine un cercle ! pendant 2 secondes ». Mets ce texte.', 'Lance le drapeau vert : les deux scripts démarrent en même temps. Clique sur « Vérifier mon programme ».'],
+      ind: 'Il doit y avoir deux blocs « quand drapeau vert cliqué » : un pour le cercle, un pour le message.',
+      sol: 'Script 1 : le cercle (répéter 36 fois [avancer de 10 ; tourner de 10]). Script 2 : quand drapeau vert cliqué → dire « Je dessine un cercle ! » pendant 2 secondes.' },
+    { t: 'Décomposer : dessiner une maison', c: 'Sous-problèmes, tester, corriger', start: [-30, -70, 90],
+      en: 'Dessine une maison : un carré pour les murs, puis un triangle équilatéral pour le toit, posé sur le carré.',
+      st: ['Sous-problème 1 : le carré. Il est déjà dans le programme. Lance-le : le chat revient en bas à gauche, tourné vers la droite.', 'Sous-problème 2 : aller en haut à gauche du carré. Ajoute : tourner ↺ de 90, avancer de 60, tourner ↻ de 90.', 'Sous-problème 3 : le toit. Ajoute : tourner ↺ de 60, puis répéter 3 fois [ avancer de 60 ; tourner ↻ de 120 ].', 'Teste. Si le toit n’est pas bien placé, corrige l’angle, puis clique sur « Vérifier mon programme ».'],
+      ind: 'Le programme final contient deux boucles : répéter 4 fois pour le carré et répéter 3 fois pour le toit.',
+      sol: 'Carré (répéter 4 fois [avancer 60 ; tourner ↺ 90]), puis tourner ↺ 90, avancer 60, tourner ↻ 90, tourner ↺ 60, puis répéter 3 fois [avancer 60 ; tourner ↻ 120].' }
+  ];
+  var ATS = { n: 0, el: null, back: null };
+  function atDone(i) { return !!(S.atelier && S.atelier['ex' + (i + 1)]); }
+  function atCount() { var k = 0; AT.forEach(function (x, i) { if (atDone(i)) k++; }); return k; }
+  function atFrameWin() { var f = document.getElementById('at-frame'); try { return f && f.contentWindow && f.contentWindow.vm ? f.contentWindow : null; } catch (e) { return null; } }
+  function atBlocks(vm) { var t = vm.runtime.targets.filter(function (x) { return !x.isStage; })[0]; return { t: t, all: Object.keys(t.blocks._blocks).map(function (k) { return t.blocks._blocks[k]; }), by: t.blocks._blocks }; }
+  function atNum(B, blk, inp) { var i = blk.inputs && blk.inputs[inp]; if (!i) return NaN; var sh = B.by[i.shadow || i.block]; if (!sh) return NaN; var f = sh.fields && (sh.fields.NUM || sh.fields.TEXT); return f ? parseFloat(f.value) : NaN; }
+  function atRun(vm, st) {
+    return new Promise(function (res) {
+      var B = atBlocks(vm); vm.runtime.stopAll(); B.t.setXY(st[0], st[1]); B.t.setDirection(st[2]);
+      vm.greenFlag(); var n = 0, h = setInterval(function () { n++; if (!vm.runtime.threads.length || n > 40) { clearInterval(h); res(); } }, 200);
+    });
+  }
+  function atCheck(i) {
+    var w = atFrameWin(); if (!w) return Promise.resolve({ ok: false, msg: 'Scratch n’est pas encore prêt. Attends que l’éditeur soit affiché, puis réessaie.' });
+    var vm = w.vm, B = atBlocks(vm), has = function (op) { return B.all.some(function (b) { return b.opcode === op; }); }, say = has('looks_say') || has('looks_sayforsecs');
+    var reps = B.all.filter(function (b) { return b.opcode === 'control_repeat'; }), near = function (a, b) { return Math.abs(a - b) < 1; }, st = AT[i].start;
+    var turn = function () { var a = B.all.filter(function (b) { return b.opcode === 'motion_turnright' || b.opcode === 'motion_turnleft'; })[0]; return a ? atNum(B, a, 'DEGREES') : NaN; };
+    if (i === 0) return atRun(vm, st).then(function () { var x = B.t.x; if (!near(x, 100)) return { ok: false, msg: 'Le chat est arrivé en x = ' + Math.round(x) + ', mais il doit arriver en x = 100. Regarde le nombre de pas.' }; if (!say) return { ok: false, msg: 'Le chat arrive bien en x = 100. Il manque le bloc « dire Bonjour pendant 2 secondes ».' }; return { ok: true, msg: 'Bravo : le chat avance de 100 pas puis dit Bonjour.' }; });
+    if (i === 1) { if (!reps.length) return Promise.resolve({ ok: false, msg: 'Il manque la boucle « répéter » (catégorie Contrôle).' }); return atRun(vm, st).then(function () { var n = atNum(B, reps[0], 'TIMES'); if (n !== 4) return { ok: false, msg: 'Ta boucle répète ' + n + ' fois. Un carré a 4 côtés.' }; if (!near(B.t.x, st[0]) || !near(B.t.y, st[1])) return { ok: false, msg: 'Le chat ne revient pas à son point de départ. Les blocs « avancer » et « tourner » sont-ils tous les deux dans la boucle ?' }; return { ok: true, msg: 'Bravo : une boucle de 4 tours dessine le carré.' }; }); }
+    if (i === 2) { if (!reps.length) return Promise.resolve({ ok: false, msg: 'Garde la boucle « répéter ».' }); var n3 = atNum(B, reps[0], 'TIMES'), a3 = turn(); return atRun(vm, st).then(function () { if (n3 === 4 && a3 === 90) return { ok: false, msg: 'C’est encore le carré. Change le nombre de répétitions et l’angle.' }; if (n3 * a3 !== 360) return { ok: false, msg: n3 + ' × ' + a3 + ' = ' + (n3 * a3) + '. Pour fermer la figure, il faut 360. Angle = 360 ÷ ' + n3 + '.' }; if (!near(B.t.x, st[0]) || !near(B.t.y, st[1])) return { ok: false, msg: 'Le chat ne revient pas au départ. Vérifie que « avancer » et « tourner » sont dans la boucle.' }; return { ok: true, msg: 'Bravo : ' + n3 + ' côtés, angle de ' + a3 + '° (360 ÷ ' + n3 + '). ' + (n3 === 3 ? 'Essaie maintenant l’hexagone.' : n3 === 6 ? 'Tu as dessiné l’hexagone.' : 'Une autre figure régulière !') }; }); }
+    if (i === 3) { if (!has('control_if') || !has('operator_gt')) return Promise.resolve({ ok: false, msg: 'Il manque le bloc « si … alors » avec la condition « … > … ».' }); if (!say) return Promise.resolve({ ok: false, msg: 'Ajoute « dire Gagné ! » à l’intérieur du « si ».' }); return atRun(vm, st).then(function () {
+        var keys = [0, 1, 2], p = Promise.resolve(); keys.forEach(function () { p = p.then(function () { vm.postIOData('keyboard', { key: ' ', isDown: true }); return new Promise(function (r) { setTimeout(function () { vm.postIOData('keyboard', { key: ' ', isDown: false }); setTimeout(r, 250); }, 120); }); }); });
+        return p.then(function () { var v = Object.keys(B.t.variables).map(function (k) { return B.t.variables[k]; }).filter(function (x) { return x.name === 'score'; })[0]; var sc = v ? +v.value : NaN; return sc === 15 ? { ok: true, msg: 'Bravo : après 3 appuis, le score est 15 et la condition score > 10 est vraie.' } : { ok: false, msg: 'Après 3 appuis sur espace, le score devrait valoir 15 (il vaut ' + sc + '). Vérifie « ajouter 5 à score ».' }; });
+      }); }
+    if (i === 4) { var hats = B.all.filter(function (b) { return b.opcode === 'event_whenflagclicked'; }).length; if (hats < 2) return Promise.resolve({ ok: false, msg: 'Il faut deux blocs « quand drapeau vert cliqué » : un pour le cercle, un pour le message (tu en as ' + hats + ').' }); if (!say) return Promise.resolve({ ok: false, msg: 'Le deuxième script doit contenir un bloc « dire … ».' }); if (!reps.length) return Promise.resolve({ ok: false, msg: 'Garde le premier script (la boucle qui dessine le cercle).' }); return Promise.resolve({ ok: true, msg: 'Bravo : les deux scripts démarrent en même temps avec le drapeau vert.' }); }
+    var r4 = reps.some(function (b) { return atNum(B, b, 'TIMES') === 4; }), r3 = reps.some(function (b) { return atNum(B, b, 'TIMES') === 3; });
+    if (!r4) return Promise.resolve({ ok: false, msg: 'Garde la boucle du carré : répéter 4 fois.' });
+    if (!r3) return Promise.resolve({ ok: false, msg: 'Il manque la boucle du toit : répéter 3 fois [avancer ; tourner de 120].' });
+    return Promise.resolve({ ok: true, msg: 'Bravo : un carré (4 côtés) et un triangle (3 côtés) forment la maison. Regarde le dessin pour vérifier le toit.' });
+  }
+  function atRender() {
+    var i = ATS.n, x = AT[i], el = ATS.el;
+    el.querySelector('#at-tabs').innerHTML = AT.map(function (a, k) { return '<button type="button" class="btn ' + (k === i ? '' : 'alt ') + 'small" data-at="tab" data-i="' + k + '" aria-pressed="' + (k === i) + '" aria-label="Exercice ' + (k + 1) + (atDone(k) ? ', réussi' : '') + '">' + (k + 1) + (atDone(k) ? ' ✓' : '') + '</button>'; }).join(' ');
+    el.querySelector('#at-body').innerHTML = '<h2 style="margin:0;font-size:1.1rem">Exercice ' + (i + 1) + ' : ' + esc(x.t) + '</h2><p class="small muted" style="margin:0">Notion : ' + esc(x.c) + '</p><p style="margin:.4rem 0"><strong>À faire :</strong> ' + esc(x.en) + '</p><ol style="margin:0;padding-left:1.2rem">' + x.st.map(function (s) { return '<li style="margin:.25rem 0">' + esc(s) + '</li>'; }).join('') + '</ol><p style="margin:.6rem 0"><button type="button" class="btn" data-at="check">Vérifier mon programme</button></p><p id="at-msg" aria-live="polite" style="margin:0">' + (ATS.msg ? '<strong>' + esc(ATS.msg) + '</strong>' : '') + '</p><details style="margin-top:.5rem"><summary>Un indice</summary><p>' + esc(x.ind) + '</p></details><details><summary>Voir la solution</summary><p>' + esc(x.sol) + '</p></details><p class="small muted" style="margin-top:.6rem">Pense à sauvegarder ton travail : Fichier, puis « Sauvegarder sur votre ordinateur ».</p><p class="small muted">Éditeur Scratch de la Scratch Foundation (MIT), copie modifiée et non officielle, sous licence AGPL-3.0. <a href="scratch/LISEZMOI.txt" target="_blank" rel="noopener">Licence et modifications</a> · <a href="scratch/source/README-SOURCE.md" target="_blank" rel="noopener">Code source</a></p>';
+    var f = el.querySelector('#at-frame'); if (ATS.loaded !== i) { f.src = 'scratch/index.html?locale=fr&sb3=ex' + (i + 1); ATS.loaded = i; }
+  }
+  function atOpen(n) {
+    if (!ATS.el) {
+      var d = document.createElement('div'); d.id = 'atelier'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', 'Atelier Scratch');
+      d.style.cssText = 'position:fixed;inset:0;z-index:60;background:var(--paper);color:var(--ink);display:flex;flex-direction:column';
+      d.innerHTML = '<div style="display:flex;gap:.6rem;align-items:center;padding:.5rem .8rem;border-bottom:1px solid var(--line);flex-wrap:wrap"><strong style="flex:1">Atelier Scratch</strong><span id="at-tabs"></span><button type="button" class="btn quiet small" data-at="close">Fermer</button></div><div style="flex:1;display:flex;flex-wrap:wrap;min-height:0"><div id="at-body" style="flex:0 0 340px;max-width:100%;overflow:auto;padding:.8rem;max-height:100%;box-sizing:border-box"></div><iframe id="at-frame" title="Scratch" style="flex:1;min-width:300px;min-height:420px;border:0;background:#fff"></iframe></div>';
+      document.body.appendChild(d); ATS.el = d;
+      d.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-at]'); if (!b) return; var a = b.getAttribute('data-at');
+        if (a === 'close') atClose();
+        else if (a === 'tab') { var k = +b.getAttribute('data-i'); if (k !== ATS.n && !window.confirm('Changer d’exercice ? Le programme en cours sera perdu : sauvegarde-le avant si tu veux le garder.')) return; ATS.n = k; ATS.msg = ''; atRender(); }
+        else if (a === 'check') { ATS.msg = 'Vérification en cours…'; d.querySelector('#at-msg').innerHTML = '<strong>' + ATS.msg + '</strong>'; atCheck(ATS.n).then(function (r) { ATS.msg = r.msg; if (r.ok) { S.atelier = S.atelier || {}; S.atelier['ex' + (ATS.n + 1)] = true; save(); } atRender(); }).catch(function () { ATS.msg = 'La vérification a échoué. Relance l’exercice et réessaie.'; atRender(); }); }
+      });
+      d.addEventListener('keydown', function (e) { if (e.key === 'Escape') atClose(); });
+    }
+    ATS.n = n || 0; ATS.msg = ''; ATS.loaded = -1; ATS.el.style.display = 'flex'; ATS.prev = document.activeElement; atRender();
+    var c = ATS.el.querySelector('[data-at=close]'); if (c) c.focus();
+  }
+  function atClose() { if (!ATS.el) return; ATS.el.style.display = 'none'; ATS.el.querySelector('#at-frame').src = 'about:blank'; ATS.loaded = -1; try { if (ATS.prev) ATS.prev.focus(); } catch (e) { /* rien */ } render(); }
   function extraManip(id) {
     var list = {
       r1: [['Arrondir un nombre', 'Choisis un nombre, puis regarde sur la droite quel entier ou quel dixième est le plus proche.', roundW]],
@@ -6884,6 +6971,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
       case 'w-k': w = ui.w.frac; w.k = Math.max(0, Math.min(w.n, w.k + +d.d)); render(); break;
       case 'w-pq': ui.w.pct.k = (+d.p) / 5; render(); break;
       case 'w-pk': w = ui.w.pct; w.k = Math.max(0, Math.min(20, w.k + +d.d)); render(); break;
+      case 'atelier-open': atOpen(+d.n || 0); break;
       case 'prog-m': w = ui.w.prog; w.m = +d.i; w.prog = []; render(); break;
       case 'prog-add': w = ui.w.prog; if (w.prog.length < 40) w.prog.push(d.t); render(); break;
       case 'prog-del': ui.w.prog.prog.pop(); render(); break;

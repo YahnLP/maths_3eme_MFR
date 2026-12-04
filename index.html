@@ -3025,14 +3025,14 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
   K.vol = function (id, p) {
     var f = p.form, ans, prompt, wr, hints, sol, know = ['Cylindre : ' + R('V=\\pi\\times r^{2}\\times h'), 'Boule : ' + R('V=\\frac{4}{3}\\times\\pi\\times r^{3}'), 'Agrandissement de rapport k : longueurs × k, aires × k², volumes × k³'], kind = 'num', unit = '', seek = 'Un nombre.';
     if (f === 'cyl') {
-      var r = p.r, h = p.h, thing = p.thing || 'un silo cylindrique'; ans = F(r * r * h); unit = '';
-      prompt = 'Un silo cylindrique a un rayon de ' + R(r + '\\unit{m}') + ' et une hauteur de ' + R(h + '\\unit{m}') + '. Son volume vaut ' + R('n\\times\\pi') + ' mètres cubes. Quelle est la valeur de ' + R('n') + ' ?';
-      prompt = prompt.replace('un silo cylindrique', thing);
+      var r = p.r, h = p.h, thing = p.thing || 'un réservoir d’eau cylindrique'; ans = F(r * r * h); unit = '';
+      prompt = 'Un réservoir d’eau cylindrique a un rayon de ' + R(r + '\\unit{m}') + ' et une hauteur de ' + R(h + '\\unit{m}') + '. Son volume vaut ' + R('n\\times\\pi') + ' mètres cubes. Quelle est la valeur de ' + R('n') + ' ?';
+      prompt = prompt.replace('Un réservoir d’eau cylindrique', thing.charAt(0).toUpperCase() + thing.slice(1));
       wr = [{ v: r * h, msg: 'Tu as oublié de mettre le rayon au carré : ' + R('r^{2}=' + r + '\\times' + r) + '.' }, { v: 2 * r * h, msg: 'C’est presque l’aire latérale (2πrh). Le volume utilise ' + R('\\pi r^{2}h') + '.' }, { v: r * r * h * 2, msg: 'Le volume du cylindre n’est pas multiplié par 2 : ' + R('\\pi r^{2}h') + '.' }];
       hints = ['Volume = aire du disque de base × hauteur.', R('r^{2}=' + r + '\\times' + r + '=' + (r * r))]; sol = [R('V=\\pi\\times' + r + '^{2}\\times' + h + '=' + (r * r * h) + '\\pi') + ' m³.'];
     } else if (f === 'cylnum') {
       var r2 = p.r, h2 = p.h; ans = F(Math.round(3.14 * r2 * r2 * h2 * 100) / 100);
-      prompt = 'Une cuve cylindrique a un rayon de ' + R(r2 + '\\unit{m}') + ' et une hauteur de ' + R(h2 + '\\unit{m}') + '. Quel est son volume en mètres cubes ? (prends ' + R('\\pi\\approx3,14') + ')';
+      prompt = 'Une citerne cylindrique de station de lavage a un rayon de ' + R(r2 + '\\unit{m}') + ' et une hauteur de ' + R(h2 + '\\unit{m}') + '. Quel est son volume en mètres cubes ? (prends ' + R('\\pi\\approx3,14') + ')';
       wr = [{ v: Math.round(3.14 * r2 * h2 * 100) / 100, msg: 'Le rayon doit être mis au carré.' }, { v: Math.round(2 * 3.14 * r2 * h2 * 100) / 100, msg: 'Tu as calculé 2πrh (l’aire latérale), pas le volume.' }, { v: Math.round(3.14 * r2 * r2 * 100) / 100, msg: 'Tu as oublié la hauteur : volume = aire de la base × hauteur.' }];
       hints = ['Calcule d’abord l’aire de la base : ' + R('3,14\\times' + r2 + '^{2}') + '.', 'Multiplie ensuite par la hauteur ' + h2 + '.']; sol = [R('V=3,14\\times' + r2 + '^{2}\\times' + h2 + '=' + dec(ans.n / ans.d)) + ' m³.']; unit = 'm³';
     } else if (f === 'ball') {
@@ -3042,17 +3042,17 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
       hints = ['Volume d’une boule : ' + R('\\frac{4}{3}\\times\\pi\\times r^{3}') + '.', R(rb + '^{3}=' + pw(rb, 3))]; sol = [R('V=\\frac{4}{3}\\times\\pi\\times' + rb + '^{3}=\\frac{' + nb + '}{3}\\pi' + (g === 3 ? '=' + (nb / 3) + '\\pi' : '')) + ' cm³.'];
     } else if (f === 'k2') {
       var kk = p.k, A = p.A; ans = F(A * kk * kk);
-      prompt = 'Une parcelle de ' + R(A + '\\text{ m}^{2}') + ' est agrandie en multipliant toutes ses longueurs par ' + R(String(kk)) + '. Quelle est l’aire de la nouvelle parcelle (en m²) ?';
+      prompt = 'Une affiche de ' + R(A + '\\text{ m}^{2}') + ' est agrandie en multipliant toutes ses longueurs par ' + R(String(kk)) + '. Quelle est l’aire de la nouvelle affiche (en m²) ?';
       wr = [{ v: A * kk, msg: 'Les longueurs sont multipliées par ' + kk + ', mais les aires par ' + R(kk + '^{2}=' + (kk * kk)) + '.' }, { v: A * pw(kk, 3), msg: 'Pour les aires, on multiplie par le carré de k (pas le cube : c’est pour les volumes).' }, { v: A + kk, msg: 'On multiplie l’aire, on n’ajoute pas.' }];
       hints = ['Pour les aires, on multiplie par k au carré.', R(kk + '^{2}=' + (kk * kk))]; sol = [R(A + '\\times' + kk + '^{2}=' + A + '\\times' + (kk * kk) + '=' + (A * kk * kk)) + ' m².'];
     } else if (f === 'k3') {
       var k3 = p.k, V = p.V, kfr = new Fr(1, k3); ans = F(V / pw(k3, 3));
-      prompt = 'Un modèle réduit est construit en divisant toutes les longueurs par ' + R(String(k3)) + '. Le volume de l’objet réel est ' + R(V + '\\text{ cm}^{3}') + '. Quel est le volume du modèle réduit (en cm³) ?';
+      prompt = 'Une maquette est construite en divisant toutes les longueurs par ' + R(String(k3)) + '. Le volume de l’objet réel est ' + R(V + '\\text{ cm}^{3}') + '. Quel est le volume de la maquette (en cm³) ?';
       wr = [{ v: V / k3, msg: 'Les longueurs sont divisées par ' + k3 + ', mais les volumes sont divisés par ' + R(k3 + '^{3}=' + pw(k3, 3)) + '.' }, { v: V / (k3 * k3), msg: 'Pour un volume, on utilise le cube de ' + k3 + ' (le carré, c’est pour les aires).' }, { v: V * pw(k3, 3), msg: 'C’est une réduction : le volume diminue.' }];
       hints = ['Pour un volume, on divise par ' + R(k3 + '^{3}') + '.', R(k3 + '^{3}=' + pw(k3, 3))]; sol = [R(V + '\\div' + k3 + '^{3}=' + V + '\\div' + pw(k3, 3) + '=' + dec(ans.n / ans.d)) + ' cm³.'];
     } else {
       var l1 = p.l1, l2 = p.l2; var kr = new Fr(l2, l1); ans = kr;
-      prompt = 'Un plan est agrandi : un segment de ' + R(l1 + '\\unit{cm}') + ' devient un segment de ' + R(l2 + '\\unit{cm}') + '. Quel est le rapport d’agrandissement k ?';
+      prompt = 'Un plan de salon de coiffure est agrandi : un segment de ' + R(l1 + '\\unit{cm}') + ' devient un segment de ' + R(l2 + '\\unit{cm}') + '. Quel est le rapport d’agrandissement k ?';
       wr = [{ v: l2 - l1, msg: 'Le rapport se calcule par une division, pas par une soustraction.' }, { v: new Fr(l1, l2), msg: 'Tu as divisé dans le mauvais sens : nouveau ÷ ancien.' }, { v: l2 * l1, msg: 'On divise la nouvelle longueur par l’ancienne.' }];
       hints = ['k = nouvelle longueur ÷ ancienne longueur.', R(l2 + '\\div' + l1)]; sol = [R('k=' + l2 + '\\div' + l1 + '=' + dec(l2 / l1)) + '.'];
       kind = (ans.d === 1) ? 'num' : 'num';
@@ -3079,14 +3079,14 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
       intro: 'On simplifie une fraction avec le même nombre en haut et en bas. L’inverse d’un nombre est celui qui, multiplié par lui, donne 1. Diviser, c’est multiplier par l’inverse.',
       synth: ['Une fraction irréductible ne peut plus se simplifier : je divise le haut et le bas par leur plus grand diviseur commun.', 'L’inverse de a/b est b/a (a et b non nuls).', 'Diviser par une fraction, c’est multiplier par son inverse.', 'Moins fois moins donne plus. Pour additionner, je mets au même dénominateur.'] },
     { id: 's18', mod: 4, titre: 'Volumes : cylindre et boule, agrandissements et réductions', court: 'Volumes', skills: ['V1'], widget: 'vol',
-      intro: 'On calcule le volume d’un cylindre (silo, cuve, rouleau) et d’une boule. Quand on agrandit une figure, les longueurs, les aires et les volumes ne changent pas de la même façon.',
+      intro: 'On calcule le volume d’un cylindre (citerne, boîte de conserve, cylindre de moteur) et d’une boule. Quand on agrandit une figure, les longueurs, les aires et les volumes ne changent pas de la même façon.',
       synth: ['Cylindre : V = π × r² × h (aire du disque de base × hauteur).', 'Boule : V = 4/3 × π × r³.', 'Agrandissement ou réduction de rapport k : longueurs × k, aires × k², volumes × k³.', 'Je garde les mêmes unités du début à la fin.'] }
   );
 
   /* ---------- Dialogues ---------- */
   var S = function (q, good, bad, explain) { return { q: q, choices: [{ t: good, ok: true }].concat(bad.map(function (b) { return { t: b[0], relance: b[1] }; })), explain: explain }; };
   E.DIALOGUES.s16 = {
-    probleme: 'Un grain de blé pèse environ ' + R('0,00005\\unit{kg}') + '. Comment écrire ce nombre simplement, sans compter tous les zéros ?',
+    probleme: 'Un cheveu a un diamètre d’environ ' + R('0,00005\\unit{m}') + '. Comment écrire ce nombre simplement, sans compter tous les zéros ?',
     steps: [
       S('De combien de rangs faut-il décaler la virgule vers la droite pour obtenir ' + R('5') + ' ?', R('5') + ' rangs', [[R('4') + ' rangs', 'Compte les zéros avant le 5, plus le 5 lui-même : le 5 est à la 5e place après la virgule.'], [R('6') + ' rangs', 'On s’arrête quand on arrive juste après le 5.']], 'Le 5 est à la 5e place après la virgule : il faut décaler de 5 rangs.'),
       S('Comme le nombre est très petit, l’exposant de 10 est…', 'négatif', [['positif', 'Un nombre plus petit que 1 s’écrit avec une puissance de 10 à exposant négatif.'], ['nul', 'Si l’exposant est 0, la puissance vaut 1 : le nombre ne change pas.']], 'Pour les nombres plus petits que 1, l’exposant est négatif.'),
@@ -3095,20 +3095,20 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     conclusion: 'Notation scientifique : un nombre entre 1 et 10 multiplié par une puissance de 10. Un très grand nombre a un exposant positif, un très petit nombre a un exposant négatif.'
   };
   E.DIALOGUES.s17 = {
-    probleme: 'Un éleveur a ' + R('\\frac{3}{4}') + ' de litre de colostrum. Il remplit des biberons de ' + R('\\frac{1}{8}') + ' de litre. Combien de biberons peut-il remplir ?',
+    probleme: 'Une coiffeuse a ' + R('\\frac{3}{4}') + ' de litre de shampoing. Elle remplit des flacons de voyage de ' + R('\\frac{1}{8}') + ' de litre. Combien de flacons peut-elle remplir ?',
     steps: [
       S('Quelle opération permet de savoir combien de fois ' + R('\\frac{1}{8}') + ' tient dans ' + R('\\frac{3}{4}') + ' ?', 'Une division', [['Une multiplication', 'On cherche combien de fois une quantité tient dans une autre : c’est une division.'], ['Une soustraction', 'La soustraction donne ce qui reste, pas combien de fois.']], R('\\frac{3}{4}\\div\\frac{1}{8}') + '.'),
       S('Diviser par ' + R('\\frac{1}{8}') + ', c’est multiplier par…', R('8'), [[R('\\frac{1}{8}'), 'Multiplier par la même fraction ne change pas l’opération. Il faut l’inverse.'], [R('\\frac{8}{1}\\text{ ?}'), R('\\frac{8}{1}=8') + ' : oui, l’inverse de ' + R('\\frac{1}{8}') + ' est 8.']], 'L’inverse de ' + R('\\frac{1}{8}') + ' est ' + R('8') + '.'),
-      S('Quel est donc le résultat ?', R('\\frac{3}{4}\\times8=6') + ' biberons', [[R('\\frac{3}{32}'), 'C’est la multiplication par ' + R('\\frac{1}{8}') + '. Il faut multiplier par 8.'], [R('\\frac{3}{4}\\times8=\\frac{3}{32}'), 'Calcule : ' + R('\\frac{3}{4}\\times8=\\frac{24}{4}=6') + '.']], R('\\frac{3}{4}\\times8=\\frac{24}{4}=6') + '.')
+      S('Quel est donc le résultat ?', R('\\frac{3}{4}\\times8=6') + ' flacons', [[R('\\frac{3}{32}'), 'C’est la multiplication par ' + R('\\frac{1}{8}') + '. Il faut multiplier par 8.'], [R('\\frac{3}{4}\\times8=\\frac{3}{32}'), 'Calcule : ' + R('\\frac{3}{4}\\times8=\\frac{24}{4}=6') + '.']], R('\\frac{3}{4}\\times8=\\frac{24}{4}=6') + '.')
     ],
     conclusion: 'Pour diviser par une fraction, on multiplie par son inverse. L’inverse de ' + R('\\frac{a}{b}') + ' est ' + R('\\frac{b}{a}') + '. On pense toujours à simplifier la fraction obtenue.'
   };
   E.DIALOGUES.s18 = {
-    probleme: 'Une cuve à lisier cylindrique a un rayon de ' + R('2\\unit{m}') + ' et une hauteur de ' + R('5\\unit{m}') + '. Quel est son volume ?',
+    probleme: 'Une citerne d’eau cylindrique de centre de lavage auto a un rayon de ' + R('2\\unit{m}') + ' et une hauteur de ' + R('5\\unit{m}') + '. Quel est son volume ?',
     steps: [
-      S('Quelle est la forme de la base de la cuve ?', 'Un disque', [['Un rectangle', 'Un cylindre a deux bases en forme de disque.'], ['Un carré', 'Un cylindre a deux bases en forme de disque.']], 'La base est un disque de rayon 2 m.'),
+      S('Quelle est la forme de la base de la citerne ?', 'Un disque', [['Un rectangle', 'Un cylindre a deux bases en forme de disque.'], ['Un carré', 'Un cylindre a deux bases en forme de disque.']], 'La base est un disque de rayon 2 m.'),
       S('Quelle est l’aire du disque de base ?', R('\\pi\\times2^{2}=4\\pi\\text{ m}^{2}'), [[R('\\pi\\times2=2\\pi'), 'Le rayon est au carré : ' + R('2^{2}=4') + '.'], [R('2\\pi\\times2=4\\pi'), 'C’est le périmètre multiplié par 2 : l’aire du disque est ' + R('\\pi r^{2}') + '.']], R('\\pi r^{2}=\\pi\\times4') + '.'),
-      S('Quel est le volume de la cuve ?', R('4\\pi\\times5=20\\pi\\approx62,8\\text{ m}^{3}'), [[R('4\\pi+5=4\\pi+5'), 'Le volume se calcule avec une multiplication : aire de la base × hauteur.'], [R('2\\pi\\times5=10\\pi'), 'Tu as oublié de mettre le rayon au carré dans l’aire de base.']], R('V=20\\pi\\approx62,8') + ' m³, soit 62 800 litres environ.')
+      S('Quel est le volume de la citerne ?', R('4\\pi\\times5=20\\pi\\approx62,8\\text{ m}^{3}'), [[R('4\\pi+5=4\\pi+5'), 'Le volume se calcule avec une multiplication : aire de la base × hauteur.'], [R('2\\pi\\times5=10\\pi'), 'Tu as oublié de mettre le rayon au carré dans l’aire de base.']], R('V=20\\pi\\approx62,8') + ' m³, soit 62 800 litres environ.')
     ],
     conclusion: 'Volume d’un cylindre = aire du disque de base × hauteur = ' + R('\\pi r^{2}h') + '. Pour une boule : ' + R('\\frac{4}{3}\\pi r^{3}') + '. Une agrandissement de rapport k multiplie les volumes par ' + R('k^{3}') + '.'
   };
@@ -3121,7 +3121,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     if (seqId === 's16') {
       var a1 = e ? 5 : 5, e1 = e ? 2 : 5, e2 = e ? -1 : -5, ex = e ? 1 : 1;
       var N = e ? 2 : 2, M = e ? 10 : 1, ans = F(e ? 10 : 10);
-      t = item(id, 'Q1', ans, { id: 's16-t', prompt: e ? 'Un sac contient ' + R('2\\times10^{3}') + ' graines de maïs. Une graine pèse ' + R('5\\times10^{-3}\\unit{kg}') + '. Quelle est la masse du sac, en kg ?' : 'Un sac contient ' + R('2\\times10^{5}') + ' grains de blé. Un grain pèse ' + R('5\\times10^{-5}\\unit{kg}') + '. Quelle est la masse du sac, en kg ?', know: ['Nombre de grains', 'Masse d’un grain', 'Masse totale = nombre × masse d’un grain'], seek: 'La masse du sac en kg.', hints: ['Multiplie les deux nombres : regroupe les nombres, puis les puissances de 10.', R('2\\times5=10') + ' et ' + R(e ? '10^{3}\\times10^{-3}=10^{0}=1' : '10^{5}\\times10^{-5}=10^{0}=1')], solution: [R(e ? '(2\\times10^{3})\\times(5\\times10^{-3})=10\\times10^{0}=10' : '(2\\times10^{5})\\times(5\\times10^{-5})=10\\times10^{0}=10') + ' kg.', 'Réponse : ' + R('10') + ' kg.'], unit: 'kg' },
+      t = item(id, 'Q1', ans, { id: 's16-t', prompt: e ? 'Une boîte contient ' + R('2\\times10^{3}') + ' vis. Une vis pèse ' + R('5\\times10^{-3}\\unit{kg}') + '. Quelle est la masse de la boîte, en kg ?' : 'Un atelier de mécanique a en stock ' + R('2\\times10^{5}') + ' rivets. Un rivet pèse ' + R('5\\times10^{-5}\\unit{kg}') + '. Quelle est la masse du stock, en kg ?', know: ['Nombre de pièces', 'Masse d’une pièce', 'Masse totale = nombre × masse d’une pièce'], seek: 'La masse totale en kg.', hints: ['Multiplie les deux nombres : regroupe les nombres, puis les puissances de 10.', R('2\\times5=10') + ' et ' + R(e ? '10^{3}\\times10^{-3}=10^{0}=1' : '10^{5}\\times10^{-5}=10^{0}=1')], solution: [R(e ? '(2\\times10^{3})\\times(5\\times10^{-3})=10\\times10^{0}=10' : '(2\\times10^{5})\\times(5\\times10^{-5})=10\\times10^{0}=10') + ' kg.', 'Réponse : ' + R('10') + ' kg.'], unit: 'kg' },
         [{ v: 1, msg: 'Tu as oublié de multiplier les nombres 2 et 5 : ' + R('2\\times5=10') + '.' }, { v: 100, msg: 'Les exposants s’additionnent : ' + R('3+(-3)=0') + ', et ' + R('10^{0}=1') + '.' }, { v: 7, msg: 'On multiplie les masses, on ne les additionne pas.' }]);
       t.compare = { mode: 'error', question: 'Une seule de ces méthodes est fausse. Laquelle ?', correct: 'C', options: [
         { id: 'A', t: 'Je multiplie les nombres ' + R('2\\times5=10') + ', puis les puissances de 10.' },
@@ -3133,18 +3133,18 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     if (seqId === 's17') {
       var n = e ? [3, 4, 1, 4] : [9, 4, 3, 8];
       var q = new Fr(n[0] * n[3], n[1] * n[2]);
-      t = item(id, 'Q2', q, { id: 's17-t', prompt: 'Une cuve contient ' + R(fc(n[0], n[1])) + ' de tonne d’aliment. On remplit des sacs de ' + R(fc(n[2], n[3])) + ' de tonne. Combien de sacs peut-on remplir ?', know: ['Quantité totale', 'Contenu d’un sac', 'Nombre de sacs = total ÷ contenu d’un sac'], seek: 'Le nombre de sacs.', hints: ['On cherche combien de fois ' + R(fc(n[2], n[3])) + ' tient dans ' + R(fc(n[0], n[1])) + ' : une division.', 'Multiplie par l’inverse de la fraction du sac.'], solution: [R(fc(n[0], n[1]) + '\\div' + fc(n[2], n[3]) + '=' + fc(n[0], n[1]) + '\\times' + fc(n[3], n[2]) + '=' + fc(n[0] * n[3], n[1] * n[2]) + '=' + E.ft(q)) + '.', 'Réponse : ' + R(E.ft(q)) + ' sacs.'], kind: q.d === 1 ? 'num' : 'frac' },
-        [{ v: new Fr(n[0] * n[2], n[1] * n[3]), msg: 'Tu as multiplié les deux fractions : pour trouver combien de fois l’une tient dans l’autre, on divise.' }, { v: new Fr(n[1] * n[2], n[0] * n[3]), msg: 'Tu as divisé dans le mauvais sens : total ÷ contenu d’un sac.' }, { v: 1, msg: 'Estime : un sac est bien plus petit que la cuve.' }]);
+      t = item(id, 'Q2', q, { id: 's17-t', prompt: 'Un magasin a ' + R(fc(n[0], n[1])) + ' de litre de produit d’entretien en réserve. On le verse dans des flacons de ' + R(fc(n[2], n[3])) + ' de litre. Combien de flacons peut-on remplir ?', know: ['Quantité totale', 'Contenu d’un flacon', 'Nombre de flacons = total ÷ contenu d’un flacon'], seek: 'Le nombre de flacons.', hints: ['On cherche combien de fois ' + R(fc(n[2], n[3])) + ' tient dans ' + R(fc(n[0], n[1])) + ' : une division.', 'Multiplie par l’inverse de la fraction du flacon.'], solution: [R(fc(n[0], n[1]) + '\\div' + fc(n[2], n[3]) + '=' + fc(n[0], n[1]) + '\\times' + fc(n[3], n[2]) + '=' + fc(n[0] * n[3], n[1] * n[2]) + '=' + E.ft(q)) + '.', 'Réponse : ' + R(E.ft(q)) + ' flacons.'], kind: q.d === 1 ? 'num' : 'frac' },
+        [{ v: new Fr(n[0] * n[2], n[1] * n[3]), msg: 'Tu as multiplié les deux fractions : pour trouver combien de fois l’une tient dans l’autre, on divise.' }, { v: new Fr(n[1] * n[2], n[0] * n[3]), msg: 'Tu as divisé dans le mauvais sens : total ÷ contenu d’un flacon.' }, { v: 1, msg: 'Estime : un sac est bien plus petit que la réserve.' }]);
       t.compare = { mode: 'error', question: 'Une seule de ces méthodes est fausse. Laquelle ?', correct: 'C', options: [
-        { id: 'A', t: 'Je calcule le total divisé par la quantité d’un sac.' },
-        { id: 'B', t: 'Je multiplie le total par l’inverse de la quantité d’un sac.' },
-        { id: 'C', t: 'Je multiplie le total par la quantité d’un sac.' }],
-        fbCorrect: 'Oui. La méthode C donne un nombre trop petit : on cherche combien de fois un sac tient dans la cuve, donc on divise.', fbWrong: 'On cherche combien de sacs on remplit : division ou multiplication ? Vérifie avec un petit exemple.' };
+        { id: 'A', t: 'Je calcule le total divisé par la quantité d’un flacon.' },
+        { id: 'B', t: 'Je multiplie le total par l’inverse de la quantité d’un flacon.' },
+        { id: 'C', t: 'Je multiplie le total par la quantité d’un flacon.' }],
+        fbCorrect: 'Oui. La méthode C donne un nombre trop petit : on cherche combien de fois un flacon tient dans la réserve, donc on divise.', fbWrong: 'On cherche combien de flacons on remplit : division ou multiplication ? Vérifie avec un petit exemple.' };
       return t;
     }
     if (seqId === 's18') {
       var r = e ? 1 : 2, h = e ? 3 : 5, ans2 = F(Math.round(3.14 * r * r * h * 100) / 100);
-      t = item(id, 'V1', ans2, { id: 's18-t', prompt: 'Un silo cylindrique a un rayon de ' + R(r + '\\unit{m}') + ' et une hauteur de ' + R(h + '\\unit{m}') + '. Quel est son volume en mètres cubes ? (prends ' + R('\\pi\\approx3,14') + ')', know: ['Rayon et hauteur du silo', 'V = π × r² × h'], seek: 'Le volume en m³.', hints: ['Aire du disque : ' + R('3,14\\times' + r + '^{2}') + '.', 'Multiplie par la hauteur.'], solution: [R('V=3,14\\times' + r + '^{2}\\times' + h + '=' + dec(ans2.n / ans2.d)) + ' m³.', 'Réponse : ' + R(dec(ans2.n / ans2.d)) + ' m³.'], unit: 'm³' },
+      t = item(id, 'V1', ans2, { id: 's18-t', prompt: 'Un réservoir de station-service cylindrique a un rayon de ' + R(r + '\\unit{m}') + ' et une hauteur de ' + R(h + '\\unit{m}') + '. Quel est son volume en mètres cubes ? (prends ' + R('\\pi\\approx3,14') + ')', know: ['Rayon et hauteur du réservoir', 'V = π × r² × h'], seek: 'Le volume en m³.', hints: ['Aire du disque : ' + R('3,14\\times' + r + '^{2}') + '.', 'Multiplie par la hauteur.'], solution: [R('V=3,14\\times' + r + '^{2}\\times' + h + '=' + dec(ans2.n / ans2.d)) + ' m³.', 'Réponse : ' + R(dec(ans2.n / ans2.d)) + ' m³.'], unit: 'm³' },
         [{ v: Math.round(3.14 * r * h * 100) / 100, msg: 'Le rayon doit être mis au carré.' }, { v: Math.round(2 * 3.14 * r * h * 100) / 100, msg: 'Tu as calculé 2πrh (l’aire latérale), pas le volume.' }, { v: Math.round(3.14 * r * r * 100) / 100, msg: 'Tu as oublié la hauteur.' }]);
       t.compare = { mode: 'error', question: 'Une seule de ces méthodes est fausse. Laquelle ?', correct: 'C', options: [
         { id: 'A', t: 'Je calcule l’aire du disque de base, puis je la multiplie par la hauteur.' },
@@ -3553,9 +3553,9 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     st('Quel nombre, multiplié par lui-même, donne 36 ?', '6', [['18', '18 × 18 est bien plus grand que 36 : 18 est la moitié de 36.'], ['9', '9 × 9 = 81, c’est trop grand.']], R('6\\times6=36') + '.'),
     st('Comment écrit-on ce résultat avec une racine carrée ?', R('\\sqrt{36}=6'), [[R('\\sqrt{36}=18'), 'La racine carrée n’est pas la moitié du nombre.'], [R('\\sqrt{6}=36'), 'C’est à l’envers : on prend la racine de l’aire, 36.']], 'Le côté du carré est ' + R('\\sqrt{36}=6') + ' cm.')
   ], 'La racine carrée défait le carré : si $c\\times c=a$ alors $\\sqrt{a}=c$.');
-  E.DIALOGUES.r9 = dl('Un jardin rectangulaire mesure 8 m sur 5 m. Combien de mètres de clôture, et quelle surface de gazon ?', [
-    st('La clôture fait le tour du jardin. Quel calcul donne sa longueur ?', R('2\\times(8+5)'), [[R('8\\times5'), 'Cela donne la surface, pas le tour.'], [R('8+5'), 'Il y a deux longueurs et deux largeurs : il faut doubler.']], R('2\\times(8+5)=26') + ' m : c’est le périmètre.'),
-    st('Pour le gazon, que calcule-t-on ?', 'La surface : 8 × 5', [['Le tour : 2 × (8 + 5)', 'Le gazon couvre l’intérieur, pas le bord.'], ['8 + 5', 'On additionne pour un tour, on multiplie pour une surface.']], R('8\\times5=40') + ' : il y a 40 carrés de 1 m².'),
+  E.DIALOGUES.r9 = dl('Une terrasse rectangulaire mesure 8 m sur 5 m. Combien de mètres de barrière, et quelle surface de carrelage ?', [
+    st('La barrière fait le tour de la terrasse. Quel calcul donne sa longueur ?', R('2\\times(8+5)'), [[R('8\\times5'), 'Cela donne la surface, pas le tour.'], [R('8+5'), 'Il y a deux longueurs et deux largeurs : il faut doubler.']], R('2\\times(8+5)=26') + ' m : c’est le périmètre.'),
+    st('Pour le gazon, que calcule-t-on ?', 'La surface : 8 × 5', [['Le tour : 2 × (8 + 5)', 'Le carrelage couvre l’intérieur, pas le bord.'], ['8 + 5', 'On additionne pour un tour, on multiplie pour une surface.']], R('8\\times5=40') + ' : il y a 40 carrés de 1 m².'),
     st('Dans quelle unité donne-t-on l’aire ?', 'En mètres carrés (m²)', [['En mètres (m)', 'Les mètres mesurent une longueur, comme le tour.'], ['En mètres cubes (m³)', 'Les m³ mesurent un volume.']], 'Aire : ' + R('40') + ' m². Périmètre : ' + R('26') + ' m.')
   ], 'Le périmètre mesure un tour (en m), l’aire mesure une surface (en m²).');
   E.DIALOGUES.r10 = dl('3 kg de pommes coûtent 7,50 €. Combien coûtent 5 kg ?', [
@@ -3756,7 +3756,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     r5: ['Une pizza est coupée en 2 parts, une autre pizza identique en 4 parts.', ['Dans la première, 1 part sur 2 est colorée : c’est $\\frac{1}{2}$ de pizza.', 'Dans la seconde, 2 parts sur 4 sont colorées : c’est $\\frac{2}{4}$ de pizza.', 'La partie colorée a la même longueur : $\\frac{1}{2}=\\frac{2}{4}$.']],
     r7: ['Une feuille de papier est pliée en deux, puis encore en deux, puis encore, 4 fois en tout. À chaque pli, le nombre de couches double. Combien de couches obtient-on ?', ['Au départ, il y a 1 couche. Après 1 pli : 2 couches, après 2 plis : 4 couches.', 'Après 4 plis, on a multiplié 4 fois par 2 : $2\\times2\\times2\\times2=16$ couches.', 'On l’écrit $2^{4}$ : la base 2 est répétée 4 fois, 4 est l’exposant.']],
     r8: ['Un carré a une aire de 36 cm². Quelle est la longueur de son côté ?', ['L’aire d’un carré est côté × côté. On cherche donc un nombre qui, multiplié par lui-même, donne 36.', '$6\\times6=36$, donc le côté mesure 6 cm.', 'On l’écrit $\\sqrt{36}=6$ : la racine carrée donne le côté quand on connaît l’aire.']],
-    r9: ['Un jardin rectangulaire mesure 8 m de long et 5 m de large. On veut mettre une clôture autour, puis semer du gazon.', ['La clôture suit le **tour** du jardin : c’est le périmètre. $2\\times(8+5)=26$ m.', 'Le gazon couvre la **surface** : c’est l’aire. $8\\times5=40$ m².', 'Le périmètre se mesure en mètres, l’aire en mètres carrés : ce sont deux grandeurs différentes.']],
+    r9: ['Une terrasse rectangulaire mesure 8 m de long et 5 m de large. On veut mettre une barrière autour, puis poser du carrelage.', ['La barrière suit le **tour** de la terrasse : c’est le périmètre. $2\\times(8+5)=26$ m.', 'Le carrelage couvre la **surface** : c’est l’aire. $8\\times5=40$ m².', 'Le périmètre se mesure en mètres, l’aire en mètres carrés : ce sont deux grandeurs différentes.']],
     r10: ['3 kg de pommes coûtent 7,50 €. Combien coûtent 5 kg ?', ['1 kg coûte $7,5\\div3=2,5$ €. C’est le **coefficient** : le prix d’un kilo.', 'Pour 5 kg : $5\\times2,5=12,5$ €.', 'On passe toujours de la ligne des kg à la ligne des euros en multipliant par 2,5.']],
     r6: ['Un film dure 1 h 30. Combien de minutes cela fait-il ?', ['1 heure, c’est 60 minutes.', 'On ajoute les 30 minutes : $60+30=90$.', 'Le film dure 90 minutes.']]
   };
@@ -3862,10 +3862,10 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     ['Dans un carré, les quatre côtés sont égaux : l’aire est donc un nombre multiplié par lui-même.', 'Le dessin montre un carré vide : on connaît l’aire, pas le côté.'],
     ['On essaie des nombres : 5 × 5 = 25 (trop petit), 7 × 7 = 49 (trop grand), 6 × 6 = 36.', 'Le carré se remplit : 6 carreaux sur 6.'],
     ['La racine carrée défait le carré : elle retrouve le nombre qui, multiplié par lui-même, donne 36.', 'Elle est toujours positive : une longueur ne peut pas être négative.']], scene: function (p) { return E.exScene.r8(p); } };
-  E.EXAMPLES.r9 = { prompt: 'Un jardin rectangulaire mesure 8 m sur 5 m. Quelle longueur de clôture, et quelle surface de gazon ?', lines: ['La clôture suit le tour : $2\\times(8+5)=26$ m. C’est le périmètre.', 'Le gazon couvre la surface : $8\\times5=40$ m². C’est l’aire.', 'Le périmètre se mesure en mètres, l’aire en mètres carrés.'], why: [
-    ['Le tour du jardin comprend deux longueurs et deux largeurs. On additionne puis on double.', 'Le trait orange suit le bord du rectangle.'],
+  E.EXAMPLES.r9 = { prompt: 'Une terrasse rectangulaire mesure 8 m sur 5 m. Quelle longueur de barrière, et quelle surface de carrelage ?', lines: ['La barrière suit le tour : $2\\times(8+5)=26$ m. C’est le périmètre.', 'Le carrelage couvre la surface : $8\\times5=40$ m². C’est l’aire.', 'Le périmètre se mesure en mètres, l’aire en mètres carrés.'], why: [
+    ['Le tour de la terrasse comprend deux longueurs et deux largeurs. On additionne puis on double.', 'Le trait orange suit le bord du rectangle.'],
     ['Pour la surface, on compte les carrés de 1 m² : 8 sur chaque ligne, 5 lignes.', 'Les carrés se colorient : il y en a 40.'],
-    ['Un mètre mesure une longueur, un mètre carré mesure une surface : ce sont deux grandeurs différentes.', 'Une clôture se compte en mètres, du gazon en mètres carrés.']], scene: function (p) { return E.exScene.r9(p); } };
+    ['Un mètre mesure une longueur, un mètre carré mesure une surface : ce sont deux grandeurs différentes.', 'Une barrière se compte en mètres, du carrelage en mètres carrés.']], scene: function (p) { return E.exScene.r9(p); } };
   E.EXAMPLES.r10 = { prompt: '3 kg de pommes coûtent 7,50 €. Combien coûtent 5 kg ?', lines: ['Je cherche le prix d’un kilo : $7,5\\div3=2,5$ €. C’est le coefficient.', 'Pour 5 kg, je multiplie par le même coefficient : $5\\times2,5$.', '$5\\times2,5=12,5$ €.'], why: [
     ['Dans une situation proportionnelle, un prix d’un kilo ne change pas. On le trouve en partageant 7,50 € entre 3 kg.', 'La flèche × 2,5 va des kilos aux euros.'],
     ['Pour passer de la ligne des kilos à la ligne des euros, on multiplie toujours par le même nombre.', 'La même flèche × 2,5 sert pour 3 kg et pour 5 kg.'],
@@ -3878,7 +3878,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     ['Je compte les facteurs pour calculer $a^{n}$.', 'Pour écrire un nombre en notation scientifique, je place la virgule après le premier chiffre non nul.', 'Je compte de combien de rangs j’ai décalé la virgule : c’est l’exposant (positif si le nombre est grand, négatif s’il est petit).', 'Pour multiplier deux écritures scientifiques, je multiplie les nombres et j’additionne les exposants.'],
     'Ne confonds pas $a^{n}$ et $a\\times n$ : $3^{4}=81$, pas 12. Et $10^{-3}$ n’est pas négatif : c’est $0,001$.',
     'Exposant = nombre de facteurs. Pour un produit de puissances du même nombre, j’additionne les exposants.');
-  E.LECONS.s16.situation = 'Un grain de blé pèse 0,00005 kg et un silo contient 120 000 000 grains. Compter les zéros est long et on se trompe vite.';
+  E.LECONS.s16.situation = 'Un cheveu a un diamètre d’environ 0,00005 m, et un hypermarché réalise 120 000 000 € de chiffre d’affaires par an. Compter les zéros est long et on se trompe vite.';
   E.LECONS.s16.voir = ['Les puissances de 10 se suivent : chaque fois qu’on avance d’un cran vers la droite, on multiplie par 10.', 'À gauche de $10^{0}=1$, les exposants sont négatifs : $10^{-1}=0,1$, $10^{-2}=0,01$…', 'Écrire $0,00005=5\\times10^{-5}$ évite de compter les zéros.'];
   E.LECONS.s17 = L('Simplifier, inverser, diviser : on garde toujours la même valeur en faisant la même chose en haut et en bas, ou en multipliant par l’**inverse**.',
     [['Fraction irréductible', 'Une fraction qu’on ne peut plus simplifier.'], ['Inverse', 'L’inverse de $\\frac{a}{b}$ est $\\frac{b}{a}$ : leur produit vaut 1.'], ['Nombres relatifs', 'Des nombres avec un signe + ou −.']],
@@ -3886,29 +3886,29 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     ['Pour simplifier : je cherche un nombre qui divise le haut et le bas, jusqu’à ce que ce ne soit plus possible.', 'Pour diviser : je remplace la division par une multiplication par l’inverse.', 'Je multiplie les hauts entre eux et les bas entre eux.', 'Je règle le signe : moins fois moins donne plus ; moins fois plus donne moins.', 'Pour additionner : je mets les fractions au même dénominateur.'],
     'On n’additionne pas les dénominateurs : $\\frac{1}{2}+\\frac{1}{3}\\neq\\frac{2}{5}$. On ne simplifie pas non plus à moitié : on divise le haut ET le bas.',
     'Diviser par une fraction = multiplier par son inverse. Toujours terminer en simplifiant.');
-  E.LECONS.s17.situation = 'Un éleveur a 3/4 de litre de lait de pose et remplit des biberons de 1/8 de litre. Combien de biberons ? On cherche combien de fois 1/8 tient dans 3/4.';
-  E.LECONS.s17.voir = ['Un litre est coupé en 8 parts : chaque biberon est une part de $\\frac{1}{8}$.', 'Les $\\frac{3}{4}$ de litre font 6 parts de $\\frac{1}{8}$ : on peut remplir 6 biberons.', 'En calcul : $\\frac{3}{4}\\div\\frac{1}{8}=\\frac{3}{4}\\times8=6$.'];
+  E.LECONS.s17.situation = 'Une coiffeuse a 3/4 de litre de shampoing et remplit des flacons de voyage de 1/8 de litre. Combien de flacons ? On cherche combien de fois 1/8 tient dans 3/4.';
+  E.LECONS.s17.voir = ['Un litre est coupé en 8 parts : chaque flacon est une part de $\\frac{1}{8}$.', 'Les $\\frac{3}{4}$ de litre font 6 parts de $\\frac{1}{8}$ : on peut remplir 6 flacons.', 'En calcul : $\\frac{3}{4}\\div\\frac{1}{8}=\\frac{3}{4}\\times8=6$.'];
   E.LECONS.s18 = L('Le **volume** mesure la place occupée par un solide. Quand on agrandit ou on réduit un objet, les longueurs, les aires et les volumes ne changent pas de la même façon.',
-    [['Cylindre', 'Un solide avec deux bases en forme de disque (silo, cuve, rouleau).'], ['Boule', 'Un solide dont tous les points de la surface sont à la même distance du centre.'], ['Rapport k', 'Le nombre par lequel on multiplie toutes les longueurs.']],
+    [['Cylindre', 'Un solide avec deux bases en forme de disque (citerne, boîte de conserve, cylindre d’un moteur).'], ['Boule', 'Un solide dont tous les points de la surface sont à la même distance du centre.'], ['Rapport k', 'Le nombre par lequel on multiplie toutes les longueurs.']],
     [['$$V_{\\text{cylindre}}=\\pi\\times r^{2}\\times h$$', 'Volume du cylindre : aire du disque de base × hauteur.'], ['$$V_{\\text{boule}}=\\frac{4}{3}\\times\\pi\\times r^{3}$$', 'Volume de la boule.'], ['Longueurs × k  ;  aires × k²  ;  volumes × k³', 'Les aires se multiplient par le carré de k, les volumes par le cube.']],
     ['Je repère le rayon $r$ (la moitié du diamètre) et la hauteur $h$.', 'Je calcule l’aire de la base : $\\pi\\times r^{2}$.', 'Je multiplie par la hauteur.', 'Je vérifie les unités : des m pour les longueurs donnent des m³ pour le volume.', 'Pour un agrandissement, je multiplie les longueurs par $k$, les aires par $k^{2}$ et les volumes par $k^{3}$.'],
     'Ne confonds pas le rayon et le diamètre. Et ne multiplie pas l’aire par $k$ : c’est $k^{2}$. Pour le volume, c’est $k^{3}$.',
     'Cylindre : $\\pi r^{2}h$. Boule : $\\frac{4}{3}\\pi r^{3}$. Agrandissement de rapport $k$ : aires × $k^{2}$, volumes × $k^{3}$.');
-  E.LECONS.s18.situation = 'Une cuve à lisier est un cylindre de 2 m de rayon et 5 m de haut. Combien de mètres cubes peut-elle contenir ? Et si on construit un modèle réduit deux fois plus petit, combien contiendra-t-il ?';
-  E.LECONS.s18.voir = ['La base est un disque de rayon 2 m : son aire est $\\pi\\times2^{2}=4\\pi$ m².', 'On empile cette base sur 5 m de hauteur : $V=4\\pi\\times5=20\\pi\\approx62,8$ m³.', 'Un modèle deux fois plus petit a un volume 8 fois plus petit, car $2^{3}=8$.'];
+  E.LECONS.s18.situation = 'Une citerne d’eau d’un centre de lavage auto est un cylindre de 2 m de rayon et 5 m de haut. Combien de mètres cubes peut-elle contenir ? Et si on construit une maquette deux fois plus petite, combien contiendra-t-elle ?';
+  E.LECONS.s18.voir = ['La base est un disque de rayon 2 m : son aire est $\\pi\\times2^{2}=4\\pi$ m².', 'On empile cette base sur 5 m de hauteur : $V=4\\pi\\times5=20\\pi\\approx62,8$ m³.', 'Une maquette deux fois plus petite a un volume 8 fois plus petit, car $2^{3}=8$.'];
 
   E.EXAMPLES.s16 = { prompt: 'Écris 45 000 en notation scientifique.', lines: ['Je place la virgule après le premier chiffre : 4,5.', 'Pour retrouver 45 000, il faut décaler la virgule de 4 rangs vers la droite : c’est multiplier par $10^{4}$.', 'Donc $45\\,000=4,5\\times10^{4}$.'], why: [
     ['En notation scientifique, le premier nombre est toujours entre 1 et 10 : il n’a qu’un chiffre avant la virgule.', 'Sur le dessin, la virgule saute après le 4.'],
     ['Chaque rang de décalage vers la droite multiplie par 10. Ici, 4 rangs : $10\\times10\\times10\\times10=10^{4}$.', 'Compte les flèches : il y en a 4.'],
     ['On a trouvé le nombre et l’exposant : on les assemble. L’exposant est positif car le nombre de départ est grand.', 'Vérification : $4,5\\times10\\,000=45\\,000$.']], scene: XS('s16') };
-  E.EXAMPLES.s17 = { prompt: 'Un éleveur a $\\frac{3}{4}$ de litre de lait. Il remplit des biberons de $\\frac{1}{8}$ de litre. Combien de biberons ?', lines: ['On cherche combien de fois $\\frac{1}{8}$ tient dans $\\frac{3}{4}$ : c’est une division, $\\frac{3}{4}\\div\\frac{1}{8}$.', 'Diviser par $\\frac{1}{8}$, c’est multiplier par son inverse, 8.', '$\\frac{3}{4}\\times8=\\frac{24}{4}=6$ : on remplit 6 biberons.'], why: [
+  E.EXAMPLES.s17 = { prompt: 'Une coiffeuse a $\\frac{3}{4}$ de litre de shampoing. Elle remplit des flacons de voyage de $\\frac{1}{8}$ de litre. Combien de flacons ?', lines: ['On cherche combien de fois $\\frac{1}{8}$ tient dans $\\frac{3}{4}$ : c’est une division, $\\frac{3}{4}\\div\\frac{1}{8}$.', 'Diviser par $\\frac{1}{8}$, c’est multiplier par son inverse, 8.', '$\\frac{3}{4}\\times8=\\frac{24}{4}=6$ : on remplit 6 flacons.'], why: [
     ['Quand on demande « combien de fois cette quantité tient-elle dans l’autre ? », on divise.', 'Sur la barre, on voit les 6 parts de un huitième dans les trois quarts.'],
-    ['L’inverse de $\\frac{1}{8}$ est $\\frac{8}{1}=8$. Un litre contient 8 biberons.', 'Si un litre fait 8 biberons, $\\frac{3}{4}$ de litre en fait $\\frac{3}{4}\\times8$.'],
+    ['L’inverse de $\\frac{1}{8}$ est $\\frac{8}{1}=8$. Un litre contient 8 flacons.', 'Si un litre fait 8 flacons, $\\frac{3}{4}$ de litre en fait $\\frac{3}{4}\\times8$.'],
     ['On multiplie : $\\frac{3\\times8}{4}=\\frac{24}{4}$, puis on simplifie.', 'Vérification sur la barre : on compte bien 6 parts colorées.']], scene: XS('s17') };
-  E.EXAMPLES.s18 = { prompt: 'Une cuve cylindrique mesure 2 m de rayon et 5 m de hauteur. Quel est son volume ?', lines: ['La base est un disque de rayon 2 m : son aire est $\\pi\\times2^{2}=4\\pi$ m².', 'Le volume est l’aire de la base multipliée par la hauteur : $4\\pi\\times5$.', '$V=20\\pi\\approx62,8$ m³ (avec $\\pi\\approx3,14$).'], why: [
+  E.EXAMPLES.s18 = { prompt: 'Une citerne cylindrique de centre de lavage auto mesure 2 m de rayon et 5 m de hauteur. Quel est son volume ?', lines: ['La base est un disque de rayon 2 m : son aire est $\\pi\\times2^{2}=4\\pi$ m².', 'Le volume est l’aire de la base multipliée par la hauteur : $4\\pi\\times5$.', '$V=20\\pi\\approx62,8$ m³ (avec $\\pi\\approx3,14$).'], why: [
     ['Le cylindre est un empilement de disques identiques : on calcule d’abord l’aire d’un disque.', 'Le disque de base est colorié sur le dessin.'],
     ['Si un disque couvre 4π m², cinq mètres de hauteur en empilent cinq fois autant.', 'La flèche montre la hauteur de 5 m.'],
-    ['On donne la valeur exacte $20\\pi$ ou la valeur approchée avec $\\pi\\approx3,14$.', 'En litres : 62,8 m³ = 62 800 L, c’est une grosse cuve.']], scene: XS('s18') };
+    ['On donne la valeur exacte $20\\pi$ ou la valeur approchée avec $\\pi\\approx3,14$.', 'En litres : 62,8 m³ = 62 800 L, c’est une grosse citerne.']], scene: XS('s18') };
 })((typeof window !== 'undefined' ? window : globalThis).Engine);
 
 /* Schémas des leçons : un dessin pour chaque idée. */

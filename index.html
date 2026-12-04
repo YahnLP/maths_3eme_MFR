@@ -3064,6 +3064,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     var all = wr.concat(ex).map(function (c) { return { v: fv(c.v), msg: c.msg }; });
     return E.base(Object.assign({ id: id, skill: skill, answer: a, kind: kind, irreducible: kind === 'frac', unit: o.unit || '' }, o, { choices: E.makeChoices(id, a, o.unit || '', all) }));
   }
+  E.item6 = item;
   function fc(n, d) { return '\\frac{' + n + '}{' + d + '}'; }
   function gcd(a, b) { return b ? gcd(b, a % b) : Math.abs(a); }
   function pw(a, n) { return Math.pow(a, n); }
@@ -3280,6 +3281,138 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
       return t;
     }
     return oldTransfer6(seqId, variant);
+  };
+})((typeof window !== 'undefined' ? window : globalThis).Engine);
+
+/* Module 7 (référentiel 3e EA) : se repérer sur une sphère (4.1), solides et vision de l'espace (4.2), programmation (objectif 5). */
+(function (E) {
+  'use strict';
+  var F = E.F, R = E.R, K = E.K, item = E.item6;
+  function W(v, msg) { return { v: v, msg: msg }; }
+  function done(id, skill, ans, o, wr, sol) { o.solution = sol.concat('Réponse : ' + R(String(ans).replace('.', ',')) + (o.unit ? '\\unit{' + o.unit + '}' : '') + '.'); return item(id, skill, ans, o, wr); }
+
+  /* ---------- S19 : repérage sur la sphère ---------- */
+  K.sph = function (id, p) {
+    var f = p.form, ans, prompt, wr, hints, sol, know = ['Latitude : angle depuis l’équateur, de 0° à 90° vers le nord ou vers le sud', 'Longitude : angle depuis le méridien de Greenwich, de 0° à 180° vers l’est ou vers l’ouest', 'Un tour complet de la Terre vaut 360° et dure 24 h : 15° par heure'];
+    if (f === 'dlon') {
+      if (p.same) { ans = Math.abs(p.a - p.b); prompt = 'Une ville A est à ' + p.a + '° est et une ville B à ' + p.b + '° est. Quel est l’écart de longitude entre A et B, en degrés ?'; wr = [W(p.a + p.b, 'Les deux villes sont du même côté de Greenwich : on soustrait les longitudes.'), W(360 - ans, 'Tu as pris l’autre chemin autour de la Terre : prends l’écart le plus petit.')]; hints = ['Les deux sont à l’est : fais une soustraction.']; sol = [R(Math.max(p.a, p.b) + '-' + Math.min(p.a, p.b) + '=' + ans) + '°.']; }
+      else { ans = p.a + p.b; prompt = 'Un colis part d’un entrepôt à ' + p.a + '° est et arrive dans un magasin à ' + p.b + '° ouest. Quel est l’écart de longitude, en degrés ?'; wr = [W(Math.abs(p.a - p.b), 'Les deux points sont de part et d’autre du méridien de Greenwich : on additionne.'), W(360 - ans, 'Tu as pris l’autre chemin autour de la Terre : prends l’écart le plus petit.')]; hints = ['Un point est à l’est, l’autre à l’ouest : fais une addition.']; sol = [R(p.a + '+' + p.b + '=' + ans) + '°.']; }
+    } else if (f === 'colat') {
+      ans = 90 - p.l; prompt = 'Une ville est à ' + p.l + '° de latitude nord. Quel angle la sépare du pôle Nord, en degrés ?'; wr = [W(p.l, 'C’est l’angle depuis l’équateur. Du pôle (90°), il reste 90 moins la latitude.'), W(90 + p.l, 'On soustrait la latitude à 90°, on ne l’ajoute pas.'), W(180 - p.l, 'Du pôle à l’équateur, il y a 90°, pas 180°.')]; hints = ['De l’équateur au pôle, il y a 90°.']; sol = [R('90-' + p.l + '=' + ans) + '°.'];
+    } else if (f === 'dlat') {
+      ans = p.n + p.s; prompt = 'Un camion va d’une ville à ' + p.n + '° de latitude nord à une ville à ' + p.s + '° de latitude sud. Quel est l’écart de latitude, en degrés ?'; wr = [W(Math.abs(p.n - p.s), 'Les villes sont dans deux hémisphères différents : on additionne les latitudes.'), W(p.n, 'Il faut passer l’équateur : compte aussi la partie sud.')]; hints = ['Une ville au nord, l’autre au sud : addition.']; sol = [R(p.n + '+' + p.s + '=' + ans) + '°.'];
+    } else if (f === 'fuseau') {
+      ans = p.d / 15; prompt = 'Deux villes ont ' + p.d + '° d’écart de longitude. Quelle est la différence d’heure entre elles, en heures ? (15° par heure)'; wr = [W(p.d * 15, 'Tu as multiplié : il faut diviser par 15 (15° par heure).'), W(p.d / 24, 'La Terre tourne de 15° par heure : divise par 15.'), W(p.d / 10, 'C’est 15° par heure, pas 10°.')]; hints = ['360° en 24 h, donc ' + R('360\\div24=15') + '° par heure.']; sol = [R('360\\div24=15') + '° par heure, puis ' + R(p.d + '\\div15=' + ans) + ' h.']; 
+    } else if (f === 'arc') {
+      ans = 40000 * p.d / 360; prompt = 'Le tour de la Terre mesure environ ' + R('40\\,000') + ' km. Quelle distance sépare deux points de l’équateur éloignés de ' + p.d + '° ? (en km)'; wr = [W(40000 / p.d, 'Tu as divisé 40 000 par ' + p.d + '. Il faut prendre la fraction ' + R('\\frac{' + p.d + '}{360}') + ' du tour.'), W(40000 * p.d, 'Tu as multiplié sans diviser par 360.'), W(p.d * 111 + 1, 'Vérifie ton calcul : ' + R('40000\\times\\frac{' + p.d + '}{360}') + '.')]; hints = ['Un tour complet fait 360°.']; sol = [R('40000\\times\\frac{' + p.d + '}{360}=' + ans) + ' km.']; know.push('Distance = tour × (angle ÷ 360)');
+    } else {
+      ans = 0; prompt = 'Quelle est la latitude d’un point situé sur l’équateur, en degrés ?'; wr = [W(90, '90° est la latitude des pôles.'), W(180, 'Les latitudes vont de 0° à 90°.')]; hints = ['L’équateur est la ligne de départ des latitudes.']; sol = ['L’équateur est la ligne de départ : 0°.'];
+    }
+    return done(id, 'G1', ans, { prompt: prompt, know: know, seek: 'Un nombre.', hints: hints }, wr, sol);
+  };
+
+  /* ---------- S20 : solides ---------- */
+  K.sol = function (id, p) {
+    var f = p.form, ans, prompt, wr, hints, sol, know = ['Arête : segment où se rencontrent deux faces ; sommet : un coin', 'Euler : faces + sommets − arêtes = 2', 'Patron : le solide déplié à plat'];
+    if (f === 'edges') {
+      ans = p.a; prompt = 'Combien d’arêtes a ' + p.name + ' ?'; wr = [W(p.f, 'Tu as compté les faces. Compte les segments où deux faces se rencontrent.'), W(p.s, 'Tu as compté les sommets (les coins), pas les arêtes.'), W(p.f + p.s, 'Tu as additionné les faces et les sommets : il faut encore retirer 2 (Euler).')]; hints = ['Faces ' + p.f + ', sommets ' + p.s + ' : utilise F + S − A = 2.']; sol = [R(p.f + '+' + p.s + '-A=2') + ', donc ' + R('A=' + p.f + '+' + p.s + '-2=' + p.a) + '.'];
+    } else if (f === 'euler') {
+      ans = p.f + p.s - 2; prompt = p.name + ' a ' + R(String(p.f)) + ' faces et ' + R(String(p.s)) + ' sommets. Combien a-t-il d’arêtes ? (' + R('F+S-A=2') + ')'; wr = [W(p.f + p.s, 'Tu as additionné faces et sommets. Il faut résoudre ' + R('F+S-A=2') + '.'), W(p.f + p.s + 2, 'On retire 2 : ' + R('A=F+S-2') + '.'), W(p.f * p.s, 'On additionne puis on retire 2, on ne multiplie pas.')]; hints = ['Isole A : ' + R('A=F+S-2') + '.']; sol = [R('A=' + p.f + '+' + p.s + '-2=' + ans) + '.'];
+    } else if (f === 'stack') {
+      ans = p.h.reduce(function (a, b) { return a + b; }, 0); prompt = 'Un empilement de cubes de rangement a ' + p.h.length + ' colonnes de ' + p.h.join(', ') + ' cubes. Combien y a-t-il de cubes en tout ?'; wr = [W(p.h.length, 'Tu as compté les colonnes, pas les cubes.'), W(Math.max.apply(null, p.h), 'C’est la hauteur de la plus haute colonne.'), W(p.h.reduce(function (a, b) { return a * b; }, 1), 'On additionne les cubes de chaque colonne, on ne les multiplie pas.')]; hints = ['Additionne les cubes de chaque colonne.']; sol = [R(p.h.join('+') + '=' + ans) + ' cubes.']; know = ['On lit un empilement colonne par colonne', 'La vue de dessus donne le nombre de colonnes', 'La vue de face donne les hauteurs'];
+    } else if (f === 'cylpat') {
+      ans = Math.round(2 * 3.14 * p.r * 100) / 100; prompt = 'Le patron d’une boîte cylindrique de rayon ' + R(p.r + '\\unit{cm}') + ' contient un rectangle qui s’enroule autour. Quelle est sa largeur, en cm ? (' + R('\\pi\\approx3,14') + ')'; wr = [W(Math.round(3.14 * p.r * 100) / 100, 'Le rectangle fait le tour du disque : c’est le périmètre ' + R('2\\pi r') + ', pas la moitié.'), W(Math.round(3.14 * p.r * p.r * 100) / 100, 'C’est l’aire du disque. La largeur du rectangle est le périmètre.'), W(2 * p.r, 'C’est le diamètre. Le rectangle fait le tour complet.')]; hints = ['Largeur = périmètre du disque de base.']; sol = [R('2\\times3,14\\times' + p.r + '=' + String(ans).replace('.', ',')) + ' cm.']; know = ['Patron d’un cylindre : 2 disques + 1 rectangle', 'Largeur du rectangle = périmètre du disque', 'Périmètre = ' + R('2\\pi r')];
+    } else {
+      ans = 6 * p.c * p.c; prompt = 'Un carton cubique de ' + R(p.c + '\\unit{dm}') + ' d’arête est découpé dans une plaque. Son patron a 6 carrés. Quelle est l’aire de la plaque nécessaire, en dm² ?'; wr = [W(p.c * p.c, 'C’est l’aire d’une seule face : le patron a 6 carrés.'), W(p.c * p.c * p.c, 'C’est le volume. On cherche l’aire des 6 faces.'), W(6 * p.c, 'Calcule l’aire d’un carré (' + R(p.c + '\\times' + p.c) + '), puis multiplie par 6.')]; hints = ['Aire d’un carré, puis fois 6.']; sol = [R('6\\times' + p.c + '\\times' + p.c + '=' + ans) + ' dm².']; know = ['Un cube a 6 faces carrées identiques', 'Aire d’un carré : côté × côté'];
+    }
+    return done(id, 'G2', ans, { prompt: prompt, know: know, seek: 'Un nombre.', hints: hints }, wr, sol);
+  };
+
+  /* ---------- S21 : programmer ---------- */
+  K.prog = function (id, p) {
+    var f = p.form, ans, prompt, wr, hints, sol, know = ['Une variable garde une valeur qui peut changer', 'Une boucle répète des instructions', 'Un événement déclenche un script (clic, touche)'];
+    if (f === 'var') {
+      ans = (p.a + p.b) * p.c; prompt = 'Un programme de caisse fait : prix ← ' + p.a + ' ; prix ← prix + ' + p.b + ' ; prix ← prix × ' + p.c + '. Quelle est la valeur finale de « prix » ?'; wr = [W(p.a + p.b * p.c, 'Les instructions se lisent dans l’ordre : on ajoute d’abord, puis on multiplie le résultat.'), W(p.a * p.c + p.b, 'Respecte l’ordre des instructions : d’abord + ' + p.b + ', ensuite × ' + p.c + '.'), W(p.a + p.b + p.c, 'La dernière instruction multiplie, elle n’additionne pas.')]; hints = ['Exécute une ligne après l’autre.']; sol = ['Après la 2e ligne : ' + (p.a + p.b) + '. Après la 3e ligne : ' + R((p.a + p.b) + '\\times' + p.c + '=' + ans) + '.'];
+    } else if (f === 'loop') {
+      ans = p.n * p.k; prompt = 'Un robot exécute : répéter ' + p.n + ' fois [avancer de ' + p.k + ' pas]. Combien de pas fait-il en tout ?'; wr = [W(p.n + p.k, 'Une boucle répète : on multiplie.'), W(p.k, 'C’est le pas d’un seul tour de boucle.'), W(p.n, 'C’est le nombre de répétitions, pas le nombre de pas.')]; hints = ['Pas par tour × nombre de tours.']; sol = [R(p.n + '\\times' + p.k + '=' + ans) + ' pas.'];
+    } else if (f === 'turn') {
+      ans = p.n * 90; prompt = 'Un lutin exécute : répéter ' + p.n + ' fois [avancer de 50 ; tourner de 90°]. De combien de degrés a-t-il tourné en tout ?'; wr = [W(90, 'C’est un seul virage : la boucle en fait ' + p.n + '.'), W(p.n + 90, 'On multiplie le virage par le nombre de répétitions.'), W(p.n * 50, 'Les 50 sont des pas, pas des degrés.')]; hints = ['Virage × nombre de tours.']; sol = [R(p.n + '\\times90=' + ans) + '°.'];
+    } else if (f === 'decomp') {
+      ans = 7 * p.c; prompt = 'On veut dessiner une maison avec un carré de côté ' + p.c + ' pour les murs et un triangle équilatéral de côté ' + p.c + ' pour le toit. Combien de pas de tracé en tout ?'; wr = [W(4 * p.c, 'C’est seulement le carré. Ajoute aussi le toit.'), W(3 * p.c, 'C’est seulement le toit. Ajoute aussi le carré.'), W(12 * p.c, 'Le carré fait 4 côtés et le triangle 3 : on additionne, on ne multiplie pas.')]; hints = ['Un sous-problème pour le carré, un pour le triangle.']; sol = ['Carré : ' + R('4\\times' + p.c + '=' + 4 * p.c) + '. Triangle : ' + R('3\\times' + p.c + '=' + 3 * p.c) + '. Total : ' + R(String(ans)) + '.']; know = ['Décomposer : un grand problème = plusieurs petits', 'Carré : 4 côtés ; triangle : 3 côtés'];
+    } else if (f === 'event') {
+      ans = p.pt * p.n; prompt = 'Dans un jeu : « quand on appuie sur la touche espace, score ← score + ' + p.pt + ' ». Le score vaut 0 au départ. Le joueur appuie ' + p.n + ' fois. Quel est le score ?'; wr = [W(p.pt + p.n, 'Chaque appui ajoute ' + p.pt + ' : on multiplie par le nombre d’appuis.'), W(p.pt, 'C’est le score après un seul appui.'), W(p.n, 'C’est le nombre d’appuis, pas le score.')]; hints = ['Chaque appui déclenche le script une fois.']; sol = [R(p.n + '\\times' + p.pt + '=' + ans) + ' points.'];
+    } else if (f === 'cond') {
+      ans = 4; prompt = 'Un jeu commence avec vies = 3 et score = 12. Script : « si score > 10 alors vies ← vies + 1 ». Combien de vies après le script ?'; wr = [W(3, 'La condition est vraie (12 > 10) : le script ajoute 1 vie.'), W(5, 'Le script ajoute 1 seule vie, une seule fois.'), W(13, 'Les vies ne dépendent pas du score : on ajoute 1 à 3.')]; hints = ['Teste la condition : 12 > 10 ?']; sol = ['12 > 10 est vrai, donc ' + R('3+1=4') + ' vies.']; know = ['Condition : le script s’exécute seulement si elle est vraie', 'Vrai ou faux : on teste d’abord'];
+    } else if (f === 'para') {
+      ans = 3 * 10 + 5 * 4; prompt = 'Deux scripts tournent en parallèle. Lutin A : répéter 3 fois [avancer de 10]. Lutin B : répéter 5 fois [avancer de 4]. Combien de pas font-ils à eux deux ?'; wr = [W(30, 'C’est seulement le lutin A. Les deux scripts s’exécutent.'), W(20, 'C’est seulement le lutin B. Les deux scripts s’exécutent.'), W(8 * 14, 'Calcule chaque lutin séparément, puis additionne.')]; hints = ['Calcule chaque lutin, puis additionne.']; sol = ['A : ' + R('3\\times10=30') + '. B : ' + R('5\\times4=20') + '. Total : ' + R('50') + ' pas.']; know = ['Scripts en parallèle : tous s’exécutent en même temps', 'On calcule chaque script puis on additionne'];
+    } else {
+      ans = 90; prompt = 'Un programme doit tracer un carré de côté 40 : « répéter 3 fois [avancer de 40 ; tourner de 90°] ». Il a oublié une répétition. De combien de degrés manque-t-il pour faire un tour complet ?'; wr = [W(270, 'C’est ce que le lutin a tourné. Il manque ce qui reste jusqu’à 360°.'), W(360, 'Un tour complet fait 360°, mais il a déjà tourné de 270°.'), W(3, 'C’est le nombre de répétitions, pas des degrés.')]; hints = ['Total tourné, puis 360 moins ce total.']; sol = [R('3\\times90=270') + ', puis ' + R('360-270=90') + '°. Il faut une 4e répétition.']; know = ['Corriger : tester, repérer l’erreur, modifier', 'Un tour complet vaut 360°'];
+    }
+    return done(id, 'P1', ans, { prompt: prompt, know: know, seek: 'Un nombre.', hints: hints }, wr, sol);
+  };
+
+  E.SKILLS.G1 = 'Se repérer sur une sphère'; E.SKILLS.G2 = 'Solides et vision dans l’espace'; E.SKILLS.P1 = 'Algorithmique et programmation';
+  E.SKILLMOD.G1 = 4; E.SKILLMOD.G2 = 4; E.SKILLMOD.P1 = 5;
+  E.SETS.s19 = { std: [['sph', { form: 'dlon', a: 20, b: 35 }], ['sph', { form: 'dlon', a: 50, b: 15, same: 1 }], ['sph', { form: 'colat', l: 48 }], ['sph', { form: 'dlat', n: 40, s: 20 }], ['sph', { form: 'fuseau', d: 45 }], ['sph', { form: 'arc', d: 9 }]],
+    easy: [['sph', { form: 'eq' }], ['sph', { form: 'dlon', a: 10, b: 20 }], ['sph', { form: 'colat', l: 30 }], ['sph', { form: 'fuseau', d: 30 }], ['sph', { form: 'dlat', n: 30, s: 10 }]] };
+  E.SETS.s20 = { std: [['sol', { form: 'edges', name: 'un prisme à base triangulaire', f: 5, s: 6, a: 9 }], ['sol', { form: 'euler', name: 'Une pyramide à base carrée', f: 5, s: 5 }], ['sol', { form: 'stack', h: [3, 2, 2, 1] }], ['sol', { form: 'cylpat', r: 5 }], ['sol', { form: 'cube', c: 5 }], ['sol', { form: 'euler', name: 'Un prisme à base pentagonale', f: 7, s: 10 }]],
+    easy: [['sol', { form: 'edges', name: 'un cube', f: 6, s: 8, a: 12 }], ['sol', { form: 'stack', h: [2, 1, 1] }], ['sol', { form: 'cube', c: 2 }], ['sol', { form: 'cylpat', r: 2 }], ['sol', { form: 'euler', name: 'Un pavé droit', f: 6, s: 8 }]] };
+  E.SETS.s21 = { std: [['prog', { form: 'var', a: 12, b: 3, c: 2 }], ['prog', { form: 'loop', n: 6, k: 15 }], ['prog', { form: 'decomp', c: 50 }], ['prog', { form: 'event', pt: 5, n: 4 }], ['prog', { form: 'cond' }], ['prog', { form: 'para' }]],
+    easy: [['prog', { form: 'var', a: 5, b: 3, c: 2 }], ['prog', { form: 'loop', n: 4, k: 3 }], ['prog', { form: 'turn', n: 4 }], ['prog', { form: 'event', pt: 2, n: 3 }], ['prog', { form: 'debug' }]] };
+
+  E.SEQS.push(
+    { id: 's19', mod: 4, titre: 'Se repérer sur une sphère : latitude et longitude', court: 'Sphère', skills: ['G1'], widget: 'sph',
+      intro: 'Pour se repérer sur la Terre (une sphère), on utilise deux angles : la latitude (nord-sud) et la longitude (est-ouest). Les transporteurs, les pilotes et les GPS s’en servent tous les jours.',
+      synth: ['La latitude se mesure depuis l’équateur : de 0° à 90° nord ou sud.', 'La longitude se mesure depuis le méridien de Greenwich : de 0° à 180° est ou ouest.', 'Un tour de Terre vaut 360° en 24 h : 15° de longitude par heure.', 'Même côté : je soustrais ; de part et d’autre : j’additionne.'] },
+    { id: 's20', mod: 4, titre: 'Solides, patrons et vision dans l’espace', court: 'Solides', skills: ['G2'], widget: 'sol',
+      intro: 'Un carton, une boîte de conserve, un toit : ce sont des solides. On apprend à les décrire (faces, arêtes, sommets), à les déplier en patron et à les lire en vue de face ou de dessus.',
+      synth: ['Un solide a des faces, des arêtes et des sommets : F + S − A = 2.', 'Un patron est le solide déplié à plat.', 'Le patron d’un cylindre : 2 disques et un rectangle de largeur 2πr.', 'Pour un empilement de cubes, je compte colonne par colonne.'] },
+    { id: 's21', mod: 5, titre: 'Programmer : instructions, boucles, variables et événements', court: 'Programmer', skills: ['P1'], widget: 'prog',
+      intro: 'Un programme est une suite d’instructions que l’ordinateur exécute dans l’ordre. On apprend à écrire, tester et corriger de petits programmes avec des blocs, comme dans Scratch.',
+      synth: ['Un programme s’exécute ligne après ligne, dans l’ordre.', 'Une boucle répète des instructions : nombre de tours × effet d’un tour.', 'Une variable garde une valeur qui change au fil du programme.', 'Un événement (clic, touche) déclenche un script ; des scripts peuvent tourner en parallèle.', 'Je décompose un gros problème en petits sous-problèmes, puis je teste et je corrige.'] }
+  );
+
+  var S = function (q, good, bad, explain) { return { q: q, choices: [{ t: good, ok: true }].concat(bad.map(function (b) { return { t: b[0], relance: b[1] }; })), explain: explain }; };
+  E.DIALOGUES.s19 = {
+    probleme: 'Un camion part de Lyon (environ 5° est) vers Madrid (environ 4° ouest). Quel est l’écart de longitude ?',
+    steps: [
+      S('Les deux villes sont-elles du même côté du méridien de Greenwich ?', 'Non, l’une à l’est, l’autre à l’ouest', [['Oui, toutes les deux à l’est', 'Madrid est à l’ouest du méridien de Greenwich.'], ['Oui, toutes les deux à l’ouest', 'Lyon est à l’est du méridien de Greenwich.']], 'Lyon est à l’est, Madrid à l’ouest.'),
+      S('Quelle opération donne l’écart ?', 'Une addition', [['Une soustraction', 'De part et d’autre de Greenwich, les angles s’ajoutent.'], ['Une multiplication', 'On ajoute des angles, on ne les multiplie pas.']], 'On additionne les deux angles.'),
+      S('Quel est l’écart ?', R('5+4=9') + '°', [[R('5-4=1') + '°', 'On additionne : les villes sont de part et d’autre.'], [R('5\\times4=20') + '°', 'On additionne les angles.']], 'L’écart est de 9°.')
+    ],
+    conclusion: 'Même côté de Greenwich : je soustrais les longitudes. De part et d’autre : j’additionne. Même chose pour la latitude de part et d’autre de l’équateur.'
+  };
+  E.DIALOGUES.s20 = {
+    probleme: 'Une boîte de rangement est un pavé droit. Combien a-t-elle d’arêtes ?',
+    steps: [
+      S('Combien de faces et de sommets a un pavé droit ?', '6 faces et 8 sommets', [['8 faces et 6 sommets', 'Tu as échangé : 6 faces rectangulaires, 8 coins.'], ['4 faces et 4 sommets', 'Compte aussi le dessus, le dessous et les côtés.']], '6 faces et 8 sommets.'),
+      S('Quelle relation relie faces, sommets et arêtes ?', R('F+S-A=2'), [[R('F+S+A=2'), 'Les arêtes se retirent : ' + R('F+S-A=2') + '.'], [R('F\\times S=A'), 'Ce n’est pas un produit : c’est la relation d’Euler.']], 'Relation d’Euler : F + S − A = 2.'),
+      S('Quel est le nombre d’arêtes ?', R('A=6+8-2=12'), [[R('14'), 'Il faut retirer 2 : ' + R('6+8-2') + '.'], [R('48'), 'On ne multiplie pas.']], 'Un pavé droit a 12 arêtes.')
+    ],
+    conclusion: 'Un solide se décrit par ses faces, arêtes et sommets. La relation d’Euler permet de retrouver une des trois quantités.'
+  };
+  E.DIALOGUES.s21 = {
+    probleme: 'Un robot de ménage suit : répéter 4 fois [avancer de 2 mètres ; tourner à droite de 90°]. Quelle figure dessine-t-il ?',
+    steps: [
+      S('Que fait le robot à chaque tour de boucle ?', 'Il avance puis tourne de 90°', [['Il tourne puis recule', 'Lis la boucle : avancer, puis tourner à droite.'], ['Il avance sans tourner', 'Il tourne de 90° à chaque tour.']], 'Un côté puis un quart de tour.'),
+      S('Combien de tours de boucle fait-il ?', '4', [['2', 'La boucle dit « répéter 4 fois ».'], ['90', '90 est l’angle du virage.']], 'La boucle s’exécute 4 fois.'),
+      S('Quelle figure obtient-on ?', 'Un carré de côté 2 m', [['Un triangle', 'Il y a 4 côtés et 4 angles droits.'], ['Une ligne droite', 'Le robot tourne : ce n’est pas une ligne droite.']], 'Un carré de côté 2 m (4 côtés, 360° tournés).')
+    ],
+    conclusion: 'Une boucle répète une suite d’instructions. Je teste le programme, je repère l’erreur éventuelle et je la corrige.'
+  };
+
+  var old7 = E.transfer;
+  function tr(id, skill, ans, prompt, wr, cmp, know) {
+    var t = item(id, skill, ans, { id: id, prompt: prompt, know: know, seek: 'Un nombre.', hints: ['Reprends la méthode vue dans la séquence.'], solution: ['Réponse : ' + R(String(ans).replace('.', ',')) + '.'] }, wr);
+    t.compare = { mode: 'error', question: 'Une seule de ces méthodes est fausse. Laquelle ?', correct: 'C', options: [{ id: 'A', t: cmp[0] }, { id: 'B', t: cmp[1] }, { id: 'C', t: cmp[2] }], fbCorrect: cmp[3], fbWrong: 'Relis chaque méthode et repère celle qui contredit la règle vue.' };
+    return t;
+  }
+  E.transfer = function (seqId, variant) {
+    var e = variant === 'easy', id = seqId + '-t' + variant;
+    if (seqId === 's19') return tr(id, 'G1', e ? 60 : 75, 'Une livraison part d’un entrepôt à ' + (e ? 40 : 45) + '° ouest et arrive à un magasin à ' + (e ? 20 : 30) + '° est. Quel est l’écart de longitude, en degrés ?', [W(e ? 20 : 15, 'De part et d’autre de Greenwich, on additionne.')], ['Je note les deux longitudes et leurs côtés (est ou ouest).', 'Si les points sont de part et d’autre, j’additionne.', 'Si les points sont de part et d’autre, je soustrais.', 'Oui. De part et d’autre de Greenwich, on additionne.'], ['Latitude : depuis l’équateur', 'Longitude : depuis Greenwich']);
+    if (seqId === 's20') return tr(id, 'G2', e ? 15 : 54, e ? 'Un prisme à base pentagonale a 7 faces et 10 sommets. Combien a-t-il d’arêtes ?' : 'Un carton cubique de 3 dm d’arête a pour patron 6 carrés. Quelle est l’aire du patron, en dm² ?', [W(e ? 17 : 9, e ? 'Retire 2 : A = F + S − 2.' : 'C’est une seule face : le patron a 6 carrés.')], ['J’utilise la relation d’Euler : F + S − A = 2.', 'Je compte les éléments un par un.', 'J’additionne F et S et je ne retire rien.', 'Oui. Il faut retirer 2 dans la relation d’Euler.'], ['Euler : F + S − A = 2']);
+    if (seqId === 's21') return tr(id, 'P1', e ? 20 : 60, 'Un robot exécute : répéter ' + (e ? 4 : 6) + ' fois [avancer de ' + (e ? 5 : 10) + ' pas]. Combien de pas fait-il en tout ?', [W(e ? 9 : 16, 'Une boucle répète : on multiplie.')], ['Je multiplie le nombre de tours par les pas d’un tour.', 'Je lis la boucle puis je calcule.', 'J’additionne le nombre de tours et les pas.', 'Oui. Une boucle répète : on multiplie.'], ['Boucle : tours × effet d’un tour']);
+    return old7(seqId, variant);
   };
 })((typeof window !== 'undefined' ? window : globalThis).Engine);
 
@@ -4035,6 +4168,44 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     ['Le cylindre est un empilement de disques identiques : on calcule d’abord l’aire d’un disque.', 'Le disque de base est colorié sur le dessin.'],
     ['Si un disque couvre 4π m², cinq mètres de hauteur en empilent cinq fois autant.', 'La flèche montre la hauteur de 5 m.'],
     ['On donne la valeur exacte $20\\pi$ ou la valeur approchée avec $\\pi\\approx3,14$.', 'En litres : 62,8 m³ = 62 800 L, c’est une grosse citerne.']], scene: XS('s18') };
+  /* Compléments du référentiel 3e EA : s19 à s21 */
+  E.LECONS.s19 = L('On se repère sur la Terre avec deux angles : la **latitude** (nord ou sud) et la **longitude** (est ou ouest).',
+    [['Équateur', 'Le grand cercle qui coupe la Terre en deux : latitude 0°.'], ['Méridien de Greenwich', 'La ligne de départ des longitudes : longitude 0°.'], ['Latitude', 'Angle depuis l’équateur, de 0° à 90° nord ou sud.'], ['Longitude', 'Angle depuis Greenwich, de 0° à 180° est ou ouest.']],
+    [['$$\\text{écart}=a+b$$', 'De part et d’autre (un point à l’est, l’autre à l’ouest) : on additionne.'], ['$$\\text{écart}=a-b$$', 'Les deux points du même côté : on soustrait.'], ['$$360\\div24=15$$', 'La Terre tourne de 15° par heure.']],
+    ['Je repère la latitude ou la longitude de chaque point, avec nord/sud ou est/ouest.', 'Je regarde si les deux points sont du même côté (équateur ou Greenwich).', 'Même côté : je soustrais. Côtés opposés : j’additionne.', 'Pour l’heure : j’écarte les longitudes et je divise par 15.'],
+    'Ne confonds pas latitude (nord-sud, depuis l’équateur) et longitude (est-ouest, depuis Greenwich).',
+    'Latitude : depuis l’équateur. Longitude : depuis Greenwich. Même côté : soustraire. Côtés opposés : additionner.');
+  E.LECONS.s19.situation = 'Un camion part de Lyon (environ 5° est) vers Madrid (environ 4° ouest). De combien de degrés de longitude se déplace-t-il ?';
+  E.LECONS.s19.voir = ['Le méridien de Greenwich est la ligne de départ : Lyon est 5° à l’est, Madrid 4° à l’ouest.', 'Les deux villes sont de part et d’autre : les angles s’ajoutent.', '$5+4=9$ : Lyon et Madrid sont séparées de 9° de longitude.'];
+  E.LECONS.s20 = L('Un **solide** a des faces, des arêtes et des sommets. Un **patron** est le solide déplié à plat.',
+    [['Face', 'Une surface plane du solide.'], ['Arête', 'Un segment où deux faces se rencontrent.'], ['Sommet', 'Un coin du solide.'], ['Patron', 'Le solide déplié à plat, d’un seul morceau.']],
+    [['$$F+S-A=2$$', 'Relation d’Euler : faces + sommets − arêtes = 2.'], ['$$6\\times c^{2}$$', 'Aire du patron du cube : six carrés identiques.'], ['$$\\text{largeur}=2\\pi r$$', 'Cylindre : le rectangle fait le tour du disque.']],
+    ['Je compte les faces et les sommets.', 'J’utilise $A=F+S-2$ pour trouver les arêtes.', 'Pour un patron, je repère chaque face (carrés, rectangles, disques).', 'Pour un empilement de cubes, je compte colonne par colonne.'],
+    'Ne compte pas deux fois la même arête et ne confonds pas faces et sommets : un cube a 6 faces et 8 sommets.',
+    'F + S − A = 2. Cube : 6 faces, 8 sommets, 12 arêtes. Patron du cube : 6 carrés.');
+  E.LECONS.s20.situation = 'Un carton cubique de 3 dm d’arête est découpé dans une plaque. Quelle surface de plaque faut-il pour son patron ?';
+  E.LECONS.s20.voir = ['Le patron du cube est formé de 6 carrés identiques accrochés les uns aux autres.', 'Chaque carré a pour aire $3\\times3=9$ dm².', '$6\\times9=54$ : il faut 54 dm² de plaque.'];
+  E.LECONS.s21 = L('Un **programme** est une suite d’instructions exécutées dans l’ordre. On utilise des **boucles**, des **variables** et des **événements**.',
+    [['Instruction', 'Une action simple : avancer, tourner, ajouter.'], ['Boucle', 'Des instructions répétées plusieurs fois.'], ['Variable', 'Une case qui garde une valeur qui peut changer.'], ['Événement', 'Un clic ou une touche qui déclenche un script.']],
+    [['$$n\\times k$$', 'Une boucle répète n fois k pas : pas totaux = n × k.'], ['$$\\text{score}=\\text{score}+5$$', 'La variable prend sa valeur plus 5.'], ['Si condition alors action', 'L’action n’a lieu que si la condition est vraie.']],
+    ['Je décompose le problème en petits sous-problèmes.', 'J’écris les instructions dans l’ordre.', 'Je teste le programme.', 'Si le résultat est faux, je repère l’erreur et je corrige.'],
+    'Un programme se lit de haut en bas, une ligne après l’autre. Ne saute pas d’étape et n’oublie pas de tester.',
+    'Boucle : tours × effet d’un tour. Variable : valeur qui change. Événement : déclenche un script. Je teste et je corrige.');
+  E.LECONS.s21.situation = 'Un robot de ménage doit parcourir un carré de 2 m de côté. Écrire 4 fois les mêmes instructions est long : une boucle le fait en une ligne.';
+  E.LECONS.s21.voir = ['Un côté : avancer de 2 m, puis tourner à droite de 90°.', 'On répète ces deux instructions 4 fois : répéter 4 fois [avancer ; tourner].', 'Le robot revient à son point de départ : il a dessiné un carré (4 × 90° = 360° tournés).'];
+
+  E.EXAMPLES.s19 = { prompt: 'Un camion part de Lyon (5° est) vers Madrid (4° ouest). Quel est l’écart de longitude ?', lines: ['Lyon est à 5° à l’est de Greenwich, Madrid à 4° à l’ouest.', 'Les deux villes sont de part et d’autre de Greenwich : on additionne.', '$5+4=9$ : l’écart est de 9°.'], why: [
+    ['On place chaque ville par rapport à la ligne de départ des longitudes.', 'Sur le dessin, Madrid est à gauche de Greenwich et Lyon à droite.'],
+    ['Quand les points sont de part et d’autre, il faut parcourir les deux angles pour aller de l’un à l’autre.', 'Même côté : on soustrairait.'],
+    ['La somme donne l’écart total.', 'Vérification : on voit 9 graduations entre les deux villes.']], scene: XS('s19') };
+  E.EXAMPLES.s20 = { prompt: 'Un carton cubique de 3 dm d’arête est découpé dans une plaque. Quelle est l’aire de son patron ?', lines: ['Le patron d’un cube est formé de 6 carrés.', 'Chaque carré a pour aire $3\\times3=9$ dm².', 'Le patron a pour aire $6\\times9=54$ dm².'], why: [
+    ['Un cube a 6 faces carrées : le patron est une croix de 6 carrés.', 'Compte les carrés de la croix.'],
+    ['L’aire d’un carré est côté × côté.', 'Un seul carré est colorié sur le dessin.'],
+    ['Six carrés identiques : on multiplie l’aire d’un carré par 6.', 'Le résultat est une aire : il est en dm².']], scene: XS('s20') };
+  E.EXAMPLES.s21 = { prompt: 'Un robot exécute : répéter 4 fois [avancer de 2 m ; tourner à droite de 90°]. Quelle figure dessine-t-il ?', lines: ['Un tour de boucle : avancer de 2 m, puis tourner de 90°.', 'La boucle répète ce tour 4 fois.', 'Le robot a parcouru 4 côtés de 2 m et tourné de 360° : un carré de côté 2 m.'], why: [
+    ['On lit d’abord ce qui est répété.', 'Sur le dessin, la flèche montre un premier côté.'],
+    ['4 tours de boucle donnent 4 côtés et 4 virages.', 'Les 4 côtés sont tracés sur le dessin.'],
+    ['4 côtés égaux et 4 angles droits : c’est un carré.', 'Le robot revient à son point de départ.']], scene: XS('s21') };
 })((typeof window !== 'undefined' ? window : globalThis).Engine);
 
 /* Schémas des leçons : un dessin pour chaque idée. */
@@ -4363,6 +4534,33 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     return s + '</svg>';
   };
   E.exScene.s18 = function (p) { return cylSVG(p); };
+  E.exScene.s19 = function (p) {
+    var s = open(600, 200, 'Une droite des longitudes. Greenwich au centre, Madrid 4 degrés à gauche, Lyon 5 degrés à droite : écart de 9 degrés.'), i;
+    s += '<line class="tick" x1="60" y1="100" x2="540" y2="100"/>';
+    for (i = -10; i <= 10; i++) s += '<line class="tick" x1="' + (300 + i * 24) + '" y1="' + (i % 5 === 0 ? 90 : 95) + '" x2="' + (300 + i * 24) + '" y2="' + (i % 5 === 0 ? 110 : 105) + '"/>';
+    s += T(300, 130, '0° Greenwich', 'sm', 'middle') + T(60, 130, 'ouest', 'sm') + T(540, 130, 'est', 'sm', 'end');
+    if (p >= 1) s += '<circle class="seg on" cx="' + (300 - 4 * 24) + '" cy="100" r="9"/>' + T(300 - 4 * 24, 70, 'Madrid 4° O', 'a sm', 'middle') + '<circle class="seg on" cx="' + (300 + 5 * 24) + '" cy="100" r="9"/>' + T(300 + 5 * 24, 70, 'Lyon 5° E', 'a sm', 'middle');
+    if (p >= 2) s += brace(300 - 4 * 24, 300 + 5 * 24, 160, true) + T(300, 182, '4 + 5', 'a', 'middle');
+    if (p >= 3) s += T(300, 30, 'Écart = 9°', 'w', 'middle');
+    return s + '</svg>';
+  };
+  E.exScene.s20 = function (p) {
+    var s = open(600, 210, 'Patron d’un cube en croix : six carrés de 3 décimètres de côté. Un carré a pour aire 9 décimètres carrés, le patron 54.'), q = [[110, 20], [60, 70], [110, 70], [160, 70], [210, 70], [110, 120]], i, c = 50;
+    for (i = 0; i < 6; i++) s += '<rect class="seg' + ((p === 1 && i === 2) || p >= 2 ? ' on' : '') + '" x="' + q[i][0] + '" y="' + q[i][1] + '" width="' + c + '" height="' + c + '"/>';
+    if (p >= 1) s += T(135, 100, '9', p >= 2 ? 'on' : 'a', 'middle') + T(340, 70, 'Un carré : 3 × 3 = 9 dm²', 'a');
+    if (p >= 2) s += T(340, 110, '6 carrés identiques', 'a');
+    if (p >= 3) s += T(340, 150, '6 × 9 = 54 dm²', 'w');
+    return s + '</svg>';
+  };
+  E.exScene.s21 = function (p) {
+    var s = open(600, 220, 'Un robot trace un carré : avancer, tourner à droite, répété quatre fois.'), x0 = 70, y0 = 170, u = 90, i, pts = [[x0, y0], [x0 + u, y0], [x0 + u, y0 - u], [x0, y0 - u], [x0, y0]];
+    for (i = 0; i < 4; i++) if (p >= 1 && (p >= 2 || i === 0)) s += '<line class="tick" style="stroke-width:4;stroke:var(--accent)" x1="' + pts[i][0] + '" y1="' + pts[i][1] + '" x2="' + pts[i + 1][0] + '" y2="' + pts[i + 1][1] + '"/>';
+    s += '<circle class="seg on" cx="' + x0 + '" cy="' + y0 + '" r="8"/>' + T(x0 - 10, y0 + 24, 'départ', 'sm');
+    if (p >= 1) s += T(x0 + u / 2, y0 + 22, '2 m', 'a sm', 'middle');
+    s += T(300, 60, 'répéter 4 fois', 'a') + T(300, 90, '[ avancer de 2 m ;', '') + T(300, 120, '  tourner à droite de 90° ]', '');
+    if (p >= 3) s += T(300, 170, 'Carré de côté 2 m', 'w');
+    return s + '</svg>';
+  };
   E.SCENE = SC;
 
   /* Balance à deux plateaux avec aiguille : l'aiguille est au milieu quand les masses sont égales. */
@@ -4523,6 +4721,14 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     return s + '</svg>';
   }
   F.s18 = function () { return cylSVG(3).replace('</svg>', T(330, 190, 'Modèle 2 fois plus petit : volume ÷ 8', 'w') + '</svg>'); };
+  F.s19 = function () {
+    var s = open(600, 240, 'Le globe : équateur de latitude 0 degré et méridien de Greenwich de longitude 0 degré. Un point repéré par ses deux angles.');
+    s += '<circle class="seg" cx="170" cy="120" r="95"/><ellipse cx="170" cy="120" rx="95" ry="26" fill="none" stroke="var(--accent)" stroke-width="4"/><ellipse cx="170" cy="120" rx="26" ry="95" fill="none" stroke="currentColor" stroke-width="3"/>';
+    s += '<circle class="seg on" cx="206" cy="84" r="7"/>' + T(330, 50, 'Équateur : latitude 0°', 'a') + T(330, 90, 'Greenwich : longitude 0°', '') + T(330, 130, 'Un point : latitude + longitude', 'sm') + T(330, 170, 'Nord / sud · est / ouest', 'sm');
+    return s + '</svg>';
+  };
+  F.s20 = function () { return E.exScene.s20(3); };
+  F.s21 = function () { return E.exScene.s21(3); };
 
 })((typeof window !== 'undefined' ? window : globalThis).Engine);
 
@@ -4788,7 +4994,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
   function F(x) { return E.F(x); }
 
   function widgetRaw(sqId) {
-    var body = sqId === 's1' ? barFrac() : sqId === 's2' ? barPct() : sqId === 's3' ? propW() : sqId === 's4' ? areaW() : sqId === 's5' ? balW() : sqId === 's6' ? modW() : sqId === 's7' ? machW() : sqId === 's8' ? affW() : sqId === 's9' ? grapheW() : sqId === 's10' ? pythW() : sqId === 's11' ? thalesW() : sqId === 's12' ? trigoW() : sqId === 's13' ? statsW() : sqId === 's14' ? probaW() : sqId === 's15' ? diagW() : sqId === 's16' ? powW() : sqId === 's17' ? invW() : volW();
+    var body = sqId === 's1' ? barFrac() : sqId === 's2' ? barPct() : sqId === 's3' ? propW() : sqId === 's4' ? areaW() : sqId === 's5' ? balW() : sqId === 's6' ? modW() : sqId === 's7' ? machW() : sqId === 's8' ? affW() : sqId === 's9' ? grapheW() : sqId === 's10' ? pythW() : sqId === 's11' ? thalesW() : sqId === 's12' ? trigoW() : sqId === 's13' ? statsW() : sqId === 's14' ? probaW() : sqId === 's15' ? diagW() : sqId === 's16' ? powW() : sqId === 's17' ? invW() : sqId === 's18' ? volW() : sqId === 's19' ? sphW() : sqId === 's20' ? solW() : progW();
     return body;
   }
   /* ---------- Laboratoire : vues côte à côte, défis guidés ---------- */
@@ -5426,6 +5632,70 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     var agr = '<p style="margin:0">' + rich('Si on multiplie toutes les longueurs par $' + k + '$ : les longueurs sont multipliées par $' + k + '$, les aires par $' + (k * k) + '$, les volumes par $' + (k * k * k) + '$. Le nouveau volume est $' + (V * k * k * k) + '\\pi$.') + '</p>';
     return ctl + '<p style="margin:0" aria-live="polite">' + rich('$V=\\pi\\times' + r + '^{2}\\times' + h + '=' + V + '\\pi\\approx' + fmtc(Math.round(V * pi * 100) / 100) + '$') + ' m³</p>' + svg + agr;
   }
+  /* ---------- Widgets s19 à s21 ---------- */
+  function adjS(w, f, label, val, min, max, step, unitTxt) {
+    return '<div class="ctl"><span class="lab">' + label + '</span><button type="button" class="btn alt small" data-act="w-adj" data-w="' + w + '" data-f="' + f + '" data-d="' + (-step) + '" data-min="' + min + '" data-max="' + max + '"' + (val <= min ? ' disabled' : '') + ' aria-label="Moins">−</button><span class="val" aria-live="polite">' + val + (unitTxt || '') + '</span><button type="button" class="btn alt small" data-act="w-adj" data-w="' + w + '" data-f="' + f + '" data-d="' + step + '" data-min="' + min + '" data-max="' + max + '"' + (val >= max ? ' disabled' : '') + ' aria-label="Plus">+</button></div>';
+  }
+  function sphW() {
+    var w = wstate('sph', { la: 45, lo: -20 }), la = w.la, lo = w.lo, x = 300 + lo * 300 / 180 * 0.95, y = 120 - la * 100 / 90, i;
+    var ctl = adjS('sph', 'la', 'Latitude', la, -90, 90, 15, '°') + adjS('sph', 'lo', 'Longitude', lo, -180, 180, 15, '°');
+    var svg = '<svg viewBox="0 0 600 240" role="img" aria-label="Planisphère : un point à ' + Math.abs(la) + ' degrés ' + (la >= 0 ? 'nord' : 'sud') + ' et ' + Math.abs(lo) + ' degrés ' + (lo >= 0 ? 'est' : 'ouest') + '"><rect class="seg" x="15" y="20" width="570" height="200"/>';
+    for (i = -90; i <= 90; i += 30) svg += '<line class="tick" x1="15" y1="' + (120 - i * 100 / 90) + '" x2="585" y2="' + (120 - i * 100 / 90) + '"' + (i === 0 ? ' style="stroke-width:3;stroke:var(--accent)"' : '') + '/>';
+    for (i = -180; i <= 180; i += 30) svg += '<line class="tick" x1="' + (300 + i * 285 / 180) + '" y1="20" x2="' + (300 + i * 285 / 180) + '" y2="220"' + (i === 0 ? ' style="stroke-width:3"' : '') + '/>';
+    svg += '<text class="svgtxt a sm" x="20" y="116">équateur 0°</text><text class="svgtxt sm" x="304" y="34">Greenwich 0°</text><circle class="seg on" cx="' + x + '" cy="' + y + '" r="8"/></svg>';
+    var txt = '<p style="margin:0" aria-live="polite"><strong>Point :</strong> latitude ' + Math.abs(la) + '° ' + (la >= 0 ? 'nord' : 'sud') + ', longitude ' + Math.abs(lo) + '° ' + (lo >= 0 ? 'est' : 'ouest') + '.</p><p style="margin:0">' + rich('Écart avec le pôle le plus proche : $90-' + Math.abs(la) + '=' + (90 - Math.abs(la)) + '$° ; décalage horaire avec Greenwich : $' + Math.abs(lo) + '\\div15\\approx' + fmtc(Math.round(Math.abs(lo) / 15 * 100) / 100) + '$ h.') + '</p>';
+    return ctl + svg + txt;
+  }
+  function solW() {
+    var w = wstate('sol', { a: 3, b: 2, c: 1 }), H = [w.a, w.b, w.c], tot = H[0] + H[1] + H[2], i, j, svg;
+    var ctl = adj('sol', 'a', 'Colonne 1', w.a, 0, 4) + adj('sol', 'b', 'Colonne 2', w.b, 0, 4) + adj('sol', 'c', 'Colonne 3', w.c, 0, 4);
+    svg = '<svg viewBox="0 0 600 200" role="img" aria-label="Empilement de ' + tot + ' cubes en 3 colonnes de ' + H.join(', ') + ' cubes. Vue de face à gauche, vue de dessus à droite.">';
+    svg += '<text class="svgtxt sm" x="30" y="20">Vue de face</text><text class="svgtxt sm" x="340" y="20">Vue de dessus</text>';
+    for (i = 0; i < 3; i++) {
+      for (j = 0; j < H[i]; j++) svg += '<rect class="seg on" x="' + (40 + i * 50) + '" y="' + (160 - (j + 1) * 30) + '" width="48" height="28"/>';
+      svg += '<rect class="seg' + (H[i] ? ' on' : '') + '" x="' + (340 + i * 50) + '" y="40" width="48" height="48"/><text class="svgtxt" x="' + (364 + i * 50) + '" y="72" text-anchor="middle">' + H[i] + '</text>';
+    }
+    svg += '<text class="svgtxt a" x="340" y="130">Vue de dessus : chaque case dit la hauteur.</text><text class="svgtxt a" x="340" y="160">Total : ' + H.join(' + ') + ' = ' + tot + ' cubes</text></svg>';
+    var cube = '<p style="margin:0">' + rich('Un cube a $6$ faces, $8$ sommets, $12$ arêtes : $6+8-12=2$.') + '</p>';
+    return ctl + svg + cube;
+  }
+  /* Mini-éditeur de blocs façon Scratch : robot sur une grille */
+  var PG = { n: 6, M: [
+    { t: 'Atteins l’étoile', goal: [3, 5], hint: 'Avance 3 fois.', check: function (r) { return r.x === 3 && r.y === 5; } },
+    { t: 'Atteins l’étoile avec une boucle', goal: [3, 2], hint: 'Utilise « répéter ».', check: function (r, w) { return r.x === 3 && r.y === 2 && w.prog.some(function (t) { return t.charAt(0) === 'R'; }); } },
+    { t: 'Fais un carré de côté 2 et reviens au départ', goal: [0, 5], hint: 'répéter 4 fois [avancer, avancer, tourner à gauche] : le robot est dans le coin bas, il doit monter.', check: function (r, w) { return r.x === 0 && r.y === 5 && r.trail >= 8 && w.prog.some(function (t) { return t.charAt(0) === 'R'; }); } }
+  ] };
+  function pgRun(prog) {
+    var out = [], st = [[]], i, t, top, x = 0, y = 5, d = 0, trail = 0, pts = [[0, 5]], DX = [1, 0, -1, 0], DY = [0, 1, 0, -1], bad = '', acts = [];
+    for (i = 0; i < prog.length; i++) {
+      t = prog[i];
+      if (t.charAt(0) === 'R') st.push({ n: +t.slice(1), body: [] });
+      else if (t === '}') { if (st.length > 1) { top = st.pop(); var body = top.body, k; for (k = 0; k < top.n; k++) (st[st.length - 1].body || st[st.length - 1]).push.apply(st[st.length - 1].body || st[st.length - 1], body); } }
+      else (st[st.length - 1].body || st[st.length - 1]).push(t);
+    }
+    while (st.length > 1) { top = st.pop(); var b2 = top.body, k2; for (k2 = 0; k2 < top.n; k2++) (st[st.length - 1].body || st[st.length - 1]).push.apply(st[st.length - 1].body || st[st.length - 1], b2); }
+    acts = st[0]; if (acts.body) acts = acts.body;
+    for (i = 0; i < acts.length && i < 200; i++) {
+      if (acts[i] === 'A') { var nx = x + DX[d], ny = y + DY[d]; if (nx < 0 || ny < 0 || nx >= PG.n || ny >= PG.n) { bad = 'Le robot est sorti de la grille : change ton programme.'; break; } x = nx; y = ny; trail++; pts.push([x, y]); }
+      else if (acts[i] === 'D') d = (d + 1) % 4; else d = (d + 3) % 4;
+    }
+    return { x: x, y: y, d: d, trail: trail, pts: pts, bad: bad, n: acts.length };
+  }
+  function progW() {
+    var w = wstate('prog', { m: 0, prog: [], score: 0, vies: 3 }), M = PG.M[w.m], r = pgRun(w.prog), ok = M.check(r, w), i, c = 46, g = 20, svg, lbl = { A: 'avancer', G: '↶ gauche', D: '↷ droite', '}': 'fin }' }, depth = 0, lines;
+    var tabs = '<div class="tabs" role="group" aria-label="Défi">' + PG.M.map(function (m, k) { return '<button type="button" data-act="prog-m" data-i="' + k + '" aria-pressed="' + (w.m === k) + '">Défi ' + (k + 1) + '</button>'; }).join('') + '</div>';
+    var pal = ['A', 'G', 'D', 'R2', 'R3', 'R4', '}'].map(function (t) { return '<button type="button" class="btn alt small" data-act="prog-add" data-t="' + t + '">' + (t.charAt(0) === 'R' && t !== 'R' ? 'répéter ' + t.slice(1) + ' fois {' : lbl[t]) + '</button>'; }).join(' ');
+    var del = '<button type="button" class="btn quiet small" data-act="prog-del"' + (w.prog.length ? '' : ' disabled') + '>Retirer le dernier bloc</button> <button type="button" class="btn quiet small" data-act="prog-clear"' + (w.prog.length ? '' : ' disabled') + '>Tout effacer</button>';
+    lines = w.prog.length ? w.prog.map(function (t) { var o; if (t === '}') depth = Math.max(0, depth - 1); o = '<li style="margin-left:' + depth * 18 + 'px">' + (t.charAt(0) === 'R' ? 'répéter ' + t.slice(1) + ' fois {' : lbl[t]) + '</li>'; if (t.charAt(0) === 'R') depth++; return o; }).join('') : '<li class="muted">Ajoute des blocs avec les boutons.</li>';
+    svg = '<svg viewBox="0 0 ' + (PG.n * c + 40) + ' ' + (PG.n * c + 40) + '" role="img" aria-label="Grille de 6 par 6 : le robot est en ' + (r.x + 1) + ', ' + (6 - r.y) + '. L’étoile est en ' + (M.goal[0] + 1) + ', ' + (6 - M.goal[1]) + '.">';
+    for (i = 0; i < PG.n * PG.n; i++) svg += '<rect class="seg" x="' + (g + (i % 6) * c) + '" y="' + (g + Math.floor(i / 6) * c) + '" width="' + c + '" height="' + c + '"/>';
+    svg += '<polyline fill="none" stroke="var(--accent)" stroke-width="5" points="' + r.pts.map(function (p) { return (g + p[0] * c + c / 2) + ',' + (g + p[1] * c + c / 2); }).join(' ') + '"/>';
+    svg += '<text class="svgtxt" x="' + (g + M.goal[0] * c + c / 2) + '" y="' + (g + M.goal[1] * c + c / 2 + 8) + '" text-anchor="middle" font-size="26">★</text><circle class="seg on" cx="' + (g + r.x * c + c / 2) + '" cy="' + (g + r.y * c + c / 2) + '" r="12"/><text class="svgtxt on" x="' + (g + r.x * c + c / 2) + '" y="' + (g + r.y * c + c / 2 + 5) + '" text-anchor="middle">' + ['→', '↓', '←', '↑'][r.d] + '</text>';
+    svg += '<text class="svgtxt sm" x="' + (g + c / 2) + '" y="' + (g + PG.n * c + 16) + '" text-anchor="middle">départ</text></svg>';
+    var msg = '<p style="margin:0" aria-live="polite">' + (r.bad ? '<strong>' + r.bad + '</strong>' : ok ? '<strong>Bravo : le défi est réussi avec ' + w.prog.length + ' blocs !</strong>' : 'Défi : ' + M.t + '. <span class="muted">Indice : ' + M.hint + '</span>') + '</p>';
+    var ev = '<section class="card"><h3 style="margin:0">Événement et variable</h3><p style="margin:0">Quand on <strong>appuie sur espace</strong> : score ← score + 5, puis si score &gt; 10 alors vies ← vies + 1 (une seule fois).</p><p style="margin:0" aria-live="polite">Score : <strong>' + w.score + '</strong> · Vies : <strong>' + w.vies + '</strong></p><p style="margin:0"><button type="button" class="btn small" data-act="prog-key">Appuyer sur espace</button> <button type="button" class="btn quiet small" data-act="prog-reset">Remettre à zéro</button></p></section>';
+    return tabs + msg + '<div class="row" style="flex-wrap:wrap;gap:6px">' + pal + '</div>' + '<div class="row" style="flex-wrap:wrap;align-items:flex-start;gap:12px"><div style="flex:1 1 140px"><ol style="list-style:none;padding:0;margin:0">' + lines + '</ol><p style="margin:4px 0">' + del + '</p></div><div style="flex:1 1 220px;max-width:320px">' + svg + '</div></div>' + ev;
+  }
   function extraManip(id) {
     var list = {
       r1: [['Arrondir un nombre', 'Choisis un nombre, puis regarde sur la droite quel entier ou quel dixième est le plus proche.', roundW]],
@@ -5632,7 +5902,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
   }
 
   /* ---------- Navigation ---------- */
-  var VIEWS = ['referentiel', 'sequence-s13', 'sequence-s14', 'sequence-s15', 'sequence-s16', 'sequence-s17', 'sequence-s18', 'controle5', 'sequence-s10', 'sequence-s11', 'sequence-s12', 'controle4', 'examen', 'auto-A', 'auto-B', 'auto-C', 'auto-D', 'auto-E', 'auto-F', 'auto-G', 'auto-H', 'auto-I', 'auto-J', 'auto-K', 'auto-L', 'auto-M', 'sequence-s7', 'sequence-s8', 'sequence-s9', 'controle3', 'sonde', 'detour-r1', 'detour-r2', 'detour-r3', 'detour-r4', 'detour-r5', 'detour-r6', 'detour-r7', 'detour-r8', 'detour-r9', 'detour-r10', 'reviser', 'accueil', 'contrat', 'diagnostic', 'parcours', 'sequence-s1', 'sequence-s2', 'sequence-s3', 'sequence-s4', 'sequence-s5', 'sequence-s6', 'controle', 'controle2', 'notes', 'coach'];
+  var VIEWS = ['referentiel', 'sequence-s13', 'sequence-s14', 'sequence-s15', 'sequence-s16', 'sequence-s17', 'sequence-s18', 'sequence-s19', 'sequence-s20', 'sequence-s21', 'controle5', 'sequence-s10', 'sequence-s11', 'sequence-s12', 'controle4', 'examen', 'auto-A', 'auto-B', 'auto-C', 'auto-D', 'auto-E', 'auto-F', 'auto-G', 'auto-H', 'auto-I', 'auto-J', 'auto-K', 'auto-L', 'auto-M', 'sequence-s7', 'sequence-s8', 'sequence-s9', 'controle3', 'sonde', 'detour-r1', 'detour-r2', 'detour-r3', 'detour-r4', 'detour-r5', 'detour-r6', 'detour-r7', 'detour-r8', 'detour-r9', 'detour-r10', 'reviser', 'accueil', 'contrat', 'diagnostic', 'parcours', 'sequence-s1', 'sequence-s2', 'sequence-s3', 'sequence-s4', 'sequence-s5', 'sequence-s6', 'controle', 'controle2', 'notes', 'coach'];
   function go(v, keepScroll) {
     if (VIEWS.indexOf(v) < 0) v = 'accueil';
     ui.view = v; ui.focus = '#h1'; ui.dlgFb = null;
@@ -5904,13 +6174,16 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
       ['2.4', 'Fonction linéaire, proportionnalité, pourcentages', ['s8', 's3', 's2']],
       ['3.1', 'Effet d’un agrandissement ou d’une réduction sur longueurs, aires, volumes', ['s18']],
       ['3.2', 'Volume d’un cylindre droit ou d’une boule', ['s18']],
+      ['4.1', 'Se repérer sur une sphère : latitude et longitude', ['s19']],
+      ['4.2', 'Représenter des solides, patrons, vision de l’espace', ['s20']],
       ['4.3', 'Rapports trigonométriques dans le triangle rectangle', ['s12']],
-      ['4.4', 'Proportionnalité des longueurs : théorème de Thalès', ['s11']]
+      ['4.4', 'Proportionnalité des longueurs : théorème de Thalès', ['s11']],
+      ['5', 'Écrire, tester et corriger un programme simple : boucles, variables, événements, scripts parallèles', ['s21']]
     ];
     var h = '<h1 id="h1" tabindex="-1">Mon parcours et le référentiel de 3e EA</h1><p>Ce parcours suit le référentiel de formation de la 3e de l’enseignement agricole (maths, cycle 4). Voici où retrouver chaque attendu.</p>';
     h += '<section class="card"><h2>Attendus et séquences</h2><div class="stack">' + rows.map(function (r) { return '<div class="skill stack"><span><strong>' + r[0] + '</strong> ' + esc(r[1]) + '</span><span class="row" style="flex-wrap:wrap">' + lk(r[2]) + '</span></div>'; }).join('') + '</div></section>';
     h += '<section class="card"><h2>Rappels de 4e EA</h2><p class="muted" style="margin:0">Ces notions sont du programme de 4e : elles servent partout en 3e.</p><div class="row" style="flex-wrap:wrap">' + lk(['s10', 's4', 'r8', 'r9']) + '</div></section>';
-    h += callout('info', 'Pas encore dans ce parcours', '<p>4.1 se repérer sur une sphère ; 4.2 représenter des solides et lire l’espace ; objectif 5 : programmer avec Scratch. Ces points se travaillent avec ton moniteur ou ta monitrice, en classe et en atelier.</p>');
+    h += callout('info', 'À savoir', '<p>Pour la programmation, ce parcours propose un petit éditeur de blocs qui ressemble à Scratch. Le logiciel Scratch lui-même se travaille en classe avec ton moniteur ou ta monitrice.</p>');
     h += '<p class="small muted">Source : Référentiel de formation 4e et 3e de l’enseignement agricole (cycle 4), ministère de l’Agriculture.</p>';
     return h + '<div class="row end"><button type="button" class="btn" data-act="go" data-v="parcours">Retour à mon parcours</button></div>';
   }
@@ -5920,8 +6193,8 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     h += modSection(1, 'Module 1 : Nombres et proportionnalité', 'Chaque séquence a quatre étapes : comprendre, s’entraîner, consolider, faire le point avec ton coach.');
     h += modSection(2, 'Module 2 : Calcul littéral et équations', 'Tu peux commencer quand tu veux. Il est plus confortable après le module 1, surtout pour les fractions et les opérations.');
     h += modSection(3, 'Module 3 : Fonctions', 'Image, antécédent, fonction linéaire et graphique. Les fonctions affines sont un complément : elles ne sont pas dans le référentiel de 3e EA.');
-    h += modSection(4, 'Module 4 : Géométrie', 'Thalès, trigonométrie, volumes et agrandissements. Pythagore est un rappel de 4e EA : il sert dans presque tous les problèmes.');
-    h += modSection(5, 'Module 5 : Données et probabilités', 'Moyenne, médiane, probabilités et lecture de diagrammes : des points à gagner chaque année.');
+    h += modSection(4, 'Module 4 : Géométrie', 'Thalès, trigonométrie, volumes, sphère et solides. Pythagore est un rappel de 4e EA : il sert dans presque tous les problèmes.');
+    h += modSection(5, 'Module 5 : Données, probabilités et programmation', 'Moyenne, médiane, probabilités, lecture de diagrammes et petits programmes à blocs.');
     h += '<section class="card" style="border-style:dashed"><h2 style="margin:0;font-size:1.05rem">Et le référentiel de 3e EA ?</h2><p style="margin:0">Retrouve où chaque attendu du référentiel est travaillé dans ce parcours.</p><div class="row end"><button type="button" class="btn quiet" data-act="go" data-v="referentiel">Voir la correspondance</button></div></section>';
     return h;
   }
@@ -6517,7 +6790,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
       case 'sequence-s1': case 'sequence-s2': case 'sequence-s3': case 'sequence-s4': case 'sequence-s5': case 'sequence-s6': body = viewSequence(ui.view.split('-')[1]); break;
       case 'controle': body = viewControle(1); break;
       case 'controle2': body = viewControle(2); break;
-      case 'sequence-s13': case 'sequence-s14': case 'sequence-s15': case 'sequence-s16': case 'sequence-s17': case 'sequence-s18': body = viewSequence(ui.view.split('-')[1]); break;
+      case 'sequence-s13': case 'sequence-s14': case 'sequence-s15': case 'sequence-s16': case 'sequence-s17': case 'sequence-s18': case 'sequence-s19': case 'sequence-s20': case 'sequence-s21': body = viewSequence(ui.view.split('-')[1]); break;
       case 'controle5': body = viewControle(5); break;
       case 'sequence-s10': case 'sequence-s11': case 'sequence-s12': body = viewSequence(ui.view.split('-')[1]); break;
       case 'controle4': body = viewControle(4); break;
@@ -6610,6 +6883,12 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
       case 'w-k': w = ui.w.frac; w.k = Math.max(0, Math.min(w.n, w.k + +d.d)); render(); break;
       case 'w-pq': ui.w.pct.k = (+d.p) / 5; render(); break;
       case 'w-pk': w = ui.w.pct; w.k = Math.max(0, Math.min(20, w.k + +d.d)); render(); break;
+      case 'prog-m': w = ui.w.prog; w.m = +d.i; w.prog = []; render(); break;
+      case 'prog-add': w = ui.w.prog; if (w.prog.length < 40) w.prog.push(d.t); render(); break;
+      case 'prog-del': ui.w.prog.prog.pop(); render(); break;
+      case 'prog-clear': ui.w.prog.prog = []; render(); break;
+      case 'prog-key': w = ui.w.prog; w.score += 5; if (w.score > 10 && w.vies === 3) w.vies = 4; render(); break;
+      case 'prog-reset': w = ui.w.prog; w.score = 0; w.vies = 3; render(); break;
       case 'w-adj': w = ui.w[d.w]; w[d.f] = Math.max(+d.min, Math.min(+d.max, w[d.f] + +d.d)); render(); break;
       case 'w-t': w = ui.w.prop; w.n = Math.max(0, Math.min(8, w.n + +d.d)); render(); break;
       case 'pick': doAnswer(d.ctx, null, +d.i); break;

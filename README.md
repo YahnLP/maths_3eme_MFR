@@ -5,3 +5,7 @@ Parcours de remise à niveau et de coaching en mathématiques, en ligne, adapté
 Page unique : index.html. L'avancement reste dans le navigateur de l'élève.
 
 Adresse : https://yahnlp.github.io/maths_3eme_MFR/ (à ne pas changer pendant la période pilote).
+
+## Scratch
+
+Le dossier `scratch/` contient une copie de l’éditeur Scratch 3 (AGPL-3.0), ouverte depuis la séquence « Programmer ». Voir `scratch/LISEZMOI.txt`.

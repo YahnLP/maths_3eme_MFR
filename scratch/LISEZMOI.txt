@@ -1,0 +1,4 @@
+Copie de l'éditeur Scratch 3 (scratch-gui 5.3.0) hébergée avec ce parcours.
+Code source : https://github.com/scratchfoundation/scratch-gui (licence AGPL-3.0, voir LICENSE).
+Scratch est un projet de la Fondation Scratch (https://scratch.mit.edu). Cette copie n'est pas officielle.
+Compilée sans modification du code, avec un fichier micro:bit vide (extension micro:bit non disponible).

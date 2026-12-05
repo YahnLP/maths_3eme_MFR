@@ -381,6 +381,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
 /* Grand écran : l'en-tête est assez large pour que le menu ne défile pas (zones de clic complètes) */
 @media (min-width: 56.01rem) { .top-in { max-width: 72rem; } .top-in nav { overflow: visible; flex-wrap: nowrap; } }
 .sitefoot p{max-width:none}
+.sitefoot a{display:inline-flex;line-height:0;border-radius:4px}
 
 </style>
 </head>
@@ -6884,7 +6885,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
 
   /* ---------- Rendu ---------- */
   function footerHTML() {
-    return '<footer class="sitefoot"><img class="sitelogo" src="logo-formaxionlandes.png" alt="Formaxion Landes" onerror="this.style.display=\'none\'"><p class="small muted" style="margin:0">Parcours maths 3e MFR (enseignement agricole) · Formaxion Landes · Conçu par <strong>Yahn LE PRETTRE</strong></p></footer>';
+    return '<footer class="sitefoot"><a href="https://formaxionlandes.fr" target="_blank" rel="noopener" aria-label="Formaxion Landes (ouvre formaxionlandes.fr dans un nouvel onglet)"><img class="sitelogo" src="logo-formaxionlandes.png" alt="Formaxion Landes" onerror="this.style.display=\'none\'"></a><p class="small muted" style="margin:0">Parcours maths 3e MFR (enseignement agricole) · Conçu par <strong>Yahn LE PRETTRE</strong> – MFR de Pontonx</p></footer>';
   }
   function render() {
     ui.say = [];

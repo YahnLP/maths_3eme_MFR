@@ -398,6 +398,11 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
 :root[data-skin="sombre"] #rguide i, :root[data-skin="contraste"] #rguide i { background: rgba(0, 0, 0, .6); }
 @media print { #rguide { display: none !important; } }
 
+/* Situation professionnelle d'accroche */
+.lc-pro { background: var(--accent-soft); border-left: 4px solid var(--accent); border-radius: 8px; padding: .7rem .9rem; margin: .6rem 0 .9rem; display: flex; flex-direction: column; gap: .3rem; align-items: flex-start; }
+.lc-pro-tag { font-family: var(--font-head); font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
+:root[data-dys] .lc-pro-tag { text-transform: none; letter-spacing: .02em; }
+
 </style>
 </head>
 <body>
@@ -4392,6 +4397,48 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     };
     Object.keys(D).forEach(function (k) { E.LECONS[k] = D[k][0]; E.LECONS[k].situation = D[k][1]; E.LECONS[k].voir = D[k][2]; });
   })();
+  /* Situations professionnelles d’accroche (une par leçon) */
+  (function () {
+    var PRO = {
+      s1: ['Restauration', 'Un traiteur prépare 36 parts de tarte. Les $\\frac{3}{4}$ sont déjà réservées. Combien de parts sont réservées ?'],
+      s2: ['Commerce', 'En magasin, un pull à 80 € est soldé à −25 %. Le client demande : « Combien je paie ? » Comment répondre vite et sans erreur ?'],
+      s3: ['Services à la personne', 'À la maison de retraite, la recette de soupe est prévue pour 4 personnes. Il y a 10 résidents à midi. Quelles quantités prépares-tu ?'],
+      s4: ['Commerce', 'À la caisse, tu dois calculer le prix de 3 articles à 12 € et de 3 articles à 8 €. Peut-on calculer plus vite qu’en faisant deux multiplications ?'],
+      s5: ['Mécanique auto', 'Un garage facture 35 € de forfait, puis 40 € par heure. Le client a payé 115 €. Combien d’heures le mécanicien a-t-il travaillé ?'],
+      s6: ['Animation', 'Pour une sortie, le centre paie 60 € de transport, puis 8 € par enfant. Le budget est de 140 €. Combien d’enfants peut-on emmener ?'],
+      s7: ['Commerce', 'Dans un magasin, le prix à payer dépend du nombre d’articles achetés. Si tu connais le nombre d’articles, peux-tu toujours retrouver le prix ? Et l’inverse ?'],
+      s8: ['Coiffure', 'Un salon facture 3 € de shampooing, puis 2 € par minute de soin. Comment décrire le prix à payer selon la durée ?'],
+      s9: ['Électricité', 'Sur un graphique, on lit la consommation électrique d’un four en fonction du temps. Comment lire la valeur au bout de 3 heures ?'],
+      s10: ['Bâtiment', 'Un maçon trace un coin droit avec une corde : 3 m d’un côté, 4 m de l’autre. Combien doit mesurer la diagonale pour que l’angle soit droit ?'],
+      s11: ['Bâtiment', 'Sur un toit, une poutre est parallèle au bord. Elle coupe deux chevrons à des hauteurs différentes. Comment calculer sa longueur sans la mesurer ?'],
+      s12: ['Bâtiment', 'Un couvreur pose une échelle de 5 m contre un mur. Quel angle fait-elle avec le sol quand son pied est à 2 m du mur ?'],
+      s13: ['Commerce', 'Un vendeur a relevé les pointures vendues dans la semaine. Quelle pointure doit-il commander le plus ? Faut-il regarder la moyenne ou la médiane ?'],
+      s14: ['Animation', 'Dans un jeu de kermesse, on tire une boule dans un sac : 3 rouges, 5 bleues. Quelle est la chance de gagner avec une boule rouge ?'],
+      s15: ['Services à la personne', 'Un diagramme circulaire montre les repas préférés des résidents. Comment savoir combien de personnes choisissent le poisson ?'],
+      s16: ['Informatique', 'Un technicien lit la taille d’un fichier vidéo : 45 000 Ko. Pour l’écrire court sur une fiche, comment le noter avec une puissance de 10 ?'],
+      s17: ['Mécanique auto', 'Un mécanicien a $\\frac{3}{4}$ de litre d’huile dans un bidon et en verse $\\frac{1}{8}$ de litre dans le moteur. Quelle quantité reste-t-il dans le bidon ?'],
+      s18: ['Restauration', 'Un traiteur remplit un cylindre de 10 cm de diamètre et de 12 cm de haut avec de la sauce. Combien de litres faut-il pour 20 pots ?'],
+      s19: ['Hôtellerie', 'Un agent de voyages doit situer deux villes sur le globe : l’une à 48° de latitude nord, l’autre à 40° sud. Comment les repérer et les comparer ?'],
+      s20: ['Bâtiment', 'Un menuisier doit fabriquer une boîte à partir d’un plan. Comment passer du solide aux pièces à découper (le patron) ?'],
+      s21: ['Électronique', 'Un montage allume une LED quand on appuie sur un bouton, puis l’éteint 5 secondes plus tard. Comment décrire ces étapes à une machine ?'],
+      r1: ['Commerce', 'À la caisse, un client paie 12,35 € avec un billet de 20 €. Comment calcules-tu la monnaie à rendre sans te tromper ?'],
+      r2: ['Restauration', 'En salle, le serveur additionne vite 7 menus à 8 €. Comment calculer de tête sans la calculatrice ?'],
+      r3: ['Commerce', 'À la caisse, 1 cahier à 3 € et 4 stylos à 5 € pièce. Quel calcul faire en premier pour trouver le total ?'],
+      r4: ['Mécanique auto', 'Dans l’atelier, il fait −3 °C le matin et la température monte de 8 °C. Quelle température affiche le thermomètre ?'],
+      r5: ['Restauration', 'Au restaurant, on partage une pizza en 2 parts, une autre en 4. Les parts de $\\frac{1}{2}$ et de $\\frac{2}{4}$ sont-elles égales ?'],
+      r6: ['Animation', 'L’animateur prévoit un film de 1 h 30 pour le goûter de 16 h. À quelle heure finira-t-il ? Combien de minutes cela fait-il ?'],
+      r7: ['Informatique', 'Un technicien doit estimer la mémoire d’un serveur : elle double à chaque mise à niveau. Combien aura-t-on après 4 mises à niveau ?'],
+      r8: ['Bâtiment', 'Un carreleur veut un carré de 36 dm² de surface. Quelle longueur de côté doit-il découper ?'],
+      r9: ['Bâtiment', 'Pour une terrasse de 8 m sur 5 m, il faut une barrière autour et du carrelage dessus. Quelle quantité de chaque ?'],
+      r10: ['Commerce', 'En magasin, 3 kg de pommes coûtent 7,50 €. Combien coûteront 5 kg ? Comment le vendeur répond-il sans hésiter ?'],
+      r11: ['Commerce', 'Un vendeur doit ranger trois produits du moins cher au plus cher, avec des prix écrits en fraction et en décimal. Comment les comparer ?'],
+      r12: ['Bâtiment', 'Un maçon trace un repère au sol pour placer des piliers. Comment indiquer la position de chaque pilier avec des nombres ?'],
+      r13: ['Restauration', 'Un pâtissier moule une pyramide au chocolat. Quelle quantité de chocolat faut-il, par rapport à un bloc de même base et de même hauteur ?'],
+      r14: ['Bâtiment', 'Un charpentier relie le milieu de deux chevrons avec une latte. Quelle longueur doit avoir cette latte par rapport à la base ?'],
+      r15: ['Coiffure', 'Un coiffeur règle un fauteuil en forme de losange. Comment trouver les angles du losange sans les mesurer ?']
+    };
+    Object.keys(PRO).forEach(function (k) { if (E.LECONS[k]) E.LECONS[k].pro = { metier: PRO[k][0], texte: PRO[k][1] }; });
+  })();
 })((typeof window !== 'undefined' ? window : globalThis).Engine);
 
 /* Schémas des leçons : un dessin pour chaque idée. */
@@ -6519,6 +6566,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     var Lc = E.LECONS && E.LECONS[id]; if (!Lc) return '';
     opts = opts || {}; var short = !!S.lcShort;
     var h = '<section class="card lecon" aria-labelledby="lk-' + id + '"><div class="row"><h2 id="lk-' + id + '" class="grow" style="margin:0">' + (opts.letter ? opts.letter + '. ' : '') + 'Je regarde</h2><button type="button" class="btn quiet small" data-act="lc-short" aria-pressed="' + short + '">' + (short ? 'Version détaillée' : 'Version courte') + '</button></div>';
+    if (Lc.pro) h += '<div class="lc-pro"><span class="lc-pro-tag">Situation pro · ' + esc(Lc.pro.metier) + '</span><p style="margin:0">' + rich(Lc.pro.texte) + '</p>' + sayBtn(Lc.pro.texte.replace(/\*\*/g, '')) + '</div>';
     h += '<div class="lk-body"><div class="lc-situ"><p style="margin:0">' + rich(Lc.situation) + '</p>' + sayBtn((Lc.situation + ' ' + Lc.voir.join(' ')).replace(/\*\*/g, '')) + '</div>' + lessonFig(id);
     if (!short) h += '<ol class="lc-voir">' + Lc.voir.map(function (v) { return '<li>' + rich(v) + '</li>'; }).join('') + '</ol>';
     h += '<div class="lc-idee"><p style="margin:0"><strong>En résumé :</strong> ' + rich(Lc.idee) + '</p></div></div></section>';

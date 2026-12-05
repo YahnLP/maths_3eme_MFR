@@ -383,6 +383,21 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
 .sitefoot p{max-width:none}
 .sitefoot a{display:inline-flex;line-height:0;border-radius:4px}
 
+/* Aides : une phrase par ligne */
+.ln { display: block; }
+.ln + .ln { margin-top: .35em; }
+/* Profil dyslexie : formules plus grandes et mieux contrastées */
+:root[data-dys] math { font-size: 1.32em; }
+:root[data-dys] .prompt, :root[data-dys] .lc-regle { background-color: var(--card); }
+/* Guide de lecture */
+#rguide { display: none; }
+:root[data-rule] #rguide { display: block; position: fixed; inset: 0; z-index: 40; pointer-events: none; }
+#rguide i { position: absolute; left: 0; right: 0; background: rgba(20, 20, 30, .42); }
+#rguide .rt { top: 0; height: var(--ry, 40vh); }
+#rguide .rb { top: calc(var(--ry, 40vh) + 3.4rem); bottom: 0; }
+:root[data-skin="sombre"] #rguide i, :root[data-skin="contraste"] #rguide i { background: rgba(0, 0, 0, .6); }
+@media print { #rguide { display: none !important; } }
+
 </style>
 </head>
 <body>
@@ -4926,7 +4941,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
   function fresh() {
     return {
       v: 1,
-      profile: { dys: false, calc: false, praxie: false, skin: 'auto', size: 100, choice: false, keypad: false, simple: false, guided: false, tts: false, calm: false },
+      profile: { dys: false, calc: false, praxie: false, skin: 'auto', size: 100, choice: false, keypad: false, simple: false, guided: false, tts: false, calm: false, rule: false },
       coach: { done: false, prenom: '', base: ['', '', ''], objectif: '', confiance: 3, anxiete: 3, debut: '', freq: 3 },
       cur: '',
       sess: [],
@@ -4977,6 +4992,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     function set(n, on) { if (on) r.setAttribute(n, ''); else r.removeAttribute(n); }
     set('data-dys', p.dys); set('data-calc', p.calc); set('data-praxie', p.praxie); set('data-calm', p.calm);
     if (p.skin && p.skin !== 'auto') r.setAttribute('data-skin', p.skin); else r.removeAttribute('data-skin');
+    set('data-rule', p.rule);
     r.style.setProperty('--fsz', p.size);
   }
   var PRESETS = {
@@ -5326,8 +5342,15 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     return '<form data-form="answer" data-ctx="' + ctx + '" novalidate><div class="ans"><label for="' + id + '">Ma réponse</label><input class="big" id="' + id + '" type="text" inputmode="' + (P_.keypad ? 'none' : 'decimal') + '" autocomplete="off" autocapitalize="off" spellcheck="false" value="' + esc(r.last || '') + '"' + (P_.keypad ? ' readonly' : '') + '> ' + unitSuffix(item) +
       '<button class="btn" type="submit">Valider</button></div>' + hint + '</form>' + kp;
   }
+  /* Aides : une phrase par ligne (les formules entre $…$ ne sont jamais coupées). */
+  function rl(t) {
+    var m = [], x = String(t).replace(/\$\$[\s\S]*?\$\$|\$[^$]*\$/g, function (a) { m.push(a); return '\u0001' + (m.length - 1) + '\u0002'; });
+    var parts = x.split(/(?<=[.!?…])\s+(?=[A-ZÀÂÉÈÊÎÔÙÛÇ\u0001«])/);
+    if (parts.length < 2) return rich(t);
+    return parts.map(function (q) { return '<span class="ln">' + rich(q.replace(/\u0001(\d+)\u0002/g, function (a, i) { return m[+i]; })) + '</span>'; }).join('');
+  }
   function solutionHTML(item) {
-    return '<div class="card" style="background:var(--paper)"><h3>La méthode pas à pas</h3>' + item.solution.map(function (s) { return '<p>' + rich(s) + '</p>'; }).join('') + '</div>';
+    return '<div class="card" style="background:var(--paper)"><h3>La méthode pas à pas</h3>' + item.solution.map(function (s) { return '<p>' + rl(s) + '</p>'; }).join('') + '</div>';
   }
 
   /* Carte d'exercice. opts : {mode:'diag'|'train'|'ctrl', label, next, nextLabel, help} */
@@ -5341,7 +5364,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     } else {
       h += answerArea(item, r, ctx, opts);
       h += '<div id="fb" role="status" aria-live="polite" tabindex="-1">' + (r.fb || '') + '</div>' + whyHTML(r, ctx);
-      if (r.shown && opts.mode === 'train') h += '<ol class="small" style="margin:0">' + item.hints.slice(0, r.shown).map(function (t) { return '<li>' + rich(t) + '</li>'; }).join('') + '</ol>';
+      if (r.shown && opts.mode === 'train') h += '<ol class="small" style="margin:0">' + item.hints.slice(0, r.shown).map(function (t) { return '<li>' + rl(t) + '</li>'; }).join('') + '</ol>';
       var btns = '';
       if (opts.mode === 'train') btns += '<button type="button" class="btn quiet small" data-act="help" data-ctx="' + ctx + '">Je ne sais pas, aide-moi</button>';
       if (opts.mode === 'diag' || opts.mode === 'ctrl') btns += '<button type="button" class="btn quiet small" data-act="skip" data-ctx="' + ctx + '">' + (opts.mode === 'ctrl' ? 'Je passe cette question' : 'Je ne sais pas encore') + '</button>';
@@ -5422,9 +5445,9 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     if (!msg && top && top.conf >= 0.4) msg = top.fb;
     if (an) { recordObs(item, an, idx !== null ? item.choices[idx].tex : val); r.why = buildWhy(an, idx); }
     r.tries++;
-    var body = msg ? '<p>' + rich(msg) + '</p>' : '';
-    if (r.tries === 1) body += '<p><strong>Une question pour avancer :</strong> ' + rich(item.hints[0]) + '</p>';
-    else if (r.tries === 2) body += '<p><strong>Un pas de plus :</strong> ' + rich(item.hints[1] || item.hints[0]) + '</p>';
+    var body = msg ? '<p>' + rl(msg) + '</p>' : '';
+    if (r.tries === 1) body += '<p><strong>Une question pour avancer :</strong> ' + rl(item.hints[0]) + '</p>';
+    else if (r.tries === 2) body += '<p><strong>Un pas de plus :</strong> ' + rl(item.hints[1] || item.hints[0]) + '</p>';
     else { r.done = true; r.status = 'fail'; body += '<p>Regardons la méthode ensemble. Tu pourras la réutiliser sur le prochain exercice.</p>'; r.fb = callout('info', 'On regarde la solution', body); return; }
     r.fb = callout('warn', 'Pas encore, essaie à nouveau', body);
   }
@@ -6201,6 +6224,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
       sw('choice', 'Répondre en touchant un bouton', 'Pas besoin d’écrire : tu choisis parmi 4 réponses.') +
       sw('keypad', 'Clavier numérique à l’écran', 'De grandes touches pour écrire les nombres sans clavier.') +
       sw('simple', 'Nombres plus simples', 'Mêmes méthodes, avec des nombres plus petits et plus ronds.') +
+      sw('rule', 'Guide de lecture', 'Une bande éclaire la ligne que tu lis, le reste du texte est assombri. Déplace le doigt ou la souris pour la suivre.') +
       sw('calm', 'Écran calme', 'Plus de motifs ni d’animations.') + '</div>' +
       '<label class="lab" for="sz">Taille du texte : ' + p.size + ' %</label><input id="sz" type="range" min="90" max="160" step="10" value="' + p.size + '" data-range="size">' +
       '<label class="lab" for="sk">Apparence</label><select id="sk" data-select="skin">' + [['auto', 'Automatique'], ['creme', 'Papier crème'], ['sombre', 'Sombre'], ['contraste', 'Contraste élevé']].map(function (o) { return '<option value="' + o[0] + '"' + (p.skin === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>' +
@@ -7341,6 +7365,16 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     else if (t.getAttribute('data-range') === 'size') { P().size = +t.value; save(); applyProfile(); var l = document.querySelector('label[for=sz]'); if (l) l.textContent = 'Taille du texte : ' + t.value + ' %'; }
     else if (t.hasAttribute('data-bconf')) { seqState(ui.view.split('-')[1]).bilan.conf = +t.value; save(); }
   }
+  /* Guide de lecture : une bande suit le doigt, la souris ou le focus clavier */
+  (function () {
+    var g = document.createElement('div'); g.id = 'rguide'; g.setAttribute('aria-hidden', 'true'); g.innerHTML = '<i class="rt"></i><i class="rb"></i>';
+    document.body.appendChild(g);
+    function mv(y) { if (document.documentElement.hasAttribute('data-rule')) document.documentElement.style.setProperty('--ry', Math.max(0, y - 26) + 'px'); }
+    document.addEventListener('mousemove', function (e) { mv(e.clientY); });
+    document.addEventListener('touchstart', function (e) { if (e.touches[0]) mv(e.touches[0].clientY); }, { passive: true });
+    document.addEventListener('touchmove', function (e) { if (e.touches[0]) mv(e.touches[0].clientY); }, { passive: true });
+    document.addEventListener('focusin', function (e) { if (e.target && e.target.getBoundingClientRect) { var r = e.target.getBoundingClientRect(); mv(r.top + r.height / 2); } });
+  })();
   document.addEventListener('click', onClick);
   document.addEventListener('submit', onSubmit);
   document.addEventListener('input', onInput);

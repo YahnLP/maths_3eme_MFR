@@ -5233,7 +5233,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
   function F(x) { return E.F(x); }
 
   function widgetRaw(sqId) {
-    var body = sqId === 's1' ? barFrac() : sqId === 's2' ? barPct() : sqId === 's3' ? propW() : sqId === 's4' ? areaW() : sqId === 's5' ? balW() : sqId === 's6' ? modW() : sqId === 's7' ? machW() : sqId === 's8' ? affW() : sqId === 's9' ? grapheW() : sqId === 's10' ? pythW() : sqId === 's11' ? thalesW() : sqId === 's12' ? trigoW() : sqId === 's13' ? statsW() : sqId === 's14' ? probaW() : sqId === 's15' ? diagW() : sqId === 's16' ? powW() : sqId === 's17' ? invW() : sqId === 's18' ? volW() : sqId === 's19' ? sphW() : sqId === 's20' ? solW() : progW();
+    var body = sqId === 's1' ? barFrac() : sqId === 's2' ? barPct() : sqId === 's3' ? propW() : sqId === 's4' ? areaW() : sqId === 's5' ? balW() : sqId === 's6' ? modW() : sqId === 's7' ? machW() : sqId === 's8' ? affW() : sqId === 's9' ? grapheW() : sqId === 's10' ? pythW() : sqId === 's11' ? thalesW() : sqId === 's12' ? trigoW() : sqId === 's13' ? statsW() : sqId === 's14' ? probaW() : sqId === 's15' ? diagW() : sqId === 's16' ? sciW() : sqId === 's17' ? invW() : sqId === 's18' ? volW() : sqId === 's19' ? sphW() : sqId === 's20' ? solW() : progW();
     return body;
   }
   /* ---------- Laboratoire : vues côte à côte, défis guidés ---------- */
@@ -5847,19 +5847,33 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
   }
 
   function gcdN(a, b) { return b ? gcdN(b, a % b) : Math.abs(a); }
-  function powW() {
-    var w = wstate('puis', { m: 4, n: 3 }), m = w.m, n = w.n, dec, i;
-    if (n >= 0) { dec = String(m) + '0'.repeat(n); dec = dec.replace(/\B(?=(\d{3})+(?!\d))/g, ' '); } else dec = '0,' + '0'.repeat(-n - 1) + m;
-    var ctl = adj('puis', 'm', 'Nombre (entre 1 et 9)', m, 1, 9) + adj('puis', 'n', 'Exposant de 10', n, -5, 6);
-    var digs = n >= 0 ? (String(m) + '0'.repeat(n)).split('') : ('0' + '0'.repeat(-n - 1) + m).split(''), svg = '<svg viewBox="0 0 600 130" role="img" aria-label="' + m + ' fois 10 puissance ' + n + ' égale ' + dec + '">';
-    var W = Math.min(60, 540 / (digs.length + 1)), x0 = 300 - (digs.length * W) / 2 - (n < 0 ? W / 2 : 0);
-    for (i = 0; i < digs.length; i++) {
-      var X = x0 + i * W + (n < 0 && i > 0 ? W / 2 : 0);
-      svg += '<rect class="seg' + ((n >= 0 && i === 0) || (n < 0 && i === digs.length - 1) ? ' on' : '') + '" x="' + X + '" y="30" width="' + (W - 4) + '" height="48" rx="6"/><text class="svgtxt' + ((n >= 0 && i === 0) || (n < 0 && i === digs.length - 1) ? ' on' : '') + '" x="' + (X + (W - 4) / 2) + '" y="62" text-anchor="middle">' + digs[i] + '</text>';
-      if (n < 0 && i === 0) svg += '<text class="svgtxt a" x="' + (X + W - 1) + '" y="72">,</text>';
+  function sciW() {
+    var w = wstate('puis', { m: 3, d: 2, n: 4 }), m = w.m, d = w.d || 0, n = w.n, i;
+    var ms = d ? m + ',' + d : String(m), digs = String(m) + (d ? String(d) : ''), pos = 1 + n, cells = [], comma = -1, nb = digs.length;
+    if (n >= 0) {
+      if (pos >= nb) { for (i = 0; i < nb; i++) cells.push({ c: digs[i], on: true }); for (i = nb; i < pos; i++) cells.push({ c: '0', on: false }); }
+      else { for (i = 0; i < nb; i++) cells.push({ c: digs[i], on: true }); comma = pos; }
+    } else {
+      cells.push({ c: '0', on: false }); comma = 1;
+      for (i = 0; i < -pos; i++) cells.push({ c: '0', on: false });
+      for (i = 0; i < nb; i++) cells.push({ c: digs[i], on: true });
     }
-    svg += '<text class="svgtxt a" x="300" y="112" text-anchor="middle">' + (n >= 0 ? 'La virgule se décale de ' + n + ' rang' + (n > 1 ? 's' : '') + ' vers la droite.' : 'La virgule se décale de ' + (-n) + ' rang' + (-n > 1 ? 's' : '') + ' vers la gauche.') + '</text></svg>';
-    return ctl + '<p style="margin:0" aria-live="polite">' + rich('$' + m + '\\times10^{' + n + '}=' + dec.replace(' ', '\\,') + '$') + '</p>' + svg + '<p class="small muted" style="margin:0">Exposant positif : un grand nombre. Exposant négatif : un nombre plus petit que 1. Avec 0, on retrouve le nombre lui-même.</p>';
+    var txt = cells.map(function (x) { return x.c; }); var dec;
+    if (comma < 0) dec = txt.join('').replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    else dec = (comma === 1 && n < 0 ? '0' : txt.slice(0, comma).join('').replace(/\B(?=(\d{3})+(?!\d))/g, ' ')) + ',' + txt.slice(comma).join('');
+    if (n < 0) dec = '0,' + txt.slice(1).join('');
+    var ctl = adj('puis', 'm', 'Chiffre des unités (de 1 à 9)', m, 1, 9) + adj('puis', 'd', 'Chiffre des dixièmes (de 0 à 9)', d, 0, 9) + adj('puis', 'n', 'Exposant de 10', n, -5, 6);
+    var W = Math.min(56, 540 / (cells.length + 1)), tot = cells.length * W + (comma > 0 ? W / 2 : 0), x0 = 300 - tot / 2, x = x0, svg = '<svg viewBox="0 0 600 140" role="img" aria-label="' + ms + ' fois 10 puissance ' + n + ' égale ' + dec + '">';
+    for (i = 0; i < cells.length; i++) {
+      if (comma === i && i > 0) { svg += '<text class="svgtxt a" x="' + (x + 2) + '" y="72">,</text>'; x += W / 2; }
+      svg += '<rect class="seg' + (cells[i].on ? ' on' : '') + '" x="' + x + '" y="30" width="' + (W - 4) + '" height="48" rx="6"/><text class="svgtxt' + (cells[i].on ? ' on' : '') + '" x="' + (x + (W - 4) / 2) + '" y="62" text-anchor="middle">' + cells[i].c + '</text>';
+      x += W;
+    }
+    var mv = n >= 0 ? 'La virgule se décale de ' + n + ' rang' + (n > 1 ? 's' : '') + ' vers la droite.' : 'La virgule se décale de ' + (-n) + ' rang' + (-n > 1 ? 's' : '') + ' vers la gauche.';
+    if (n === 0) mv = 'Exposant 0 : la virgule ne bouge pas.';
+    svg += '<text class="svgtxt a" x="300" y="112" text-anchor="middle">' + mv + '</text></svg>';
+    var rev = n === 0 ? '' : '<p style="margin:0">' + rich('Dans l’autre sens : $' + dec.replace(/ /g, '\\,') + '=' + ms + '\\times10^{' + n + '}$. On place la virgule après le premier chiffre non nul, et l’exposant compte les rangs de décalage.') + '</p>';
+    return ctl + '<p style="margin:0" aria-live="polite">' + rich('$' + ms + '\\times10^{' + n + '}=' + dec.replace(/ /g, '\\,') + '$') + '</p>' + svg + rev + '<p class="small muted" style="margin:0">Exposant positif : un grand nombre. Exposant négatif : un nombre plus petit que 1. Avec 0, on retrouve le nombre lui-même. En écriture scientifique, il y a un seul chiffre non nul avant la virgule.</p>';
   }
   function invW() {
     var w = wstate('inv2', { a: 3, b: 4, c: 1, d: 8 }), a = w.a, b = w.b, c = w.c, d = w.d, nn = a * d, dd = b * c, g = gcdN(nn, dd), i;

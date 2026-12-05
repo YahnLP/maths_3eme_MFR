@@ -3743,6 +3743,98 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
       q('G10', '1 pain coûte 2 €. Combien coûtent 5 pains ?', 10, [[7, 'Tu as additionné.'], [3, 'Tu as soustrait.'], [25, 'Tu as juxtaposé.']], ['5 × 2.', '10.'], R('5\\times2=10') + ' €.', '€')]
   };
 
+
+  /* ---------- Compléments 4e EA : G11 à G15 (révision), grandeurs composées et partage selon un ratio ---------- */
+  G10.std.push(q('G10', 'On partage 60 € entre Léa et Tom dans le rapport 1 pour 2 (Tom reçoit deux fois plus que Léa). Combien reçoit Tom ?', 40, [[30, 'Ce serait un partage en deux parts égales.'], [20, 'C’est la part de Léa.'], [120, 'Tu as doublé 60 : il faut partager 60 en 3 parts.']], ['1 + 2 = 3 parts en tout.', 'Une part : 60 ÷ 3 = 20 €. Tom a 2 parts.'], R('60\\div3=20') + ', puis ' + R('2\\times20=40') + ' €.', '€'));
+  G10c.std.push(q('G10', 'On partage 90 bonbons entre Inès et Noa dans le rapport 1 pour 2. Combien en reçoit Noa ?', 60, [[45, 'Ce serait un partage en deux parts égales.'], [30, 'C’est la part d’Inès.'], [180, 'Tu as doublé 90.']], ['3 parts en tout : 90 ÷ 3 = 30.', 'Noa a 2 parts.'], R('90\\div3=30') + ', puis ' + R('2\\times30=60') + '.'));
+  G6.std.push(q('G6', 'Un train roule à 120 km/h pendant 2 h 30. Quelle distance parcourt-il ? (2 h 30 = 2,5 h)', 300, [[240, 'Tu as oublié la demi-heure.'], [276, 'Tu as écrit 2 h 30 comme 2,30 h : une demi-heure, c’est 0,5 h.'], [122.5, 'Tu as additionné.']], ['Distance = vitesse × durée.', '120 × 2,5.'], R('120\\times2,5=300') + ' km.', 'km'));
+  var G11 = {
+    std: [q('G11', 'Quel est le plus grand de ces nombres : ' + R('\\frac{7}{10}') + ' ; ' + R('0,65') + ' ; ' + R('\\frac{3}{4}') + ' ? Écris-le en décimal.', 0.75, [[0.7, '7/10 = 0,70, mais 3/4 = 0,75 est plus grand.'], [0.65, '0,65 est plus petit que 0,70 et que 0,75.'], [3, 'Écris le nombre sous forme décimale : 3/4 = 0,75.']], ['Écris les trois nombres en décimal.', '7/10 = 0,70 ; 3/4 = 0,75.'], R('\\frac{3}{4}=0,75') + ' est le plus grand.'),
+      q('G11', 'Quel est le plus petit entier supérieur à ' + R('-3,2') + ' ?', -3, [[-4, '−4 est plus petit que −3,2 : sur la droite graduée, −3 est à droite de −3,2.'], [3, 'Attention au signe : −3,2 est négatif.'], [-3.2, 'On cherche un entier.']], ['Place −3,2 sur la droite graduée.', 'Cherche le premier entier à sa droite.'], 'À droite de ' + R('-3,2') + ', on trouve ' + R('-3') + '.'),
+      q('G11', 'Encadre ' + R('7,48') + ' par deux entiers consécutifs. Quel est le plus grand des deux ?', 8, [[7, '7 est l’entier juste en dessous : on demande le plus grand.'], [7.5, 'On cherche un entier.'], [9, '8 suffit : 7 < 7,48 < 8.']], ['Entre quels entiers se trouve 7,48 ?', '7 et 8.'], R('7<7,48<8') + '.'),
+      q('G11', 'Arrondis ' + R('3,846') + ' au dixième.', 3.8, [[3.9, 'Regarde le chiffre des centièmes : 4 est inférieur à 5, on garde 3,8.'], [3.85, 'Au dixième : un seul chiffre après la virgule.'], [4, 'Au dixième, pas à l’unité.']], ['Le chiffre des dixièmes est 8, celui des centièmes est 4.', '4 est inférieur à 5 : on garde.'], 'Le chiffre des centièmes (4) est inférieur à 5 : ' + R('3,846\\approx3,8') + '.'),
+      q('G11', 'Pour estimer ' + R('39,8\\times5,1') + ', on calcule ' + R('40\\times5') + '. Quel est cet ordre de grandeur ?', 200, [[2000, 'Vérifie les zéros : 4 × 5 = 20, donc 40 × 5 = 200.'], [45, 'Tu as additionné.'], [20, '4 × 5 = 20, mais ici 40 × 5.']], ['40 × 5 = 4 × 5 × 10.', '20 × 10.'], R('40\\times5=200') + '.'),
+      q('G11', 'Sur une droite graduée, A est en ' + R('2,5') + ' et B en ' + R('-1,5') + '. Quelle est la distance AB ?', 4, [[1, 'Tu as soustrait sans tenir compte du signe : B est à gauche de 0.'], [3, 'Compte le chemin de 2,5 à 0, puis de 0 à −1,5.'], [-4, 'Une distance est un nombre positif.']], ['De −1,5 à 0, puis de 0 à 2,5.', '1,5 + 2,5.'], R('1,5+2,5=4') + '.')],
+    easy: [q('G11', 'Quel est le plus grand : ' + R('0,45') + ' ou ' + R('0,5') + ' ?', 0.5, [[0.45, '0,5 = 0,50, qui est plus grand que 0,45.'], [5, 'Compare colonne par colonne : dixièmes d’abord.'], [45, 'Ne compare pas 45 et 5 : 0,5 = 0,50.']], ['Écris 0,5 avec deux décimales.', '0,50 et 0,45.'], R('0,50>0,45') + '.'),
+      q('G11', 'Arrondis ' + R('2,7') + ' à l’unité.', 3, [[2, 'Le chiffre des dixièmes est 7 (5 ou plus) : on passe à l’entier suivant.'], [2.7, 'À l’unité : pas de décimale.'], [27, 'Tu as retiré la virgule.']], ['Regarde le chiffre des dixièmes.', '7 est supérieur ou égal à 5.'], R('2,7\\approx3') + '.'),
+      q('G11', 'Quel est le plus petit entier supérieur à ' + R('2,3') + ' ?', 3, [[2, '2 est plus petit que 2,3.'], [2.4, 'On cherche un entier.'], [4, '3 suffit.']], ['Place 2,3 sur la droite graduée.', 'L’entier à sa droite.'], R('2<2,3<3') + '.'),
+      q('G11', 'Pour estimer ' + R('19\\times4') + ', on calcule ' + R('20\\times4') + '. Quel est le résultat ?', 80, [[8, 'Vérifie le zéro : 20 × 4 = 80.'], [24, 'Tu as additionné.'], [800, 'Trop de zéros.']], ['2 × 4 = 8, puis × 10.'], R('20\\times4=80') + '.')]
+  };
+  var G11c = { std: [q('G11', 'Quel est le plus grand : ' + R('0,8') + ' ; ' + R('\\frac{3}{5}') + ' ; ' + R('\\frac{7}{10}') + ' ? Écris-le en décimal.', 0.8, [[0.6, '3/5 = 0,6 est plus petit que 0,8.'], [0.7, '7/10 = 0,7 est plus petit que 0,8.'], [8, 'Écris en décimal : 0,8.']], ['3/5 = 0,6 ; 7/10 = 0,7.'], R('0,8>0,7>0,6') + '.'),
+      q('G11', 'Arrondis ' + R('5,26') + ' au dixième.', 5.3, [[5.2, 'Le chiffre des centièmes est 6 (5 ou plus) : on augmente le dixième.'], [5.26, 'Au dixième : un seul chiffre après la virgule.'], [5, 'Au dixième, pas à l’unité.']], ['Chiffre des centièmes : 6.'], R('5,26\\approx5,3') + '.'),
+      q('G11', 'Encadre ' + R('12,3') + ' par deux entiers consécutifs. Quel est le plus grand des deux ?', 13, [[12, '12 est le plus petit.'], [12.5, 'On cherche un entier.'], [14, '13 suffit.']], ['Entre 12 et 13.'], R('12<12,3<13') + '.')],
+    easy: [q('G11', 'Quel est le plus grand : ' + R('0,3') + ' ou ' + R('0,25') + ' ?', 0.3, [[0.25, '0,3 = 0,30 est plus grand que 0,25.'], [3, 'Compare colonne par colonne.'], [25, 'Compare 0,30 et 0,25.']], ['0,3 = 0,30.'], R('0,30>0,25') + '.'),
+      q('G11', 'Arrondis ' + R('4,2') + ' à l’unité.', 4, [[5, 'Le chiffre des dixièmes est 2 (moins de 5) : on garde 4.'], [4.2, 'À l’unité : pas de décimale.'], [42, 'Tu as retiré la virgule.']], ['Dixièmes : 2.'], R('4,2\\approx4') + '.'),
+      q('G11', 'Estime ' + R('21\\times3') + ' avec ' + R('20\\times3') + '.', 60, [[6, 'Vérifie le zéro.'], [23, 'Tu as additionné.'], [600, 'Trop de zéros.']], ['2 × 3 = 6, puis × 10.'], R('20\\times3=60') + '.')] };
+  var G12 = {
+    std: [q('G12', 'Sur une droite graduée, A est en ' + R('3') + ' et B en ' + R('8') + '. Quelle est l’abscisse du milieu de [AB] ?', 5.5, [[11, 'Tu as additionné : il faut diviser la somme par 2.'], [5, 'Le milieu est à égale distance de A et de B.'], [2.5, 'Tu as calculé la moitié de la distance AB, pas le milieu.']], ['Milieu = (3 + 8) ÷ 2.', '11 ÷ 2.'], R('\\frac{3+8}{2}=5,5') + '.'),
+      q('G12', 'Dans un repère, A a pour coordonnées (2 ; 5) et B (2 ; 9). Quelle est la distance AB, en unités ?', 4, [[14, 'Tu as additionné : on soustrait les ordonnées.'], [7, 'Tu as soustrait les abscisses avec les ordonnées.'], [11, 'Les deux points ont la même abscisse.']], ['A et B sont sur la même verticale.', '9 − 5.'], R('9-5=4') + '.'),
+      q('G12', 'Dans un repère : A(1 ; 2), B(5 ; 2), C(5 ; 6). On veut que ABCD soit un carré, avec D(1 ; ?). Quelle est l’ordonnée de D ?', 6, [[2, 'C’est l’ordonnée de A : D est au-dessus de A, à la hauteur de C.'], [5, 'C’est l’abscisse de B.'], [4, 'C’est la longueur du côté.']], ['D est au-dessus de A et à la même hauteur que C.', 'Même ordonnée que C.'], 'D est à la même hauteur que C : ordonnée ' + R('6') + '.'),
+      q('G12', 'Un point a pour coordonnées ' + R('(-3\\ ;\\ 4)') + '. Quelle est son abscisse ?', -3, [[4, 'C’est l’ordonnée : l’abscisse est la première coordonnée.'], [3, 'Garde le signe.'], [1, 'Ne calcule rien : lis la première coordonnée.']], ['L’abscisse est la première coordonnée.'], 'L’abscisse est la première : ' + R('-3') + '.'),
+      q('G12', 'Un pavé droit a pour dimensions 4 cm, 3 cm et 2 cm. Combien d’arêtes mesurent 3 cm ?', 4, [[1, 'Il y a 4 arêtes de chaque dimension.'], [12, 'C’est le nombre total d’arêtes.'], [3, 'Compte les arêtes parallèles : 4 pour chaque dimension.']], ['Un pavé a 12 arêtes : 4 de chaque dimension.'], 'Il y a ' + R('12\\div3=4') + ' arêtes de chaque dimension.'),
+      q('G12', 'Un pavé droit de dimensions 4 ; 3 ; 2 est posé avec un sommet en O(0 ; 0 ; 0). Le sommet opposé à O a pour coordonnées (4 ; 3 ; ?). Que vaut « ? » ?', 2, [[3, 'La 3e coordonnée est la hauteur : 2.'], [4, 'La 3e coordonnée est la hauteur.'], [9, 'Tu as additionné les dimensions.']], ['Le sommet opposé est au bout de chaque dimension.'], 'La hauteur du pavé est ' + R('2') + '.')],
+    easy: [q('G12', 'Sur une droite graduée, A est en ' + R('2') + ' et B en ' + R('6') + '. Quelle est l’abscisse du milieu de [AB] ?', 4, [[8, 'Tu as additionné : divise par 2.'], [2, 'C’est la distance de A au milieu.'], [3, 'Le milieu est à égale distance de A et de B.']], ['(2 + 6) ÷ 2.'], R('\\frac{2+6}{2}=4') + '.'),
+      q('G12', 'Quelle est l’abscisse du point (5 ; 1) ?', 5, [[1, 'C’est l’ordonnée.'], [6, 'Ne calcule rien.'], [4, 'Ne calcule rien.']], ['L’abscisse est la première coordonnée.'], 'L’abscisse est ' + R('5') + '.'),
+      q('G12', 'Sur une droite graduée, A est en ' + R('3') + ' et B en ' + R('7') + '. Quelle est la distance AB ?', 4, [[10, 'On soustrait.'], [21, 'On soustrait.'], [3, 'Compte les graduations de 3 à 7.']], ['7 − 3.'], R('7-3=4') + '.'),
+      q('G12', 'Quelle est l’ordonnée du point ' + R('(-3\\ ;\\ 4)') + ' ?', 4, [[-3, 'C’est l’abscisse.'], [3, 'L’ordonnée est la deuxième coordonnée.'], [1, 'Ne calcule rien.']], ['L’ordonnée est la deuxième coordonnée.'], 'L’ordonnée est ' + R('4') + '.')] };
+  var G12c = { std: [q('G12', 'Sur une droite graduée, A est en ' + R('1') + ' et B en ' + R('10') + '. Quelle est l’abscisse du milieu de [AB] ?', 5.5, [[11, 'Divise la somme par 2.'], [9, 'C’est la distance AB.'], [4.5, 'C’est la moitié de AB, pas le milieu.']], ['(1 + 10) ÷ 2.'], R('\\frac{1+10}{2}=5,5') + '.'),
+      q('G12', 'Dans un repère, A(3 ; 1) et B(3 ; 7). Quelle est la distance AB ?', 6, [[8, 'On soustrait les ordonnées.'], [4, 'Les deux points ont la même abscisse.'], [10, 'On soustrait.']], ['7 − 1.'], R('7-1=6') + '.'),
+      q('G12', 'Un pavé droit de dimensions 5 ; 2 ; 3 : combien d’arêtes mesurent 5 ?', 4, [[1, 'Il y a 4 arêtes par dimension.'], [12, 'C’est le total.'], [5, 'Compte les arêtes.']], ['4 par dimension.'], R('12\\div3=4') + '.')],
+    easy: [q('G12', 'Quelle est l’abscisse du point ' + R('(6\\ ;\\ 2)') + ' ?', 6, [[2, 'C’est l’ordonnée.'], [8, 'Ne calcule rien.'], [4, 'Ne calcule rien.']], ['La première coordonnée.'], R('6') + '.'),
+      q('G12', 'Sur une droite graduée, A est en ' + R('1') + ' et B en ' + R('5') + '. Quelle est la distance AB ?', 4, [[6, 'On soustrait.'], [5, 'Compte les graduations.'], [1, 'Compte les graduations.']], ['5 − 1.'], R('5-1=4') + '.'),
+      q('G12', 'Un cube a combien d’arêtes ?', 12, [[6, 'C’est le nombre de faces.'], [8, 'C’est le nombre de sommets.'], [4, 'Il y a 4 arêtes dans chaque direction.']], ['4 × 3.'], R('4\\times3=12') + '.')] };
+  var G13 = {
+    std: [q('G13', 'Un prisme droit a pour base un triangle d’aire ' + R('6\\text{ cm}^{2}') + ' et pour hauteur ' + R('5\\unit{cm}') + '. Quel est son volume, en cm³ ?', 30, [[11, 'Tu as additionné : le volume d’un prisme est aire de la base × hauteur.'], [60, 'L’aire du triangle est déjà donnée : ne la multiplie pas par 2.'], [15, 'Tu as divisé par 2 : ici le triangle est déjà la base.']], ['V = aire de la base × hauteur.', '6 × 5.'], R('V=6\\times5=30') + ' cm³.', 'cm³'),
+      q('G13', 'Un pavé droit mesure ' + R('5\\unit{cm}') + ', ' + R('4\\unit{cm}') + ' et ' + R('3\\unit{cm}') + '. Quel est son volume, en cm³ ?', 60, [[12, 'Tu as multiplié seulement deux dimensions.'], [47, 'Tu as additionné les dimensions.'], [94, 'C’est l’aire totale ou un autre calcul : le volume est un produit.']], ['Longueur × largeur × hauteur.', '5 × 4 × 3.'], R('5\\times4\\times3=60') + ' cm³.', 'cm³'),
+      q('G13', 'Une pyramide a une base carrée de côté ' + R('6\\unit{cm}') + ' et une hauteur de ' + R('5\\unit{cm}') + '. Quel est son volume, en cm³ ? (' + R('V=\\frac{B\\times h}{3}') + ')', 60, [[180, 'Tu as oublié de diviser par 3 : une pyramide occupe le tiers du prisme.'], [30, 'Tu as divisé par 6.'], [90, 'Tu as divisé par 2 au lieu de 3.']], ['Aire de la base : 6 × 6 = 36.', '36 × 5 ÷ 3.'], R('\\frac{36\\times5}{3}=60') + ' cm³.', 'cm³'),
+      q('G13', 'Une pyramide a une base d’aire ' + R('12\\text{ cm}^{2}') + ' et une hauteur de ' + R('9\\unit{cm}') + '. Quel est son volume, en cm³ ?', 36, [[108, 'Tu as oublié de diviser par 3.'], [12, 'Tu as divisé 12 par 1 ?'], [54, 'Tu as divisé par 2 au lieu de 3.']], ['12 × 9 ÷ 3.', '108 ÷ 3.'], R('\\frac{12\\times9}{3}=36') + ' cm³.', 'cm³'),
+      q('G13', 'Un cône a un rayon de ' + R('3\\unit{cm}') + ' et une hauteur de ' + R('4\\unit{cm}') + '. Quel est son volume, en cm³ ? (' + R('V=\\frac{\\pi r^{2}h}{3}') + ', ' + R('\\pi\\approx3,14') + ')', 37.68, [[113.04, 'Tu as oublié de diviser par 3.'], [12.56, 'Tu as calculé ' + R('\\pi r h') + ' sans mettre r au carré.'], [25.12, 'Vérifie : ' + R('r^{2}=9') + '.']], ['Aire de la base : 3,14 × 9 = 28,26.', '28,26 × 4 ÷ 3.'], R('\\frac{3,14\\times9\\times4}{3}=37,68') + ' cm³.', 'cm³'),
+      q('G13', 'Un volume de ' + R('2400\\unit{cm}') + '³ ' + 'vaut combien de litres ? (1 L = 1 000 cm³)', 2.4, [[24, 'Un litre contient 1 000 cm³ : on divise par 1 000.'], [0.24, 'Tu as décalé la virgule de trop de rangs.'], [2400000, 'On divise, on ne multiplie pas.']], ['Divise par 1 000.'], R('2400\\div1000=2,4') + ' L.', 'L')],
+    easy: [q('G13', 'Un pavé droit mesure 3 cm, 2 cm et 2 cm. Quel est son volume, en cm³ ?', 12, [[7, 'Tu as additionné.'], [6, 'Tu as multiplié deux dimensions seulement.'], [10, 'Vérifie : 3 × 2 × 2.']], ['3 × 2 × 2.'], R('3\\times2\\times2=12') + ' cm³.', 'cm³'),
+      q('G13', 'Un prisme a une base d’aire 10 cm² et une hauteur de 3 cm. Quel est son volume, en cm³ ?', 30, [[13, 'Tu as additionné.'], [3, 'Tu as pris la hauteur.'], [10, 'Tu as pris l’aire de la base.']], ['Aire de la base × hauteur.'], R('10\\times3=30') + ' cm³.', 'cm³'),
+      q('G13', 'Une pyramide a une base d’aire 9 cm² et une hauteur de 6 cm. Quel est son volume, en cm³ ?', 18, [[54, 'Tu as oublié de diviser par 3.'], [3, 'Tu as divisé 9 par 3 seulement.'], [27, 'Tu as divisé par 2.']], ['9 × 6 ÷ 3.'], R('\\frac{9\\times6}{3}=18') + ' cm³.', 'cm³'),
+      q('G13', 'Un volume de 3000 cm³ vaut combien de litres ? (1 L = 1 000 cm³)', 3, [[30, 'Divise par 1 000.'], [0.3, 'Trop de rangs.'], [3000000, 'On divise.']], ['Divise par 1 000.'], R('3000\\div1000=3') + ' L.', 'L')] };
+  var G13c = { std: [q('G13', 'Un prisme a une base d’aire ' + R('8\\text{ cm}^{2}') + ' et une hauteur de ' + R('7\\unit{cm}') + '. Quel est son volume, en cm³ ?', 56, [[15, 'Tu as additionné.'], [28, 'Tu as divisé par 2.'], [112, 'Tu as multiplié par 2.']], ['8 × 7.'], R('8\\times7=56') + ' cm³.', 'cm³'),
+      q('G13', 'Une pyramide a une base d’aire ' + R('15\\text{ cm}^{2}') + ' et une hauteur de ' + R('6\\unit{cm}') + '. Quel est son volume, en cm³ ?', 30, [[90, 'Tu as oublié de diviser par 3.'], [45, 'Tu as divisé par 2.'], [5, 'Tu as divisé 15 par 3 seulement.']], ['15 × 6 ÷ 3.'], R('\\frac{15\\times6}{3}=30') + ' cm³.', 'cm³'),
+      q('G13', 'Un cône a un rayon de ' + R('2\\unit{cm}') + ' et une hauteur de ' + R('6\\unit{cm}') + '. Volume en cm³ ? (' + R('\\pi\\approx3,14') + ')', 25.12, [[75.36, 'Tu as oublié de diviser par 3.'], [12.56, 'Tu as pris r = 1 ou oublié la hauteur.'], [37.68, 'Vérifie : ' + R('r^{2}=4') + '.']], ['3,14 × 4 × 6 ÷ 3.'], R('\\frac{3,14\\times4\\times6}{3}=25,12') + ' cm³.', 'cm³')],
+    easy: [q('G13', 'Un pavé droit mesure 4 cm, 2 cm et 2 cm. Volume en cm³ ?', 16, [[8, 'Tu as oublié une dimension.'], [10, 'Tu as additionné.'], [12, 'Vérifie : 4 × 2 × 2.']], ['4 × 2 × 2.'], R('16') + ' cm³.', 'cm³'),
+      q('G13', 'Un prisme a une base d’aire 5 cm² et une hauteur de 4 cm. Volume en cm³ ?', 20, [[9, 'Tu as additionné.'], [4, 'Tu as pris la hauteur.'], [5, 'Tu as pris la base.']], ['5 × 4.'], R('20') + ' cm³.', 'cm³'),
+      q('G13', 'Une pyramide a une base d’aire 6 cm² et une hauteur de 3 cm. Volume en cm³ ?', 6, [[18, 'Tu as oublié de diviser par 3.'], [9, 'Tu as additionné.'], [2, 'Tu as divisé 6 par 3 seulement.']], ['6 × 3 ÷ 3.'], R('6') + ' cm³.', 'cm³')] };
+  var G14 = {
+    std: [q('G14', 'Dans le triangle ABC, I est le milieu de [AB] et J le milieu de [AC]. On a BC = 12 cm. Quelle est la longueur IJ, en cm ?', 6, [[24, 'IJ est plus petit que BC : c’est la moitié.'], [12, 'IJ est la moitié de BC, pas BC.'], [3, 'Tu as divisé deux fois par 2.']], ['La droite des milieux mesure la moitié du troisième côté.', '12 ÷ 2.'], R('IJ=\\frac{BC}{2}=6') + ' cm.', 'cm'),
+      q('G14', 'Dans le triangle ABC, I est le milieu de [AB] et J le milieu de [AC]. On a IJ = 5 cm. Quelle est la longueur BC, en cm ?', 10, [[2.5, 'BC est plus grand que IJ : c’est le double.'], [5, 'BC est le double de IJ.'], [15, 'Tu as ajouté : BC = 2 × IJ.']], ['BC = 2 × IJ.'], R('BC=2\\times5=10') + ' cm.', 'cm'),
+      q('G14', 'Dans le triangle ABC, I est le milieu de [AB] et J le milieu de [AC]. L’angle ' + R('\\widehat{ABC}') + ' mesure ' + R('65') + '°. Que mesure l’angle ' + R('\\widehat{AIJ}') + ', en degrés ?', 65, [[115, 'Ce sont des angles correspondants (droites parallèles) : ils sont égaux.'], [25, 'Tu as calculé 90 − 65.'], [90, 'Rien n’indique un angle droit.']], ['(IJ) est parallèle à (BC).', 'Angles correspondants.'], 'Les droites (IJ) et (BC) sont parallèles : les angles correspondants sont égaux, ' + R('65') + '°.', '°'),
+      q('G14', 'Dans le triangle ABC, AB = 10 cm, AC = 8 cm et BC = 6 cm. I et J sont les milieux de [AB] et [AC]. Quel est le périmètre du triangle AIJ, en cm ?', 12, [[24, 'C’est le périmètre du grand triangle ABC.'], [6, 'C’est la longueur BC ou la moitié du périmètre de AIJ.'], [9, 'Tu as oublié un côté.']], ['AI = 5 ; AJ = 4 ; IJ = 3.', '5 + 4 + 3.'], R('5+4+3=12') + ' cm.', 'cm'),
+      q('G14', 'Dans ABC, I est le milieu de [AB]. La parallèle à (BC) passant par I coupe [AC] en J. Si AC = 14 cm, quelle est la longueur AJ ?', 7, [[14, 'J est le milieu de [AC] : AJ est la moitié de AC.'], [28, 'On divise par 2, on ne double pas.'], [3.5, 'Tu as divisé deux fois par 2.']], ['Réciproque : J est le milieu de [AC].', '14 ÷ 2.'], R('AJ=\\frac{14}{2}=7') + ' cm.', 'cm'),
+      q('G14', 'On joint les milieux des trois côtés d’un triangle de périmètre ' + R('30\\unit{cm}') + '. Quel est le périmètre du petit triangle obtenu, en cm ?', 15, [[30, 'Chaque côté du petit triangle mesure la moitié d’un côté du grand.'], [10, 'Tu as divisé par 3.'], [60, 'Tu as doublé.']], ['Chaque côté est divisé par 2.'], R('30\\div2=15') + ' cm.', 'cm')],
+    easy: [q('G14', 'I est le milieu de [AB], J le milieu de [AC], BC = 8 cm. Quelle est la longueur IJ ?', 4, [[16, 'IJ est la moitié de BC.'], [8, 'IJ est la moitié de BC.'], [2, 'Tu as divisé deux fois.']], ['8 ÷ 2.'], R('8\\div2=4') + ' cm.', 'cm'),
+      q('G14', 'I est le milieu de [AB], J le milieu de [AC], IJ = 3 cm. Quelle est la longueur BC ?', 6, [[1.5, 'BC est le double de IJ.'], [3, 'BC est le double de IJ.'], [9, 'On multiplie par 2.']], ['2 × 3.'], R('2\\times3=6') + ' cm.', 'cm'),
+      q('G14', 'I est le milieu de [AB], (IJ) // (BC), J sur [AC]. AC = 10 cm. Quelle est la longueur AJ ?', 5, [[10, 'J est le milieu : AJ est la moitié.'], [20, 'On divise.'], [2.5, 'Tu as divisé deux fois.']], ['10 ÷ 2.'], R('5') + ' cm.', 'cm'),
+      q('G14', 'On joint les milieux des côtés d’un triangle de périmètre 20 cm. Périmètre du petit triangle ?', 10, [[20, 'Chaque côté est divisé par 2.'], [40, 'On divise.'], [5, 'On divise une seule fois.']], ['20 ÷ 2.'], R('10') + ' cm.', 'cm')] };
+  var G14c = { std: [q('G14', 'I est le milieu de [AB], J le milieu de [AC] et BC = 18 cm. Quelle est la longueur IJ ?', 9, [[36, 'IJ est la moitié de BC.'], [18, 'IJ est la moitié de BC.'], [6, 'Tu as divisé par 3.']], ['18 ÷ 2.'], R('9') + ' cm.', 'cm'),
+      q('G14', 'I est le milieu de [AB], J le milieu de [AC] et IJ = 7 cm. Quelle est la longueur BC ?', 14, [[3.5, 'BC est le double de IJ.'], [7, 'BC est le double de IJ.'], [21, 'On multiplie par 2.']], ['2 × 7.'], R('14') + ' cm.', 'cm'),
+      q('G14', 'Triangle de périmètre 24 cm : on joint les milieux des côtés. Périmètre du petit triangle ?', 12, [[24, 'Chaque côté est divisé par 2.'], [8, 'Tu as divisé par 3.'], [48, 'Tu as doublé.']], ['24 ÷ 2.'], R('12') + ' cm.', 'cm')],
+    easy: [q('G14', 'I milieu de [AB], J milieu de [AC], BC = 6 cm. IJ = ?', 3, [[12, 'IJ est la moitié de BC.'], [6, 'IJ est la moitié de BC.'], [2, 'Tu as divisé par 3.']], ['6 ÷ 2.'], R('3') + ' cm.', 'cm'),
+      q('G14', 'I milieu de [AB], J milieu de [AC], IJ = 4 cm. BC = ?', 8, [[2, 'BC est le double.'], [4, 'BC est le double.'], [16, 'On multiplie par 2.']], ['2 × 4.'], R('8') + ' cm.', 'cm'),
+      q('G14', 'I milieu de [AB], (IJ) // (BC). AC = 8 cm : AJ = ?', 4, [[8, 'J est le milieu.'], [16, 'On divise.'], [2, 'Tu as divisé deux fois.']], ['8 ÷ 2.'], R('4') + ' cm.', 'cm')] };
+  var G15 = {
+    std: [q('G15', 'Un triangle ABC est isocèle en A et l’angle en A mesure ' + R('40') + '°. Que mesure l’angle en B, en degrés ?', 70, [[140, 'Tu as calculé 180 − 40 : cela donne la somme des deux angles de la base.'], [40, 'C’est l’angle en A.'], [100, 'Tu as retiré 80 : les angles de la base sont égaux, il faut partager 140 en deux.']], ['Somme des angles : 180°.', '(180 − 40) ÷ 2.'], R('\\frac{180-40}{2}=70') + '°.', '°'),
+      q('G15', 'Dans un triangle ABC, l’angle en A mesure ' + R('50') + '° et l’angle en B ' + R('60') + '°. Que mesure l’angle en C, en degrés ?', 70, [[110, 'Tu as additionné 50 et 60 : il faut retirer cette somme de 180.'], [180, 'La somme des trois angles vaut 180°.'], [10, 'Vérifie : 180 − 110.']], ['A + B + C = 180.', '180 − 110.'], R('180-50-60=70') + '°.', '°'),
+      q('G15', 'ABCD est un parallélogramme et l’angle en A mesure ' + R('70') + '°. Que mesure l’angle en B, en degrés ?', 110, [[70, 'Les angles consécutifs d’un parallélogramme sont supplémentaires, pas égaux.'], [290, 'Tu as calculé 360 − 70.'], [20, 'Tu as calculé 90 − 70.']], ['Deux angles consécutifs : somme 180°.'], R('180-70=110') + '°.', '°'),
+      q('G15', 'Un losange a des côtés de ' + R('5\\unit{cm}') + '. Quel est son périmètre, en cm ?', 20, [[25, 'Tu as calculé l’aire d’un carré de côté 5 : le périmètre est le tour.'], [10, 'Il y a 4 côtés, pas 2.'], [15, 'Il y a 4 côtés égaux.']], ['4 côtés égaux.', '4 × 5.'], R('4\\times5=20') + ' cm.', 'cm'),
+      q('G15', 'Un rectangle ABCD a pour dimensions AB = 8 cm et BC = 6 cm. Quelle est la longueur de la diagonale AC, en cm ?', 10, [[14, 'Tu as additionné 8 et 6 : applique le théorème de Pythagore.'], [100, 'C’est la somme des carrés : prends la racine carrée.'], [48, 'Tu as multiplié 8 par 6.']], ['ABC est rectangle en B.', R('8^{2}+6^{2}=100') + '.'], R('AC=\\sqrt{64+36}=\\sqrt{100}=10') + ' cm.', 'cm'),
+      q('G15', 'Dans un parallélogramme ABCD, les diagonales se coupent en O. Si AC = 10 cm, quelle est la longueur OA, en cm ?', 5, [[10, 'O est le milieu de [AC] : OA est la moitié de AC.'], [20, 'On divise.'], [2.5, 'Tu as divisé deux fois par 2.']], ['Les diagonales se coupent en leur milieu.', '10 ÷ 2.'], R('OA=\\frac{10}{2}=5') + ' cm.', 'cm')],
+    easy: [q('G15', 'Un triangle isocèle a un angle au sommet de 100°. Que mesure chacun des angles à la base, en degrés ?', 40, [[80, 'Il faut encore partager par 2.'], [100, 'C’est l’angle au sommet.'], [20, 'Tu as divisé 80 par 4.']], ['(180 − 100) ÷ 2.'], R('\\frac{180-100}{2}=40') + '°.', '°'),
+      q('G15', 'Un triangle a un angle droit et un angle de 30°. Que mesure le troisième angle, en degrés ?', 60, [[120, 'Tu as additionné 90 et 30 : retire cette somme de 180.'], [30, 'Vérifie : 90 + 30 + ? = 180.'], [90, 'Un seul angle droit.']], ['180 − 90 − 30.'], R('180-90-30=60') + '°.', '°'),
+      q('G15', 'Un rectangle mesure 5 cm sur 3 cm. Quel est son périmètre, en cm ?', 16, [[15, 'C’est l’aire.'], [8, 'Il faut doubler.'], [30, 'Tu as multiplié par 2 l’aire.']], ['2 × (5 + 3).'], R('2\\times(5+3)=16') + ' cm.', 'cm'),
+      q('G15', 'Dans un losange, deux angles opposés sont égaux. Un angle mesure 80°. Que mesure l’angle opposé, en degrés ?', 80, [[100, 'C’est l’angle consécutif.'], [280, 'Tu as calculé 360 − 80.'], [40, 'Tu as divisé par 2.']], ['Angles opposés : égaux.'], R('80') + '°.', '°')] };
+  var G15c = { std: [q('G15', 'Un triangle est isocèle en A et l’angle en A mesure ' + R('50') + '°. Que mesure l’angle en B, en degrés ?', 65, [[130, 'Il faut partager 130 en deux.'], [50, 'C’est l’angle en A.'], [80, 'Vérifie : (180 − 50) ÷ 2.']], ['(180 − 50) ÷ 2.'], R('65') + '°.', '°'),
+      q('G15', 'Dans un triangle, deux angles mesurent ' + R('35') + '° et ' + R('80') + '°. Que mesure le troisième, en degrés ?', 65, [[115, 'Retire la somme de 180.'], [45, 'Vérifie ta soustraction.'], [180, 'La somme vaut 180°.']], ['180 − 35 − 80.'], R('180-35-80=65') + '°.', '°'),
+      q('G15', 'Un parallélogramme a un angle de ' + R('60') + '°. Que mesure l’angle consécutif, en degrés ?', 120, [[60, 'Les angles consécutifs sont supplémentaires.'], [300, 'Tu as calculé 360 − 60.'], [30, 'Tu as divisé par 2.']], ['180 − 60.'], R('120') + '°.', '°')],
+    easy: [q('G15', 'Un triangle isocèle a un angle au sommet de 80°. Un angle à la base mesure ?', 50, [[100, 'Partage par 2.'], [80, 'C’est l’angle au sommet.'], [40, 'Vérifie : (180 − 80) ÷ 2.']], ['(180 − 80) ÷ 2.'], R('50') + '°.', '°'),
+      q('G15', 'Un triangle a deux angles de 60° et 70°. Le troisième ?', 50, [[130, 'Retire de 180.'], [10, 'Vérifie.'], [180, 'La somme vaut 180°.']], ['180 − 60 − 70.'], R('50') + '°.', '°'),
+      q('G15', 'Un carré a un côté de 4 cm. Son périmètre, en cm ?', 16, [[8, '4 côtés.'], [12, '4 côtés.'], [20, 'Vérifie : 4 × 4.']], ['4 × 4.'], R('16') + ' cm.', 'cm')] };
+
   /* ---------- Sonde des bases : 2 questions par lacune ---------- */
   function pick(a, i) { return a[i]; }
   var SONDE = { std: [], easy: [] };
@@ -3775,7 +3867,12 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     ['r7', 'G7', 'Les puissances', 'Puissances', 'Une puissance est une multiplication répétée : 2 puissance 4, c’est 2 × 2 × 2 × 2, soit 16.', G7, G7c],
     ['r8', 'G8', 'Les racines carrées', 'Racines', 'La racine carrée de 49 est 7, car 7 × 7 = 49. Elle défait le carré.', G8, G8c],
     ['r9', 'G9', 'Périmètres et aires', 'Périmètres, aires', 'Le périmètre est le tour d’une figure, l’aire est sa surface : deux grandeurs, deux unités.', G9, G9c],
-    ['r10', 'G10', 'La proportionnalité', 'Proportionnalité', 'Quand deux grandeurs sont proportionnelles, on passe de l’une à l’autre en multipliant par le même coefficient.', G10, G10c]
+    ['r10', 'G10', 'La proportionnalité', 'Proportionnalité', 'Quand deux grandeurs sont proportionnelles, on passe de l’une à l’autre en multipliant par le même coefficient.', G10, G10c],
+    ['r11', 'G11', 'Comparer, encadrer et estimer', 'Comparer', 'Pour comparer des nombres, on les écrit de la même façon et on les place sur une droite graduée. On peut aussi encadrer, arrondir et estimer un ordre de grandeur.', G11, G11c],
+    ['r12', 'G12', 'Se repérer : droite, plan, pavé', 'Repérage', 'Un point se repère par son abscisse sur une droite, par deux coordonnées dans un repère, et par trois dans un pavé droit.', G12, G12c],
+    ['r13', 'G13', 'Volumes : prisme, pyramide et cône', 'Volumes', 'Le volume d’un prisme est aire de la base × hauteur. Une pyramide et un cône occupent le tiers du prisme correspondant.', G13, G13c],
+    ['r14', 'G14', 'Théorème des milieux', 'Milieux', 'Dans un triangle, la droite qui joint les milieux de deux côtés est parallèle au troisième côté et mesure la moitié de sa longueur.', G14, G14c],
+    ['r15', 'G15', 'Figures usuelles et angles', 'Figures', 'Triangles, parallélogrammes, losanges et rectangles ont des propriétés sur leurs côtés et leurs angles : elles permettent de calculer sans mesurer.', G15, G15c]
   ];
   E.DETOURS = DET.map(function (d) {
     E.SETS[d[0]] = d[5]; E.SETS[d[0] + 'c'] = d[6];
@@ -3840,6 +3937,32 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
   ], 'Une heure compte 60 minutes : 1 h 30 = 90 min = 1,5 h. Les minutes ne se lisent pas comme des centièmes d’heure.');
 
   /* ---------- Contrôle des réponses : signe moins typographique ---------- */
+  E.DIALOGUES.r11 = dl('Quel est le plus grand : ' + R('\\frac{3}{4}') + ' ou ' + R('0,7') + ' ?', [
+    st('Pour comparer, que faut-il faire d’abord ?', 'Écrire les deux nombres de la même façon', [['Comparer 3 et 7', 'On ne peut pas comparer 3/4 et 0,7 en regardant 3 et 7.'], ['Additionner les deux nombres', 'On compare, on n’additionne pas.']], 'On écrit les deux nombres sous la même forme, par exemple en décimal.'),
+    st('Combien vaut ' + R('\\frac{3}{4}') + ' en décimal ?', R('0,75'), [[R('3,4'), 'Une fraction n’est pas deux nombres séparés par une virgule.'], [R('0,34'), 'Calcule 3 ÷ 4.']], R('3\\div4=0,75') + '.'),
+    st('Quel est le plus grand ?', R('\\frac{3}{4}') + ', car 0,75 > 0,70', [[R('0,7'), '0,70 est plus petit que 0,75.'], ['Ils sont égaux', '0,75 et 0,70 ne sont pas égaux.']], R('0,75>0,70') + '.')
+  ], 'Pour comparer, on écrit les nombres sous la même forme, puis on compare colonne par colonne ou sur la droite graduée.');
+  E.DIALOGUES.r12 = dl('Sur une droite graduée, A est en 3 et B en 8. Où est le milieu de [AB] ?', [
+    st('À quelle distance sont A et B ?', R('8-3=5'), [[R('8+3=11'), 'On soustrait pour trouver une distance.'], [R('8\\times3=24'), 'On soustrait.']], 'La distance AB est 5.'),
+    st('Le milieu est à quelle distance de A ?', R('5\\div2=2,5'), [['5', 'C’est la distance AB entière.'], ['2', 'Vérifie : 5 ÷ 2 = 2,5.']], 'On part de A et on avance de la moitié de AB.'),
+    st('Quelle est donc l’abscisse du milieu ?', R('3+2,5=5,5'), [[R('2,5'), 'C’est la distance depuis A, pas l’abscisse.'], [R('8-2,5=5,5')+' ou 5,5', 'Bonne idée aussi.']], 'On peut aussi calculer ' + R('\\frac{3+8}{2}=5,5') + '.')
+  ], 'Le milieu a pour abscisse la moyenne des deux abscisses : on additionne puis on divise par 2.');
+  E.DIALOGUES.r13 = dl('Une pyramide a une base carrée de 6 cm de côté et une hauteur de 5 cm. Quel est son volume ?', [
+    st('Quelle est l’aire de la base ?', R('6\\times6=36') + ' cm²', [[R('6+6=12'), 'L’aire d’un carré est côté × côté.'], [R('4\\times6=24'), 'C’est le périmètre.']], 'La base est un carré : 36 cm².'),
+    st('Quel serait le volume du prisme de même base et de même hauteur ?', R('36\\times5=180') + ' cm³', [[R('36+5=41'), 'Le volume est un produit.'], [R('36\\div5'), 'On multiplie par la hauteur.']], 'Prisme : aire de la base × hauteur.'),
+    st('Quel est le volume de la pyramide ?', R('180\\div3=60') + ' cm³', [['180 cm³', 'La pyramide occupe seulement le tiers du prisme.'], [R('180\\div2=90') + ' cm³', 'C’est le tiers, pas la moitié.']], 'La pyramide occupe le tiers du prisme : 60 cm³.')
+  ], 'Prisme : B × h. Pyramide et cône : B × h ÷ 3.');
+  E.DIALOGUES.r14 = dl('Dans le triangle ABC, I est le milieu de [AB] et J le milieu de [AC]. BC = 12 cm. Que mesure IJ ?', [
+    st('Que sait-on des droites (IJ) et (BC) ?', 'Elles sont parallèles', [['Elles sont perpendiculaires', 'La droite des milieux est parallèle au troisième côté.'], ['On ne sait rien', 'Le théorème des milieux donne une information.']], 'La droite des milieux est parallèle au troisième côté.'),
+    st('Que dit le théorème sur la longueur IJ ?', 'IJ est la moitié de BC', [['IJ est égal à BC', 'IJ est plus petit que BC.'], ['IJ est le double de BC', 'IJ est la moitié, pas le double.']], 'IJ = BC ÷ 2.'),
+    st('Que vaut IJ ?', R('12\\div2=6') + ' cm', [['24 cm', 'On divise par 2.'], ['12 cm', 'IJ est la moitié de BC.']], R('IJ=6') + ' cm.')
+  ], 'La droite des milieux est parallèle au troisième côté et mesure la moitié de sa longueur.');
+  E.DIALOGUES.r15 = dl('Un triangle ABC est isocèle en A, avec un angle de 40° en A. Que mesurent les angles en B et en C ?', [
+    st('Combien vaut la somme des angles d’un triangle ?', '180°', [['360°', '360° est la somme des angles d’un quadrilatère.'], ['90°', '90° est un angle droit.']], 'La somme des angles d’un triangle est 180°.'),
+    st('Que sait-on des angles en B et en C ?', 'Ils sont égaux', [['Ils valent 40°', 'Seul l’angle en A vaut 40°.'], ['Ils valent 90°', 'Rien n’indique un angle droit.']], 'Un triangle isocèle a deux angles égaux à la base.'),
+    st('Que mesure chacun ?', R('\\frac{180-40}{2}=70') + '°', [[R('140') + '°', 'Il reste 140° à partager entre les deux angles.'], [R('40') + '°', 'C’est l’angle en A.']], 'Chaque angle à la base mesure 70°.')
+  ], 'Somme des angles d’un triangle : 180°. Triangle isocèle : deux angles égaux à la base.');
+
   var chk = E.check;
   E.check = function (item, typed) { return chk(item, String(typed).replace(/[−–]/g, '-')); };
 })(typeof window !== 'undefined' ? window.Engine : globalThis.Engine);
@@ -4217,6 +4340,43 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     ['On lit d’abord ce qui est répété.', 'Sur le dessin, la flèche montre un premier côté.'],
     ['4 tours de boucle donnent 4 côtés et 4 virages.', 'Les 4 côtés sont tracés sur le dessin.'],
     ['4 côtés égaux et 4 angles droits : c’est un carré.', 'Le robot revient à son point de départ.']], scene: XS('s21') };
+
+  /* Compléments de révision 4e EA : r11 à r15 */
+  (function () {
+    var D = {
+      r11: [L('Pour **comparer** des nombres, on les écrit sous la même forme. On peut aussi les **encadrer**, les **arrondir** et **estimer** un résultat.',
+        [['Encadrer', 'Trouver deux nombres, un plus petit et un plus grand, entre lesquels se trouve le nombre.'], ['Arrondir', 'Remplacer un nombre par une valeur proche, avec moins de chiffres.'], ['Ordre de grandeur', 'Un résultat approché, calculé de tête avec des nombres simples.']],
+        [['$$\\frac{3}{4}=0,75>0,7$$', 'On écrit les deux nombres en décimal, puis on compare.'], ['$$39,8\\times5,1\\approx40\\times5=200$$', 'On arrondit avant de calculer pour estimer.']],
+        ['J’écris tous les nombres de la même façon (décimale).', 'Je compare les chiffres de la gauche vers la droite, ou je place sur une droite graduée.', 'Pour arrondir, je regarde le chiffre juste après : 5 ou plus, j’augmente.'],
+        'Entre deux nombres négatifs, le plus grand est celui qui est le plus proche de 0 : −1 est plus grand que −3.', 'On écrit pareil, puis on compare. On arrondit pour estimer.'),
+        'Léa doit ranger trois nombres : 3/4, 0,7 et 0,65.', ['Elle écrit 3/4 en décimal : $3\\div4=0,75$.', 'Elle compare 0,75 ; 0,70 ; 0,65.', 'Dans l’ordre croissant : 0,65 ; 0,7 ; 3/4.']],
+      r12: [L('Un point se **repère** par un nombre sur une droite, par deux nombres dans un plan, par trois nombres dans l’espace.',
+        [['Abscisse', 'La première coordonnée : la position horizontale.'], ['Ordonnée', 'La deuxième coordonnée : la position verticale.'], ['Milieu', 'Le point à égale distance des deux extrémités d’un segment.']],
+        [['$$\\text{milieu}=\\frac{a+b}{2}$$', 'Sur une droite graduée, on fait la moyenne des deux abscisses.'], ['$$AB=|b-a|$$', 'La distance est la différence, toujours positive.']],
+        ['Je lis l’abscisse en premier, puis l’ordonnée.', 'Pour une distance sur une droite, je soustrais le plus petit au plus grand.', 'Dans un pavé droit, un sommet se repère avec trois nombres.'],
+        'Les coordonnées s’écrivent toujours dans le même ordre : abscisse, puis ordonnée. (3 ; 5) n’est pas (5 ; 3).', 'Abscisse d’abord, ordonnée ensuite. Milieu : on additionne puis on divise par 2.'),
+        'Sur une droite graduée, A est en 3 et B en 8.', ['La distance AB est $8-3=5$.', 'Le milieu est à $5\\div2=2,5$ de A.', 'Son abscisse est $\\frac{3+8}{2}=5,5$.']],
+      r13: [L('Le **volume** mesure la place occupée par un solide. Un prisme se calcule avec la base et la hauteur. Une pyramide ou un cône en occupe le **tiers**.',
+        [['Volume', 'La place occupée par un solide. Il s’exprime en cm³, m³ ou en litres.'], ['Aire de la base', 'La surface de la face sur laquelle le solide est posé.'], ['Hauteur', 'La distance entre la base et le sommet, mesurée à angle droit.']],
+        [['$$V_{prisme}=B\\times h$$', 'B est l’aire de la base, h la hauteur.'], ['$$V_{pyramide}=\\frac{B\\times h}{3}$$', 'Même formule pour le cône : le tiers du prisme.'], ['$$1\\text{ L}=1000\\text{ cm}^{3}$$', 'Pour passer de cm³ en litres, on divise par 1 000.']],
+        ['Je calcule l’aire de la base B.', 'Je multiplie par la hauteur h.', 'Pour une pyramide ou un cône, je divise le résultat par 3.'],
+        'La hauteur n’est pas toujours un côté : c’est la distance à angle droit avec la base. Le volume s’exprime en cm³, pas en cm².', 'Prisme : B × h. Pyramide, cône : B × h ÷ 3.'),
+        'Une pyramide a une base carrée de 6 cm de côté et une hauteur de 5 cm.', ['Aire de la base : $6\\times6=36$ cm².', 'Volume du prisme de même base : $36\\times5=180$ cm³.', 'La pyramide en occupe le tiers : $180\\div3=60$ cm³.']],
+      r14: [L('Dans un triangle, la droite qui joint les **milieux** de deux côtés est **parallèle** au troisième côté, et mesure sa **moitié**.',
+        [['Milieu', 'Le point qui partage un segment en deux parties de même longueur.'], ['Parallèles', 'Deux droites qui ne se coupent jamais.'], ['Droite des milieux', 'La droite qui joint les milieux de deux côtés d’un triangle.']],
+        [['$$IJ=\\frac{BC}{2}$$', 'I est le milieu de [AB], J le milieu de [AC].'], ['$$(IJ)\\text{ // }(BC)$$', 'La droite des milieux est parallèle au troisième côté.']],
+        ['Je repère les deux milieux dans l’énoncé.', 'Je nomme le troisième côté, celui qui n’est pas touché.', 'J’applique : parallèle, et longueur divisée par 2.'],
+        'Le théorème ne marche que si les deux points sont des milieux. Si IJ = BC ÷ 2 mais que I n’est pas milieu, on ne peut rien dire.', 'Milieux de deux côtés : parallèle au troisième, et moitié.'),
+        'Dans le triangle ABC, I est le milieu de [AB], J celui de [AC], et BC = 12 cm.', ['(IJ) est parallèle à (BC).', 'IJ est la moitié de BC.', '$12\\div2=6$ : IJ mesure 6 cm.']],
+      r15: [L('Chaque figure usuelle a des **propriétés** (côtés, angles, diagonales) qui permettent de calculer sans mesurer.',
+        [['Isocèle', 'Un triangle isocèle a deux côtés égaux, donc deux angles égaux à la base.'], ['Parallélogramme', 'Quadrilatère aux côtés opposés parallèles : les diagonales se coupent en leur milieu.'], ['Losange', 'Parallélogramme dont les quatre côtés sont égaux.']],
+        [['$$A+B+C=180$$', 'La somme des trois angles d’un triangle est toujours 180 degrés.'], ['$$\\frac{180-40}{2}=70$$', 'Dans un triangle isocèle de sommet 40°, chaque angle à la base mesure 70°.']],
+        ['Je repère la figure et ses propriétés.', 'Je cherche l’angle ou la longueur qui s’en déduit.', 'Je rédige : « comme… alors… » en citant la propriété.'],
+        'Dans un parallélogramme, deux angles consécutifs sont supplémentaires (180°), et non égaux.', 'Triangle : 180°. Isocèle : angles de base égaux. Parallélogramme : diagonales de même milieu.'),
+        'Un triangle ABC est isocèle en A avec un angle de 40° en A.', ['La somme des angles est 180°.', 'Il reste $180-40=140$° pour B et C.', 'B et C sont égaux : $140\\div2=70$° chacun.']]
+    };
+    Object.keys(D).forEach(function (k) { E.LECONS[k] = D[k][0]; E.LECONS[k].situation = D[k][1]; E.LECONS[k].voir = D[k][2]; });
+  })();
 })((typeof window !== 'undefined' ? window : globalThis).Engine);
 
 /* Schémas des leçons : un dessin pour chaque idée. */
@@ -6010,7 +6170,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
   }
 
   /* ---------- Navigation ---------- */
-  var VIEWS = ['referentiel', 'sequence-s13', 'sequence-s14', 'sequence-s15', 'sequence-s16', 'sequence-s17', 'sequence-s18', 'sequence-s19', 'sequence-s20', 'sequence-s21', 'controle5', 'sequence-s10', 'sequence-s11', 'sequence-s12', 'controle4', 'examen', 'auto-A', 'auto-B', 'auto-C', 'auto-D', 'auto-E', 'auto-F', 'auto-G', 'auto-H', 'auto-I', 'auto-J', 'auto-K', 'auto-L', 'auto-M', 'sequence-s7', 'sequence-s8', 'sequence-s9', 'controle3', 'sonde', 'detour-r1', 'detour-r2', 'detour-r3', 'detour-r4', 'detour-r5', 'detour-r6', 'detour-r7', 'detour-r8', 'detour-r9', 'detour-r10', 'reviser', 'accueil', 'contrat', 'diagnostic', 'parcours', 'sequence-s1', 'sequence-s2', 'sequence-s3', 'sequence-s4', 'sequence-s5', 'sequence-s6', 'controle', 'controle2', 'notes', 'coach'];
+  var VIEWS = ['referentiel', 'sequence-s13', 'sequence-s14', 'sequence-s15', 'sequence-s16', 'sequence-s17', 'sequence-s18', 'sequence-s19', 'sequence-s20', 'sequence-s21', 'controle5', 'sequence-s10', 'sequence-s11', 'sequence-s12', 'controle4', 'examen', 'auto-A', 'auto-B', 'auto-C', 'auto-D', 'auto-E', 'auto-F', 'auto-G', 'auto-H', 'auto-I', 'auto-J', 'auto-K', 'auto-L', 'auto-M', 'sequence-s7', 'sequence-s8', 'sequence-s9', 'controle3', 'sonde', 'detour-r1', 'detour-r2', 'detour-r3', 'detour-r4', 'detour-r5', 'detour-r6', 'detour-r7', 'detour-r8', 'detour-r9', 'detour-r10', 'detour-r11', 'detour-r12', 'detour-r13', 'detour-r14', 'detour-r15', 'reviser', 'accueil', 'contrat', 'diagnostic', 'parcours', 'sequence-s1', 'sequence-s2', 'sequence-s3', 'sequence-s4', 'sequence-s5', 'sequence-s6', 'controle', 'controle2', 'notes', 'coach'];
   function go(v, keepScroll) {
     if (VIEWS.indexOf(v) < 0) v = 'accueil';
     ui.view = v; ui.focus = '#h1'; ui.dlgFb = null;
@@ -6846,13 +7006,37 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     var pr = t.seqs.reduce(function (s, id) { return s + seqProgress(id); }, 0), tot = 4 * t.seqs.length;
     return { pr: pr, tot: tot, next: t.seqs.filter(function (id) { return seqProgress(id) < 4; })[0] };
   }
-  var REV_NIV = { r1: '6e', r2: '6e – 5e', r3: '5e', r4: '5e', r5: '6e – 5e', r6: '6e', r7: '4e', r8: '4e – 3e', r9: '6e – 5e', r10: '5e' };
+  var REV_NIV = { r1: '6e', r2: '6e – 5e', r3: '5e', r4: '5e', r5: '6e – 5e', r6: '6e', r7: '4e', r8: '4e – 3e', r9: '6e – 5e', r10: '5e', r11: '4e', r12: '4e', r13: '4e', r14: '4e', r15: '4e' };
   function viewReviser() {
     var h = '<h1 id="h1" tabindex="-1">Réviser les classes précédentes</h1><p>Un trou dans les bases ralentit tout le reste. Choisis un thème, à ton rythme : chaque parcours de révision se fait en trois étapes (comprendre, s’entraîner, vérifier) et tu peux y revenir quand tu veux.</p>';
     h += '<div class="grid">' + E.DETOURS.map(function (d) {
       var ds = dstate(d), n = [0, 1, 2].filter(function (i) { return dDone(ds, i); }).length;
       return '<section class="card"><div class="row"><h2 class="grow" style="margin:0;font-size:1.1rem">' + esc(d.titre || E.GAPS[d.gap].titre) + '</h2>' + pill(n === 3 ? 'good' : 'off', n === 3 ? 'Fait' : n + ' sur 3') + '</div><p class="small muted" style="margin:0">Niveau ' + REV_NIV[d.id] + '</p><p style="margin:0">' + esc(d.intro) + '</p><div class="row end"><button type="button" class="btn' + (n ? ' quiet' : '') + '" data-act="go" data-v="detour-' + d.id + '">' + (n === 3 ? 'Revoir' : n ? 'Continuer' : 'Commencer') + '</button></div></section>';
     }).join('') + '</div>';
+    var r4 = [
+      ['1.1', 'Écritures d’un même nombre (décimale, fractionnaire, notation scientifique)', ['r1', 'r5', 's16']],
+      ['1.2', 'Racine carrée et carrés parfaits de 1 à 144', ['r8']],
+      ['1.3', 'Comparer, ranger, encadrer des rationnels ; les placer sur une droite graduée', ['r11', 'r12', 'r4']],
+      ['1.4', 'Calcul exact ou approché ; ordre de grandeur', ['r11', 'r2']],
+      ['1.5', 'Puissances et notation scientifique', ['r7', 's16']],
+      ['1.6', 'Valeur d’une expression littérale', ['s4', 'r3']],
+      ['1.7', 'Distributivité et réduction d’expressions', ['s4']],
+      ['1.8', 'Équation du premier degré', ['s5', 's6']],
+      ['2.1', 'Recueillir, organiser, lire des données', ['s15']],
+      ['2.2', 'Hasard et probabilités', ['s14']],
+      ['2.3', 'Moyenne d’une série', ['s13']],
+      ['2.4', 'Proportionnalité, coefficient, partage selon un ratio', ['r10', 's3']],
+      ['2.5', 'Pourcentages', ['s2']],
+      ['3.1', 'Grandeurs mesurables et composées, unités', ['r6', 'r9']],
+      ['3.2', 'Volume d’un prisme, d’une pyramide, d’un cône', ['r13']],
+      ['4.1', 'Se repérer : droite graduée, plan, pavé droit', ['r12']],
+      ['4.2', 'Problèmes de géométrie plane, figures usuelles', ['r15', 'r9']],
+      ['4.3', 'Théorème des milieux', ['r14']],
+      ['4.4', 'Égalité de Pythagore', ['s10', 'r8']],
+      ['5', 'Algorithmique et programmation', ['s21']]
+    ];
+    var lk4 = function (ids) { return ids.map(function (i) { var sq = sqOf(i), dt = E.DETOURS.filter(function (d) { return d.id === i; })[0]; return '<button type="button" class="btn quiet small" data-act="go" data-v="' + (sq ? 'sequence-' + i : 'detour-' + i) + '">' + esc(sq ? sq.court : (dt ? (dt.court || dt.titre) : i)) + '</button>'; }).join(' '); };
+    h += '<section class="card"><h2 style="margin:0;font-size:1.1rem">Où retrouver le référentiel de 4e EA ?</h2><p class="small muted">Chaque attendu du référentiel de maths de 4e de l’enseignement agricole renvoie vers un thème de révision (ou une séquence du parcours).</p><div class="stack">' + r4.map(function (r) { return '<div class="skill stack"><span><strong>' + r[0] + '</strong> ' + esc(r[1]) + '</span><span class="row" style="flex-wrap:wrap">' + lk4(r[2]) + '</span></div>'; }).join('') + '</div></section>';
     h += '<section class="card" style="border-style:dashed"><h2 style="margin:0;font-size:1.05rem">Bientôt</h2><p style="margin:0">D’autres thèmes pourront s’ajouter. Dis-le à ton coach si un thème te manque.</p></section>';
     return h;
   }
@@ -6919,7 +7103,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
       case 'sequence-s7': case 'sequence-s8': case 'sequence-s9': body = viewSequence(ui.view.split('-')[1]); break;
       case 'controle3': body = viewControle(3); break;
       case 'sonde': body = viewSonde(); break;
-      case 'detour-r1': case 'detour-r2': case 'detour-r3': case 'detour-r4': case 'detour-r5': case 'detour-r6': case 'detour-r7': case 'detour-r8': case 'detour-r9': case 'detour-r10': body = viewDetour(ui.view.split('-')[1]); break;
+      case 'detour-r1': case 'detour-r2': case 'detour-r3': case 'detour-r4': case 'detour-r5': case 'detour-r6': case 'detour-r7': case 'detour-r8': case 'detour-r9': case 'detour-r10': case 'detour-r11': case 'detour-r12': case 'detour-r13': case 'detour-r14': case 'detour-r15': body = viewDetour(ui.view.split('-')[1]); break;
       case 'reviser': body = viewReviser(); break;
       case 'notes': body = viewNotes(); break;
       case 'coach': body = viewCoach(); break;

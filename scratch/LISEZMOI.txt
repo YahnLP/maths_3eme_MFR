@@ -12,5 +12,6 @@ publiée par Formaxion Landes (parcours maths 3e MFR) sous licence GNU Affero Ge
 - Licences des composants tiers : THIRD-PARTY-LICENSES.txt.
 - Marques : « Scratch », le logo et le Chat Scratch sont des marques du MIT (voir TRADEMARK). Elles figurent ici seulement parce qu'elles
   font partie de l'éditeur d'origine, que l'on utilise pour apprendre la programmation.
-- Les exercices sb3/ex1.sb3 à ex6.sb3 ont été créés pour ce parcours (script source/sb3gen.py). Ils utilisent le Chat Scratch d'origine.
+- Le reste du dépôt (hors logo Formaxion Landes et marques Scratch) est aussi sous AGPL-3.0 : voir ../LICENCES.md.
+- Les exercices sb3/ex0.sb3 à ex6.sb3 ont été créés pour ce parcours (script source/sb3gen.py). Ils utilisent un petit robot dessiné pour le parcours (source/robot.svg). Le Chat Scratch reste dans la bibliothèque de lutins de l'éditeur d'origine.
 - Compilé avec un fichier micro:bit vide : l'extension micro:bit ne fonctionne pas.

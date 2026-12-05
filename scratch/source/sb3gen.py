@@ -1,6 +1,6 @@
 import json, zipfile, shutil, os
 SRC='/tmp/sg/scratch-gui/src/lib/default-project/'
-CAT='bcf454acf82e4504149f7ffe07081dbc'; BACK='0fb9be3e8397c983338cb71dc84d0b25'
+ROBOT=open('/tmp/robot.svg','rb').read(); CAT=__import__('hashlib').md5(ROBOT).hexdigest(); BACK='cd21514d0531fdffb22204e0ec5ed84a'
 class B:
     def __init__(s): s.b={}; s.n=0
     def new(s,op,inputs=None,fields=None,top=False,x=0,y=0):
@@ -71,14 +71,15 @@ def build(fn,scripts,pen=False,var=False,extra=None):
                 prev=i
             return first
         mk(items,True,x,y)
-    stage={'isStage':True,'name':'Stage','variables':{},'lists':{},'broadcasts':{},'blocks':{},'comments':{},'currentCostume':0,'costumes':[{'assetId':BACK,'name':'fond','md5ext':BACK+'.svg','dataFormat':'svg','rotationCenterX':240,'rotationCenterY':180}],'sounds':[],'volume':100,'layerOrder':0,'tempo':60,'videoTransparency':50,'videoState':'on','textToSpeechLanguage':None}
-    sprite={'isStage':False,'name':'Chat','variables':({VID:['score',0]} if var else {}),'lists':{},'broadcasts':{},'blocks':b.b,'comments':{},'currentCostume':0,'costumes':[{'assetId':CAT,'name':'chat','bitmapResolution':1,'md5ext':CAT+'.svg','dataFormat':'svg','rotationCenterX':48,'rotationCenterY':50}],'sounds':[],'volume':100,'layerOrder':1,'visible':True,'x':(extra or {}).get('x',0),'y':(extra or {}).get('y',0),'size':100 if not (extra or {}).get('size') else extra['size'],'direction':(extra or {}).get('dir',90),'draggable':False,'rotationStyle':'all around'}
+    stage={'isStage':True,'name':'Stage','variables':{},'lists':{},'broadcasts':{},'blocks':{},'comments':{},'currentCostume':0,'costumes':[{'assetId':BACK,'name':'fond','md5ext':BACK+'.svg','dataFormat':'svg','rotationCenterX':1,'rotationCenterY':1}],'sounds':[],'volume':100,'layerOrder':0,'tempo':60,'videoTransparency':50,'videoState':'on','textToSpeechLanguage':None}
+    sprite={'isStage':False,'name':'Robot','variables':({VID:['score',0]} if var else {}),'lists':{},'broadcasts':{},'blocks':b.b,'comments':{},'currentCostume':0,'costumes':[{'assetId':CAT,'name':'robot','bitmapResolution':1,'md5ext':CAT+'.svg','dataFormat':'svg','rotationCenterX':32,'rotationCenterY':38}],'sounds':[],'volume':100,'layerOrder':1,'visible':True,'x':(extra or {}).get('x',0),'y':(extra or {}).get('y',0),'size':100 if not (extra or {}).get('size') else extra['size'],'direction':(extra or {}).get('dir',90),'draggable':False,'rotationStyle':'all around'}
     pj={'targets':[stage,sprite],'monitors':[],'extensions':['pen'] if pen else [],'meta':{'semver':'3.0.0','vm':'0.2.0','agent':''}}
     z=zipfile.ZipFile('/tmp/sb3/%s.sb3'%fn,'w',zipfile.ZIP_DEFLATED)
     z.writestr('project.json',json.dumps(pj))
-    for a in (CAT,BACK): z.write(SRC+a+'.svg',a+'.svg')
+    z.writestr(CAT+'.svg',ROBOT); z.write(SRC+BACK+'.svg',BACK+'.svg')
     z.close()
 SQ=lambda c: [pclear(),pend()]
+build('ex0',[],extra={'size':100})
 build('ex1',[([hat(),move(10)],40,40)])
 build('ex2',[([hat(),pclear(),pend(),move(50),tr(90)],40,40)],pen=True,extra={'x':-60,'y':-60})
 build('ex3',[([hat(),pclear(),pend(),rep(4,[move(60),tr(90)])],40,40)],pen=True,extra={'x':-30,'y':-40,'size':40})

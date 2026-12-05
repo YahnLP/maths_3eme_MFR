@@ -402,6 +402,10 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
 .lc-pro { background: var(--accent-soft); border-left: 4px solid var(--accent); border-radius: 8px; padding: .7rem .9rem; margin: .6rem 0 .9rem; display: flex; flex-direction: column; gap: .3rem; align-items: flex-start; }
 .lc-pro-tag { font-family: var(--font-head); font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
 :root[data-dys] .lc-pro-tag { text-transform: none; letter-spacing: .02em; }
+/* Menu : zone cliquable élargie, qui couvre aussi le mot lui-même */
+nav button { position: relative; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+nav button::after { content: ''; position: absolute; inset: -6px -2px -10px; border-radius: 999px; }
+nav button, nav button * { user-select: none; -webkit-user-select: none; }
 
 </style>
 </head>
@@ -4758,7 +4762,7 @@ main figure svg, main .fig svg, .lab-widget svg { display: block; width: 100%; h
     var s = open(600, 200, 'Le nombre 45000. La virgule est placée après le 4, ce qui oblige à décaler de 4 rangs : 45000 égale 4,5 fois 10 puissance 4.'), d = ['4', '5', '0', '0', '0'], i;
     for (i = 0; i < 5; i++) s += T(120 + i * 50, 60, d[i], i < 2 && p >= 1 ? 'a' : '', 'middle');
     if (p === 0) s += T(300, 130, '45 000', 'a', 'middle');
-    if (p >= 1) s += T(138, 44, '▼ virgule', 'w', 'middle') + T(300, 150, '4,5', 'a', 'middle');
+    if (p >= 1) s += T(145, 24, 'virgule', 'w', 'middle') + T(145, 46, '▼', 'w', 'middle') + T(300, 150, '4,5', 'a', 'middle');
     if (p >= 2) for (i = 0; i < 4; i++) s += '<path class="tick" fill="none" d="M ' + (145 + i * 50) + ' 78 Q ' + (170 + i * 50) + ' 104 ' + (195 + i * 50) + ' 78"/>' + T(170 + i * 50, 120, '×10', 'sm', 'middle');
     if (p >= 3) s += T(300, 186, '45 000 = 4,5 × 10⁴', 'a', 'middle');
     return s + '</svg>';

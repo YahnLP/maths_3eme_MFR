@@ -470,6 +470,10 @@ figure.exfig svg { max-height: min(36vh, 15rem); width: auto; max-width: 100%; m
 .cass-k .x { position: absolute; top: .1rem; right: .35rem; font-size: .8rem; color: var(--warn, #b45309); }
 .cass-k:disabled:not(.broken) { opacity: .5; }
 .cass-score { max-width: 40rem; }
+.jxgrid { display: grid; grid-template-columns: repeat(10, 1fr); gap: .2rem; }
+.cass-k.jxcell { min-height: 2.3rem; font-size: .95rem; padding: 0; border-width: 1px; }
+.cass-k.jxcell.broken { background: var(--line); text-decoration: none; opacity: .45; }
+@media (max-width: 30rem) { .cass-k.jxcell { font-size: .78rem; min-height: 2.1rem; border-radius: .35rem; } }
 
 </style>
 </head>
@@ -6369,7 +6373,7 @@ figure.exfig svg { max-height: min(36vh, 15rem); width: auto; max-width: 100%; m
   }
 
   /* ---------- Navigation ---------- */
-  var VIEWS = ['referentiel', 'casse', 'jeu-compte', 'jeu-droite', 'jeu-paires', 'sequence-s13', 'sequence-s14', 'sequence-s15', 'sequence-s16', 'sequence-s17', 'sequence-s18', 'sequence-s19', 'sequence-s20', 'sequence-s21', 'controle5', 'sequence-s10', 'sequence-s11', 'sequence-s12', 'controle4', 'examen', 'auto-A', 'auto-B', 'auto-C', 'auto-D', 'auto-E', 'auto-F', 'auto-G', 'auto-H', 'auto-I', 'auto-J', 'auto-K', 'auto-L', 'auto-M', 'sequence-s7', 'sequence-s8', 'sequence-s9', 'controle3', 'sonde', 'detour-r1', 'detour-r2', 'detour-r3', 'detour-r4', 'detour-r5', 'detour-r6', 'detour-r7', 'detour-r8', 'detour-r9', 'detour-r10', 'detour-r11', 'detour-r12', 'detour-r13', 'detour-r14', 'detour-r15', 'reviser', 'accueil', 'contrat', 'diagnostic', 'parcours', 'sequence-s1', 'sequence-s2', 'sequence-s3', 'sequence-s4', 'sequence-s5', 'sequence-s6', 'controle', 'controle2', 'notes', 'coach'];
+  var VIEWS = ['referentiel', 'casse', 'jeu-compte', 'jeu-droite', 'jeu-cache', 'jeu-paires', 'sequence-s13', 'sequence-s14', 'sequence-s15', 'sequence-s16', 'sequence-s17', 'sequence-s18', 'sequence-s19', 'sequence-s20', 'sequence-s21', 'controle5', 'sequence-s10', 'sequence-s11', 'sequence-s12', 'controle4', 'examen', 'auto-A', 'auto-B', 'auto-C', 'auto-D', 'auto-E', 'auto-F', 'auto-G', 'auto-H', 'auto-I', 'auto-J', 'auto-K', 'auto-L', 'auto-M', 'sequence-s7', 'sequence-s8', 'sequence-s9', 'controle3', 'sonde', 'detour-r1', 'detour-r2', 'detour-r3', 'detour-r4', 'detour-r5', 'detour-r6', 'detour-r7', 'detour-r8', 'detour-r9', 'detour-r10', 'detour-r11', 'detour-r12', 'detour-r13', 'detour-r14', 'detour-r15', 'reviser', 'accueil', 'contrat', 'diagnostic', 'parcours', 'sequence-s1', 'sequence-s2', 'sequence-s3', 'sequence-s4', 'sequence-s5', 'sequence-s6', 'controle', 'controle2', 'notes', 'coach'];
   function go(v, keepScroll) {
     if (VIEWS.indexOf(v) < 0) v = 'accueil';
     ui.view = v; ui.focus = '#h1'; ui.dlgFb = null;
@@ -7291,6 +7295,7 @@ figure.exfig svg { max-height: min(36vh, 15rem); width: auto; max-width: 100%; m
   var JX = {
     compte: { t: 'Le compte est bon', n: 6, max: 180, d: 'Atteins la cible en utilisant chaque nombre au plus une fois, avec + − × ÷.' },
     droite: { t: 'La droite mystère', n: 6, max: 120, d: 'Place le point au bon endroit sur la droite graduée : décimaux, fractions, négatifs.' },
+    cache: { t: 'Le nombre caché', n: 5, max: 150, d: 'Un nombre entre 1 et 100 est caché. Pose peu de questions (oui ou non) pour le retrouver.' },
     paires: { t: 'Mêmes nombres', n: 8, max: 80, d: 'Retrouve l’écriture qui désigne le même nombre : décimal, fraction ou pourcentage.' }
   };
   var JXF = [['0,5', '1/2', '50 %'], ['0,25', '1/4', '25 %'], ['0,75', '3/4', '75 %'], ['0,1', '1/10', '10 %'], ['0,2', '1/5', '20 %'], ['0,4', '2/5', '40 %'], ['0,6', '3/5', '60 %'], ['0,8', '4/5', '80 %'], ['1,5', '3/2', '150 %'], ['0,01', '1/100', '1 %'], ['0,125', '1/8', '12,5 %'], ['0,05', '1/20', '5 %'], ['2,5', '5/2', '250 %'], ['0,3', '3/10', '30 %'], ['0,7', '7/10', '70 %'], ['0,9', '9/10', '90 %'], ['0,35', '7/20', '35 %'], ['1,25', '5/4', '125 %']];
@@ -7326,10 +7331,26 @@ figure.exfig svg { max-height: min(36vh, 15rem); width: auto; max-width: 100%; m
     var at = Math.floor(Math.random() * 4); opts.splice(at, 0, f[dst]);
     return { src: f[src], sk: src, dk: dst, opts: opts, ok: at, bad: [], fails: 0, done: false };
   }
+  var JXQ = [
+    ['pair', 'est pair', function (n) { return n % 2 === 0; }],
+    ['m3', 'est un multiple de 3', function (n) { return n % 3 === 0; }],
+    ['m4', 'est un multiple de 4', function (n) { return n % 4 === 0; }],
+    ['m5', 'est un multiple de 5', function (n) { return n % 5 === 0; }],
+    ['m7', 'est un multiple de 7', function (n) { return n % 7 === 0; }],
+    ['m10', 'est un multiple de 10', function (n) { return n % 10 === 0; }],
+    ['prem', 'est un nombre premier', function (n) { return n > 1 && [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97].indexOf(n) >= 0; }],
+    ['carre', 'est un carré parfait', function (n) { return Math.sqrt(n) === Math.floor(Math.sqrt(n)); }],
+    ['div100', 'est un diviseur de 100', function (n) { return 100 % n === 0; }],
+    ['g25', 'est supérieur à 25', function (n) { return n > 25; }],
+    ['g50', 'est supérieur à 50', function (n) { return n > 50; }],
+    ['g75', 'est supérieur à 75', function (n) { return n > 75; }]
+  ];
+  function jxCandidates(r) { var out = []; for (var n = 1; n <= 100; n++) { var ok = true; r.asked.forEach(function (a) { if (JXQ[a.q][2](n) !== a.yes) ok = false; }); if (ok) out.push(n); } return out; }
   function jxTex(s) { return /\//.test(s) ? '$\\frac{' + s.split('/')[0] + '}{' + s.split('/')[1] + '}$' : s; }
+  function jxRound(g, prev) { return g === 'compte' ? jxCompteRound() : g === 'droite' ? jxDroiteRound(prev) : g === 'cache' ? { v: 2 + Math.floor(Math.random() * 98), asked: [], bad: [], fails: 0, done: false } : jxPairesRound(); }
   function jxNew(g) {
     var w = { n: 0, score: 0, over: false, msg: '' };
-    w.r = g === 'compte' ? jxCompteRound() : g === 'droite' ? jxDroiteRound() : jxPairesRound();
+    w.r = jxRound(g);
     ui.w['jx-' + g] = w; return w;
   }
   function jxFinish(g, w) {
@@ -7353,6 +7374,13 @@ figure.exfig svg { max-height: min(36vh, 15rem); width: auto; max-width: 100%; m
       h += '<div class="cass-pad" role="group" aria-label="Nombres">' + r.nums.map(function (n, i) { return '<button type="button" class="cass-k" data-act="jx-num" data-i="' + i + '"' + (used.indexOf(i) >= 0 || typeof last === 'number' || r.done ? ' disabled' : '') + '>' + n + '</button>'; }).join('') + '</div>';
       h += '<div class="cass-pad" role="group" aria-label="Opérations">' + ['+', '−', '×', '÷'].map(function (o) { return '<button type="button" class="cass-k op" data-act="jx-op" data-o="' + o + '"' + (typeof last === 'number' && !r.done ? '' : ' disabled') + '>' + o + '</button>'; }).join('') + '</div>';
       h += '<div class="cass-pad"><button type="button" class="cass-k op" data-act="jx-del"' + (r.done ? ' disabled' : '') + '>⌫</button><button type="button" class="cass-k op" data-act="jx-clr"' + (r.done ? ' disabled' : '') + '>C</button><button type="button" class="cass-k eq wide" data-act="jx-eq"' + (typeof last === 'number' && !r.done ? '' : ' disabled') + '>=</button></div></section>';
+    } else if (g === 'cache') {
+      var cand = jxCandidates(r), grid = '';
+      for (var nn = 1; nn <= 100; nn++) { var on = cand.indexOf(nn) >= 0 && r.bad.indexOf(nn) < 0; grid += '<button type="button" class="cass-k jxcell' + (on ? '' : ' broken') + (r.done && nn === r.v ? ' eq' : '') + '" data-act="jx-guess" data-n="' + nn + '"' + (on && !r.done ? '' : ' disabled') + ' aria-label="' + nn + (on ? '' : ', éliminé') + '">' + nn + '</button>'; }
+      h += '<section class="card"><p style="margin:0"><strong>Pose des questions, puis choisis ton nombre.</strong> ' + (r.asked.length ? r.asked.length + ' question' + (r.asked.length > 1 ? 's' : '') + ' posée' + (r.asked.length > 1 ? 's' : '') : 'Pense à poser peu de questions : les trois premières sont gratuites.') + '</p>';
+      if (r.asked.length) h += '<ul class="small" style="margin:0">' + r.asked.map(function (a) { return '<li>Le nombre ' + JXQ[a.q][1] + ' ? <strong>' + (a.yes ? 'Oui' : 'Non') + '</strong></li>'; }).join('') + '</ul>';
+      h += '<div class="row">' + JXQ.map(function (q, i) { var d0 = r.asked.some(function (a) { return a.q === i; }); return '<button type="button" class="btn alt small" data-act="jx-ask" data-q="' + i + '"' + (d0 || r.done ? ' disabled' : '') + '>' + esc(q[1]) + ' ?</button>'; }).join('') + '</div>';
+      h += '<p class="small muted" style="margin:0" aria-live="polite">Il reste ' + cand.length + ' nombre' + (cand.length > 1 ? 's' : '') + ' possible' + (cand.length > 1 ? 's' : '') + ' (les autres sont grisés).</p><div class="jxgrid">' + grid + '</div></section>';
     } else if (g === 'droite') {
       var lv = r.lv, X = function (v) { return 30 + 540 * (v - lv.min) / (lv.max - lv.min); }, svg = '<svg viewBox="0 0 600 110" role="img" aria-label="Droite graduée de ' + cFmt(lv.min) + ' à ' + cFmt(lv.max) + ', ton point est sur ' + cFmt(r.pos) + '"><line x1="30" y1="60" x2="570" y2="60" stroke="var(--ink)" stroke-width="3"/>';
       var tk = Math.round((lv.max - lv.min) / lv.big), q;
@@ -7378,11 +7406,18 @@ figure.exfig svg { max-height: min(36vh, 15rem); width: auto; max-width: 100%; m
     if (a === 'jx-next') {
       w.n++; w.msg = '';
       if (w.n >= J.n) { w.over = true; jxFinish(g, w); ui.focus = '#h1'; }
-      else { w.r = g === 'compte' ? jxCompteRound() : g === 'droite' ? jxDroiteRound(r) : jxPairesRound(); ui.focus = '#h1'; }
+      else { w.r = jxRound(g, r); ui.focus = '#h1'; }
     } else if (a === 'jx-skip') {
-      w.msg = ''; var txt = g === 'compte' ? 'Une solution : <strong>' + esc(r.sol) + '</strong>.' : g === 'droite' ? 'Le point était sur <strong>' + cFmt(r.v) + '</strong>.' : 'La bonne réponse était <strong>' + rich(r.dk === 1 ? jxTex(r.opts[r.ok]) : r.opts[r.ok]) + '</strong>.';
+      w.msg = ''; var txt = g === 'cache' ? 'Le nombre caché était <strong>' + r.v + '</strong>.' : g === 'compte' ? 'Une solution : <strong>' + esc(r.sol) + '</strong>.' : g === 'droite' ? 'Le point était sur <strong>' + cFmt(r.v) + '</strong>.' : 'La bonne réponse était <strong>' + rich(r.dk === 1 ? jxTex(r.opts[r.ok]) : r.opts[r.ok]) + '</strong>.';
       if (g === 'droite') r.pos = r.v;
       jxCallout(g, w, 0, txt); ui.focus = '#fb';
+    } else if (g === 'cache') {
+      if (a === 'jx-ask') { var qi = +d.q; r.asked.push({ q: qi, yes: JXQ[qi][2](r.v) }); w.msg = ''; ui.focus = null; }
+      else if (a === 'jx-guess') {
+        var gn = +d.n;
+        if (gn === r.v) { var ex = Math.max(0, r.asked.length - 3); jxCallout(g, w, Math.max(5, 30 - 5 * ex - 10 * r.fails), 'Le nombre caché était bien ' + r.v + ' (' + r.asked.length + ' question' + (r.asked.length > 1 ? 's' : '') + ').'); }
+        else { r.fails++; r.bad.push(gn); if (r.fails >= 3) jxCallout(g, w, 0, 'Le nombre caché était ' + r.v + '. Observe quelles questions t’auraient aidé.'); else w.msg = callout('info', 'Raté', '<p>Ce n’est pas ' + gn + '. Tu peux poser d’autres questions ou essayer un autre nombre.</p>'); ui.focus = '#fb'; }
+      }
     } else if (g === 'compte') {
       if (a === 'jx-num') { r.tok.push(+d.i); w.msg = ''; ui.focus = null; }
       else if (a === 'jx-op') { r.tok.push(d.o); w.msg = ''; ui.focus = null; }
@@ -7510,7 +7545,7 @@ figure.exfig svg { max-height: min(36vh, 15rem); width: auto; max-width: 100%; m
       case 'detour-r1': case 'detour-r2': case 'detour-r3': case 'detour-r4': case 'detour-r5': case 'detour-r6': case 'detour-r7': case 'detour-r8': case 'detour-r9': case 'detour-r10': case 'detour-r11': case 'detour-r12': case 'detour-r13': case 'detour-r14': case 'detour-r15': body = viewDetour(ui.view.split('-')[1]); break;
       case 'reviser': body = viewReviser(); break;
       case 'casse': body = viewCasse(); break;
-      case 'jeu-compte': case 'jeu-droite': case 'jeu-paires': body = viewJeu(ui.view.replace('jeu-', '')); break;
+      case 'jeu-compte': case 'jeu-droite': case 'jeu-paires': case 'jeu-cache': body = viewJeu(ui.view.replace('jeu-', '')); break;
       case 'notes': body = viewNotes(); break;
       case 'coach': body = viewCoach(); break;
       default: body = viewAccueil();
@@ -7584,7 +7619,7 @@ figure.exfig svg { max-height: min(36vh, 15rem); width: auto; max-width: 100%; m
       case 'ifc-z': ui.w.ifc = { z: +d.i }; render(); break;
       case 'atelier-open': atOpen(+d.n || 0); break;
       case 'cs-pick': case 'cs-key': case 'cs-del': case 'cs-clear': case 'cs-hint': case 'cs-sol': case 'cs-eq': cassAct(act, d); break;
-      case 'jx-again': case 'jx-next': case 'jx-skip': case 'jx-num': case 'jx-op': case 'jx-del': case 'jx-clr': case 'jx-eq': case 'jx-mv': case 'jx-val': case 'jx-pick': jeuAct(act, d); break;
+      case 'jx-again': case 'jx-next': case 'jx-skip': case 'jx-num': case 'jx-op': case 'jx-del': case 'jx-clr': case 'jx-eq': case 'jx-mv': case 'jx-val': case 'jx-pick': case 'jx-ask': case 'jx-guess': jeuAct(act, d); break;
       case 'prog-m': w = ui.w.prog; w.m = +d.i; w.prog = []; render(); break;
       case 'prog-add': w = ui.w.prog; if (w.prog.length < 40) w.prog.push(d.t); render(); break;
       case 'prog-del': ui.w.prog.prog.pop(); render(); break;

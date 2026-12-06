@@ -407,6 +407,39 @@ nav button { position: relative; touch-action: manipulation; -webkit-tap-highlig
 nav button::after { content: ''; position: absolute; inset: -6px -2px -10px; border-radius: 999px; }
 nav button, nav button * { user-select: none; -webkit-user-select: none; }
 
+/* ===== Plus aéré, étapes en surbrillance, calculs en couleur (retour AESH) ===== */
+:root { --lh: 1.7; --hl: #FFE98A; }
+:root[data-skin="sombre"], :root[data-skin="contraste"] { --hl: #6B5A12; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]):not([data-skin]) { --hl: #6B5A12; } }
+p { margin-bottom: 1rem; }
+li { margin-bottom: .55rem; }
+.card { gap: .85rem; }
+main > * + * { margin-top: 1.1rem; }
+@media (max-width: 40rem) {
+  .card { padding: 1.25rem 1.15rem; gap: 1rem; }
+  h2 { margin-top: .2rem; margin-bottom: .8rem; }
+  .btn { margin-top: .15rem; }
+  .row { gap: .8rem; }
+}
+/* Étapes numérotées : pastille colorée + mot clé surligné */
+.lc-etapes, .lc-voir, .exlines { list-style: none; padding-left: 0; display: grid; gap: .9rem; counter-reset: stp; max-width: 66ch; }
+.lc-etapes > li, .lc-voir > li, .exlines > li { counter-increment: stp; position: relative; padding: .15rem 0 .15rem 2.6rem; margin: 0; min-height: 2rem; }
+.lc-etapes > li::before, .lc-voir > li::before, .exlines > li::before { content: counter(stp); position: absolute; left: 0; top: .1rem; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-family: var(--font-head); font-weight: 700; font-size: .95rem; display: flex; align-items: center; justify-content: center; }
+.lc-etapes > li::marker, .lc-voir > li::marker, .exlines > li::marker { content: ''; }
+.exlines > li.last { background: var(--accent-soft); border-radius: 10px; padding: .55rem .7rem .55rem 3.2rem; }
+.exlines > li.last::before { left: .6rem; top: .6rem; }
+.lc-etapes strong, .lc-voir strong, .exlines strong, .ln strong { background: linear-gradient(transparent 55%, var(--hl) 55%); padding: 0 .12em; border-radius: 3px; }
+ol.small { list-style: none; padding-left: 0; counter-reset: ht; display: grid; gap: .6rem; }
+ol.small > li { counter-increment: ht; position: relative; padding-left: 2.1rem; margin: 0; }
+ol.small > li::before { content: counter(ht); position: absolute; left: 0; top: .05rem; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--warn-soft); color: var(--warn); border: 2px solid var(--warn); font-weight: 700; font-size: .8rem; display: flex; align-items: center; justify-content: center; }
+/* Calculs en couleur */
+:root:not([data-nocolors]) .mpar-1 { background: var(--accent-soft); border-bottom: 3px solid var(--accent); border-radius: 5px; padding: 0 .12em; }
+:root:not([data-nocolors]) .mpar-2 { background: var(--warn-soft); border-bottom: 3px dotted var(--warn); border-radius: 5px; padding: 0 .1em; }
+:root:not([data-nocolors]) .mo-m { color: var(--warn); font-weight: 700; }
+:root:not([data-nocolors]) .mo-a { color: var(--good); font-weight: 700; }
+/* Téléphone : l'en-tête ne reste plus collé en haut (il prenait un quart de l'écran) */
+@media (max-width: 40rem) { .top { position: static; } }
+
 </style>
 </head>
 <body>
@@ -549,16 +582,45 @@ nav button, nav button * { user-select: none; -webkit-user-select: none; }
 
   /* ---------- MathML ---------- */
   function numDisplay(v) { return v.replace(/\\,/g, ' ').replace('.', ','); }
+  /* Rangée : repère les parenthèses (groupes colorés) et les opérations (× ÷ et + − binaires). */
+  function rowML(c) {
+    var pos = 0;
+    function isOp(x, v) { return x && x.t === 'op' && (v === undefined || x.v === v); }
+    function seq(depth, closeOnParen) {
+      var out = '', prev = null;
+      while (pos < c.length) {
+        var x = c[pos];
+        if (isOp(x, ')') && closeOnParen) break;
+        if (isOp(x, '(')) {
+          pos++;
+          var inner = seq(depth + 1, true), close = '';
+          if (pos < c.length && isOp(c[pos], ')')) { close = toML(c[pos]); pos++; }
+          out += '<mrow class="mpar mpar-' + ((depth % 2) + 1) + '">' + toML(x) + inner + close + '</mrow>';
+          prev = { t: 'num' };
+          continue;
+        }
+        pos++;
+        if (x.t === 'op' && (x.v === '×' || x.v === '÷' || x.v === '·')) { out += '<mo class="mo-m">' + esc(x.v) + '</mo>'; prev = x; continue; }
+        if (x.t === 'op' && (x.v === '+' || x.v === '−') && prev && !(prev.t === 'op' && prev.v !== ')')) { out += '<mo class="mo-a">' + esc(x.v) + '</mo>'; prev = x; continue; }
+        if (x.t !== 'space') prev = x;
+        out += toML(x);
+      }
+      return out;
+    }
+    var html = '';
+    while (pos < c.length) { var r = seq(0, false); html += r; if (pos < c.length) { html += toML(c[pos]); pos++; } }
+    return html;
+  }
   function toML(n) {
     switch (n.t) {
-      case 'row': return '<mrow>' + n.c.map(toML).join('') + '</mrow>';
+      case 'row': return '<mrow>' + rowML(n.c) + '</mrow>';
       case 'num': return '<mn>' + numDisplay(n.v) + '</mn>';
       case 'id': return '<mi>' + esc(n.v) + '</mi>';
       case 'op': return (n.v === '(' || n.v === ')' || n.v === '[' || n.v === ']') ? '<mo lspace="0" rspace="0" stretchy="false">' + esc(n.v) + '</mo>' : '<mo>' + esc(n.v) + '</mo>';
       case 'text': return '<mtext>' + esc(n.v.replace(/^ /, ' ').replace(/ $/, ' ')) + '</mtext>';
       case 'unit': return '<mspace width="0.25em"></mspace><mi mathvariant="normal">' + esc(n.v) + '</mi>';
       case 'frac': return '<mfrac>' + toML(n.n) + toML(n.d) + '</mfrac>';
-      case 'sqrt': return '<msqrt>' + n.x.c.map(toML).join('') + '</msqrt>';
+      case 'sqrt': return '<msqrt>' + rowML(n.x.c) + '</msqrt>';
       case 'fn': return '<mi mathvariant="normal">' + n.v + '</mi><mspace width="0.17em"></mspace>';
       case 'bar': return '<mover accent="true">' + toML(n.x) + '<mo stretchy="true">&#x203E;</mo></mover>';
       case 'hat': return '<mover accent="true">' + toML(n.x) + '<mo stretchy="false">^</mo></mover>';
@@ -4997,7 +5059,7 @@ nav button, nav button * { user-select: none; -webkit-user-select: none; }
   function fresh() {
     return {
       v: 1,
-      profile: { dys: false, calc: false, praxie: false, stage: '', skin: 'auto', size: 100, choice: false, keypad: false, simple: false, guided: false, tts: false, calm: false, rule: false },
+      profile: { dys: false, calc: false, praxie: false, stage: '', skin: 'auto', size: 100, choice: false, keypad: false, simple: false, guided: false, tts: false, calm: false, rule: false, colors: true },
       coach: { done: false, prenom: '', base: ['', '', ''], objectif: '', confiance: 3, anxiete: 3, debut: '', freq: 3 },
       cur: '',
       sess: [],
@@ -5048,7 +5110,7 @@ nav button, nav button * { user-select: none; -webkit-user-select: none; }
     function set(n, on) { if (on) r.setAttribute(n, ''); else r.removeAttribute(n); }
     set('data-dys', p.dys); set('data-calc', p.calc); set('data-praxie', p.praxie); set('data-calm', p.calm);
     if (p.skin && p.skin !== 'auto') r.setAttribute('data-skin', p.skin); else r.removeAttribute('data-skin');
-    set('data-rule', p.rule);
+    set('data-rule', p.rule); set('data-nocolors', p.colors === false);
     r.style.setProperty('--fsz', p.size);
   }
   var PRESETS = {
@@ -6294,6 +6356,7 @@ nav button, nav button * { user-select: none; -webkit-user-select: none; }
       sw('choice', 'Répondre en touchant un bouton', 'Pas besoin d’écrire : tu choisis parmi 4 réponses.') +
       sw('keypad', 'Clavier numérique à l’écran', 'De grandes touches pour écrire les nombres sans clavier.') +
       sw('simple', 'Nombres plus simples', 'Mêmes méthodes, avec des nombres plus petits et plus ronds.') +
+      '<label class="switch"><input type="checkbox" data-toggle="colors"' + (p.colors !== false ? ' checked' : '') + '><span>Couleurs dans les calculs<small>Les parenthèses sont surlignées, × et ÷ ont une couleur, + et − une autre. Cela aide à voir par quoi commencer.</small></span></label>' +
       sw('rule', 'Guide de lecture', 'Une bande éclaire la ligne que tu lis, le reste du texte est assombri. Déplace le doigt ou la souris pour la suivre.') +
       sw('calm', 'Écran calme', 'Plus de motifs ni d’animations.') + '</div>' +
       '<label class="lab" for="stg">Mon stage en ce moment</label><select id="stg" data-select="stage"><option value="">Pas de stage / je ne sais pas</option>' + (E.STAGE_LIST || []).map(function (o) { return '<option value="' + o[0] + '"' + (p.stage === o[0] ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select><p class="small muted" style="margin:.2rem 0 .8rem">Si ton métier est dans la liste, les leçons ajoutent une situation de ton stage.</p>' +

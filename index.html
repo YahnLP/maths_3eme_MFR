@@ -443,6 +443,15 @@ ol.small > li::before { content: counter(ht); position: absolute; left: 0; top: 
 /* Exemple pas à pas : dessin de taille raisonnable, boutons toujours au même endroit */
 figure.exfig svg { max-height: min(36vh, 15rem); width: auto; max-width: 100%; margin-inline: auto; }
 .exnav { position: sticky; bottom: .5rem; z-index: 5; background: var(--card); padding: .4rem 0; }
+/* Grand écran : le dessin à gauche, les étapes de calcul à droite, tout reste visible */
+@media (min-width: 60rem) {
+  section.card:has(> .exfig) { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: 1.6rem; align-items: start; }
+  section.card:has(> .exfig) > * { grid-column: 1 / -1; }
+  section.card:has(> .exfig) > .exfig, section.card:has(> .exfig) > .exnav { grid-column: 1; }
+  section.card:has(> .exfig) > .exfig { grid-row: 4; margin: 0; }
+  section.card:has(> .exfig) > .exnav { grid-row: 5; position: static; }
+  section.card:has(> .exfig) > .exlines { grid-column: 2; grid-row: 4 / span 2; margin: 0; }
+}
 
 </style>
 </head>

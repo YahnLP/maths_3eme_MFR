@@ -4774,13 +4774,21 @@ figure.exfig svg { max-height: min(36vh, 15rem); width: auto; max-width: 100%; m
   };
   E.exScene.r3 = function (p) {
     var s = open(600, 210, 'Sans parenthèses, 3 plus 4 fois 5 vaut 23. Avec parenthèses, 3 plus 4 entre parenthèses fois 5 vaut 35.');
-    s += T(150, 34, '3 + 4 × 5', 'a', 'middle');
-    if (p >= 1) s += '<path class="tick" fill="none" d="M 150 48 V 56 H 190 V 48"/>' + T(170, 78, '① d’abord : 4 × 5 = 20', 'sm', 'middle');
-    if (p >= 2) s += T(150, 118, '= 3 + 20 = 23', 'a', 'middle');
+    /* Chaque signe est posé à une position fixe : le trait sous le calcul tombe exactement sous les bons signes. */
+    function toks(list, cx, step, y) {
+      var out = '', k0 = (list.length - 1) / 2, k;
+      for (k = 0; k < list.length; k++) out += T(cx + (k - k0) * step, y, list[k], 'a', 'middle');
+      return out;
+    }
+    function under(x1, x2) { return '<path class="tick" fill="none" d="M ' + x1 + ' 50 V 58 H ' + x2 + ' V 50"/>'; }
+    s += toks(['3', '+', '4', '×', '5'], 150, 30, 34);
+    if (p >= 1) s += under(138, 222) + T(180, 84, '① d’abord : 4 × 5 = 20', 'sm', 'middle');
+    if (p >= 2) s += T(150, 124, '= 3 + 20 = 23', 'a', 'middle');
     s += '<line x1="300" y1="14" x2="300" y2="196" stroke="var(--line)" stroke-width="1.5"/>';
-    if (p >= 3) s += T(450, 34, '(3 + 4) × 5', 'a', 'middle') + '<path class="tick" fill="none" d="M 420 48 V 56 H 470 V 48"/>' + T(445, 78, '① d’abord : 3 + 4 = 7', 'sm', 'middle') + T(450, 118, '= 7 × 5 = 35', 'a', 'middle') + T(450, 170, 'Les parenthèses changent le résultat', 'sm', 'middle');
+    if (p >= 3) s += toks(['(', '3', '+', '4', ')', '×', '5'], 450, 28, 34) + under(356, 490) + T(423, 84, '① d’abord : 3 + 4 = 7', 'sm', 'middle') + T(450, 124, '= 7 × 5 = 35', 'a', 'middle') + T(450, 172, 'Les parenthèses changent le résultat', 'sm', 'middle');
     return s + '</svg>';
   };
+
   E.exScene.r4 = function (p) {
     var s = open(560, 150, 'Droite graduée de moins 5 à 10. On part de moins 3 et on avance de 8 pour arriver à 5.'), i, X = function (v) { return 30 + (v + 5) * 33; };
     s += '<line class="tick" x1="' + X(-5) + '" y1="90" x2="' + X(10) + '" y2="90"/>';

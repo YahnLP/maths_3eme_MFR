@@ -459,6 +459,17 @@ figure.exfig svg { max-height: min(36vh, 15rem); width: auto; max-width: 100%; m
   section.card:has(> .exfig) > .callout { max-width: none; }
 }
 
+.cass-screen { background: var(--accent-soft); border: 2px solid var(--line); border-radius: .8rem; padding: .6rem 1rem; display: flex; flex-direction: column; gap: .2rem; max-width: 22rem; }
+.cass-expr { font-size: 1.8rem; font-weight: 700; text-align: right; min-height: 2.4rem; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.cass-pad { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; max-width: 22rem; }
+.cass-k { position: relative; font: inherit; font-size: 1.3rem; font-weight: 700; min-height: 3.4rem; border-radius: .7rem; border: 2px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+.cass-k.op { background: var(--accent-soft); }
+.cass-k.eq { background: var(--accent); color: #fff; border-color: var(--accent); }
+.cass-k.wide { grid-column: span 2; }
+.cass-k.broken { background: repeating-linear-gradient(45deg, var(--card), var(--card) 6px, var(--line) 6px, var(--line) 8px); color: var(--muted); text-decoration: line-through; opacity: .75; cursor: not-allowed; }
+.cass-k .x { position: absolute; top: .1rem; right: .35rem; font-size: .8rem; color: var(--warn, #b45309); }
+.cass-k:disabled:not(.broken) { opacity: .5; }
+
 </style>
 </head>
 <body>
@@ -6357,7 +6368,7 @@ figure.exfig svg { max-height: min(36vh, 15rem); width: auto; max-width: 100%; m
   }
 
   /* ---------- Navigation ---------- */
-  var VIEWS = ['referentiel', 'sequence-s13', 'sequence-s14', 'sequence-s15', 'sequence-s16', 'sequence-s17', 'sequence-s18', 'sequence-s19', 'sequence-s20', 'sequence-s21', 'controle5', 'sequence-s10', 'sequence-s11', 'sequence-s12', 'controle4', 'examen', 'auto-A', 'auto-B', 'auto-C', 'auto-D', 'auto-E', 'auto-F', 'auto-G', 'auto-H', 'auto-I', 'auto-J', 'auto-K', 'auto-L', 'auto-M', 'sequence-s7', 'sequence-s8', 'sequence-s9', 'controle3', 'sonde', 'detour-r1', 'detour-r2', 'detour-r3', 'detour-r4', 'detour-r5', 'detour-r6', 'detour-r7', 'detour-r8', 'detour-r9', 'detour-r10', 'detour-r11', 'detour-r12', 'detour-r13', 'detour-r14', 'detour-r15', 'reviser', 'accueil', 'contrat', 'diagnostic', 'parcours', 'sequence-s1', 'sequence-s2', 'sequence-s3', 'sequence-s4', 'sequence-s5', 'sequence-s6', 'controle', 'controle2', 'notes', 'coach'];
+  var VIEWS = ['referentiel', 'casse', 'sequence-s13', 'sequence-s14', 'sequence-s15', 'sequence-s16', 'sequence-s17', 'sequence-s18', 'sequence-s19', 'sequence-s20', 'sequence-s21', 'controle5', 'sequence-s10', 'sequence-s11', 'sequence-s12', 'controle4', 'examen', 'auto-A', 'auto-B', 'auto-C', 'auto-D', 'auto-E', 'auto-F', 'auto-G', 'auto-H', 'auto-I', 'auto-J', 'auto-K', 'auto-L', 'auto-M', 'sequence-s7', 'sequence-s8', 'sequence-s9', 'controle3', 'sonde', 'detour-r1', 'detour-r2', 'detour-r3', 'detour-r4', 'detour-r5', 'detour-r6', 'detour-r7', 'detour-r8', 'detour-r9', 'detour-r10', 'detour-r11', 'detour-r12', 'detour-r13', 'detour-r14', 'detour-r15', 'reviser', 'accueil', 'contrat', 'diagnostic', 'parcours', 'sequence-s1', 'sequence-s2', 'sequence-s3', 'sequence-s4', 'sequence-s5', 'sequence-s6', 'controle', 'controle2', 'notes', 'coach'];
   function go(v, keepScroll) {
     if (VIEWS.indexOf(v) < 0) v = 'accueil';
     ui.view = v; ui.focus = '#h1'; ui.dlgFb = null;
@@ -7204,12 +7215,74 @@ figure.exfig svg { max-height: min(36vh, 15rem); width: auto; max-width: 100%; m
     return { pr: pr, tot: tot, next: t.seqs.filter(function (id) { return seqProgress(id) < 4; })[0] };
   }
   var REV_NIV = { r1: '6e', r2: '6e – 5e', r3: '5e', r4: '5e', r5: '6e – 5e', r6: '6e', r7: '4e', r8: '4e – 3e', r9: '6e – 5e', r10: '5e', r11: '4e', r12: '4e', r13: '4e', r14: '4e', r15: '4e' };
+  /* ---------- Calculatrice cassée ---------- */
+  var CASS = [
+    { id: 'c1', t: 'Seulement 1, 2 et +', d: '12', o: '+', c: 24, max: 0, n: 'Obtiens 24. Tu peux faire autant d’étapes que tu veux.', i: 'Un nombre peut avoir deux chiffres : pense à 12.', s: '12 + 12 = 24' },
+    { id: 'c2', t: 'Les touches 3, 5, + et −', d: '35', o: '+−', c: 7, max: 0, n: 'Obtiens 7. Tu peux enchaîner plusieurs calculs.', i: 'Avec 5 + 5 tu fais 10. Que faut-il retirer pour arriver à 7 ?', s: '5 + 5 − 3 = 7' },
+    { id: 'c3', t: 'La touche × est cassée', d: '0123456789', o: '+−÷', c: 56, max: 8, n: 'Obtiens 56 sans la touche ×, en 8 touches au maximum.', i: '56 = 70 − 14. Les nombres 70 et 14 se tapent sans ×.', s: '70 − 14 = 56 (ou 7 + 7 + … huit fois, mais c’est trop long !)' },
+    { id: 'c4', t: 'La touche 0 est cassée', d: '123456789', o: '+−×÷', c: 100, max: 0, n: 'Obtiens 100 sans jamais utiliser la touche 0.', i: 'Pense à 99 + 1, ou à 50 × 2, ou à 25 × 4.', s: '99 + 1 = 100 (ou 50 × 2, 25 × 4…)' },
+    { id: 'c5', t: 'Seulement 1, 0 et ×', d: '01', o: '×', c: 1000, max: 0, n: 'Obtiens 1 000 avec les chiffres 0 et 1 et la touche ×.', i: '1 000 = 10 × 10 × 10 : trois facteurs 10.', s: '10 × 10 × 10 = 1 000 (ou 100 × 10)' },
+    { id: 'c6', t: 'Pas de virgule', d: '14', o: '+÷', c: 0.25, max: 0, n: 'Obtiens 0,25 sans la touche virgule.', i: '0,25 est un quart. Quel calcul donne un quart avec 1 et 4 ?', s: '1 ÷ 4 = 0,25' },
+    { id: 'c7', t: 'Pas de virgule (2)', d: '10', o: '÷', c: 0.01, max: 0, n: 'Obtiens 0,01 avec 1, 0 et la touche ÷.', i: 'Diviser par 10, c’est décaler la virgule d’un rang. Il en faut deux.', s: '1 ÷ 10 ÷ 10 = 0,01 (ou 1 ÷ 100)' },
+    { id: 'c8', t: 'Priorités de calcul', d: '234', o: '+×', c: 14, max: 0, n: 'Obtiens 14. La calculatrice respecte les priorités : × avant +.', i: 'Essaie 2 + 3 × 4 : la multiplication se fait en premier.', s: '2 + 3 × 4 = 2 + 12 = 14' },
+    { id: 'c9', t: 'Un résultat négatif', d: '49', o: '−', c: -5, max: 0, n: 'Obtiens −5 avec 4, 9 et la touche −.', i: 'Le plus petit moins le plus grand donne un nombre négatif.', s: '4 − 9 = −5' },
+    { id: 'c10', t: 'Les touches 6, 7, + et ÷', d: '67', o: '+÷', c: 13, max: 6, n: 'Obtiens 13 en 6 touches au maximum.', i: '6 + 7 = 13 : c’est tout simple. Cherche le plus court !', s: '6 + 7 = 13' }
+  ];
+  function cFmt(x) { var s = String(Math.round(x * 1e9) / 1e9).replace('.', ',').replace('-', '−'); var p = s.split(','); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' '); return p.join(','); }
+  function cEval(e) {
+    var t = e.replace(/,/g, '.').match(/\d+(?:\.\d*)?|[+−×÷]/g) || [], k = 0, bad = false;
+    function num() { var neg = false, v; if (t[k] === '−') { neg = true; k++; } v = parseFloat(t[k++]); if (isNaN(v)) { bad = true; return 0; } return neg ? -v : v; }
+    function term() { var v = num(); while (t[k] === '×' || t[k] === '÷') { var o = t[k++], r = num(); if (o === '÷' && r === 0) { bad = true; return 0; } v = o === '×' ? v * r : v / r; } return v; }
+    var v = term(); while (t[k] === '+' || t[k] === '−') { var o = t[k++], r = term(); v = o === '+' ? v + r : v - r; }
+    return bad || k < t.length ? null : Math.round(v * 1e9) / 1e9;
+  }
+  function cDone(i) { return !!(S.casse && S.casse[CASS[i].id]); }
+  function viewCasse() {
+    var w = wstate('casse', { i: 0, e: '', msg: '', hint: false, sol: false }), c = CASS[w.i], i;
+    var h = '<h1 id="h1" tabindex="-1">La calculatrice cassée</h1><p>Certaines touches ne marchent plus. Tu dois quand même trouver le résultat demandé : c’est en cherchant qu’on comprend comment les nombres fonctionnent.</p>';
+    var ok = CASS.filter(function (x, k) { return cDone(k); }).length;
+    h += '<div class="tabs" role="group" aria-label="Défis">' + CASS.map(function (x, k) { return '<button type="button" data-act="cs-pick" data-i="' + k + '" aria-pressed="' + (w.i === k) + '">' + (k + 1) + (cDone(k) ? ' ✓' : '') + '</button>'; }).join('') + '</div>';
+    h += '<section class="card"><div class="row"><h2 class="grow" style="margin:0;font-size:1.1rem">Défi ' + (w.i + 1) + ' : ' + esc(c.t) + '</h2>' + (cDone(w.i) ? pill('good', 'Réussi') : pill('off', ok + ' réussi' + (ok > 1 ? 's' : '') + ' sur ' + CASS.length)) + '</div>';
+    h += '<p style="margin:0"><strong>' + esc(c.n) + '</strong></p>';
+    var used = w.e.length, full = c.max && used >= c.max;
+    h += '<div class="cass-screen" aria-live="polite"><span class="small muted">Cible : ' + cFmt(c.c) + '</span><span class="cass-expr">' + (w.e ? esc(w.e.replace(/(\d)([+−×÷])/g, '$1 $2').replace(/([+−×÷])(\d)/g, '$1 $2')) : '0') + '</span>' + (c.max ? '<span class="small muted">Touches : ' + used + ' sur ' + c.max + ' au maximum</span>' : '') + '</div>';
+    var keys = ['7', '8', '9', '÷', '4', '5', '6', '×', '1', '2', '3', '−', '0', ',', '⌫', '+'];
+    h += '<div class="cass-pad" role="group" aria-label="Clavier">' + keys.map(function (k) {
+      var isD = /\d/.test(k), avail = isD ? c.d.indexOf(k) >= 0 : (k === ',' ? c.d.indexOf(',') >= 0 : k === '⌫' ? true : c.o.indexOf(k) >= 0);
+      var act = k === '⌫' ? 'cs-del' : 'cs-key';
+      return '<button type="button" class="cass-k' + (avail ? '' : ' broken') + (isD ? '' : ' op') + '" data-act="' + act + '" data-k="' + k + '"' + (avail && !(full && k !== '⌫') ? '' : ' disabled') + ' aria-label="' + (k === '⌫' ? 'Effacer la dernière touche' : (avail ? k : 'touche ' + k + ' cassée')) + '">' + k + (avail ? '' : '<span aria-hidden="true" class="x">✕</span>') + '</button>';
+    }).join('') + '<button type="button" class="cass-k op wide" data-act="cs-clear">C</button><button type="button" class="cass-k eq wide" data-act="cs-eq"' + (w.e ? '' : ' disabled') + '>=</button></div>';
+    if (w.msg) h += '<div id="fb" role="status" aria-live="polite" tabindex="-1">' + w.msg + '</div>';
+    h += '<div class="row"><button type="button" class="btn alt small" data-act="cs-hint">Un indice</button><button type="button" class="btn quiet small" data-act="cs-sol">Voir une solution</button>' + (w.i < CASS.length - 1 ? '<button type="button" class="btn small" data-act="cs-pick" data-i="' + (w.i + 1) + '">Défi suivant</button>' : '') + '</div>';
+    if (w.hint) h += '<p class="small" style="margin:0">Indice : ' + esc(c.i) + '</p>';
+    if (w.sol) h += '<p class="small" style="margin:0">Une solution : <strong>' + esc(c.s) + '</strong>. Il y en a souvent d’autres : cherche la tienne !</p>';
+    h += '</section><p><button type="button" class="btn quiet" data-act="go" data-v="reviser">← Retour aux révisions</button></p>';
+    return h;
+  }
+  function cassAct(a, d) {
+    var w = ui.w.casse, c = CASS[w.i];
+    if (a === 'cs-pick') { ui.w.casse = { i: +d.i, e: '', msg: '', hint: false, sol: false }; ui.focus = '#h1'; }
+    else if (a === 'cs-key') { w.e += d.k; w.msg = ''; ui.focus = '[data-k="' + d.k + '"]'; }
+    else if (a === 'cs-del') { w.e = w.e.slice(0, -1); w.msg = ''; ui.focus = '[data-act=cs-del]'; }
+    else if (a === 'cs-clear') { w.e = ''; w.msg = ''; ui.focus = '[data-act=cs-clear]'; }
+    else if (a === 'cs-hint') w.hint = true;
+    else if (a === 'cs-sol') w.sol = true;
+    else if (a === 'cs-eq') {
+      var r = cEval(w.e);
+      if (r === null) w.msg = callout('info', 'Calcul impossible', '<p>Vérifie ton calcul : division par 0 ou opération incomplète.</p>');
+      else if (Math.abs(r - c.c) < 1e-9) { w.msg = callout('good', 'Bravo !', '<p>' + esc(w.e.replace(/(\d)([+−×÷])/g, '$1 $2').replace(/([+−×÷])(\d)/g, '$1 $2')) + ' = ' + cFmt(r) + '. Tu as trouvé avec une calculatrice cassée.</p>'); if (!S.casse) S.casse = {}; S.casse[c.id] = true; save(); }
+      else w.msg = callout('info', 'Pas encore', '<p>Tu obtiens ' + cFmt(r) + ', il faut ' + cFmt(c.c) + '. C’est ' + (r > c.c ? 'trop grand' : 'trop petit') + ' : essaie un autre calcul.</p>');
+      ui.focus = '#fb';
+    }
+    render();
+  }
   function viewReviser() {
     var h = '<h1 id="h1" tabindex="-1">Réviser les classes précédentes</h1><p>Un trou dans les bases ralentit tout le reste. Choisis un thème, à ton rythme : chaque parcours de révision se fait en trois étapes (comprendre, s’entraîner, vérifier) et tu peux y revenir quand tu veux.</p>';
     h += '<div class="grid">' + E.DETOURS.map(function (d) {
       var ds = dstate(d), n = [0, 1, 2].filter(function (i) { return dDone(ds, i); }).length;
       return '<section class="card"><div class="row"><h2 class="grow" style="margin:0;font-size:1.1rem">' + esc(d.titre || E.GAPS[d.gap].titre) + '</h2>' + pill(n === 3 ? 'good' : 'off', n === 3 ? 'Fait' : n + ' sur 3') + '</div><p class="small muted" style="margin:0">Niveau ' + REV_NIV[d.id] + '</p><p style="margin:0">' + esc(d.intro) + '</p><div class="row end"><button type="button" class="btn' + (n ? ' quiet' : '') + '" data-act="go" data-v="detour-' + d.id + '">' + (n === 3 ? 'Revoir' : n ? 'Continuer' : 'Commencer') + '</button></div></section>';
     }).join('') + '</div>';
+    h += '<section class="card"><div class="row"><h2 class="grow" style="margin:0;font-size:1.1rem">La calculatrice cassée</h2>' + (S.casse && Object.keys(S.casse).length ? pill('good', Object.keys(S.casse).length + ' sur ' + CASS.length) : pill('off', 'Jeu')) + '</div><p style="margin:0">Des touches ne marchent plus : trouve quand même le résultat demandé. Pour manipuler les nombres, les opérations et la virgule.</p><button type="button" class="btn" data-act="go" data-v="casse">Jouer</button></section>';
     var r4 = [
       ['1.1', 'Écritures d’un même nombre (décimale, fractionnaire, notation scientifique)', ['r1', 'r5', 's16']],
       ['1.2', 'Racine carrée et carrés parfaits de 1 à 144', ['r8']],
@@ -7302,6 +7375,7 @@ figure.exfig svg { max-height: min(36vh, 15rem); width: auto; max-width: 100%; m
       case 'sonde': body = viewSonde(); break;
       case 'detour-r1': case 'detour-r2': case 'detour-r3': case 'detour-r4': case 'detour-r5': case 'detour-r6': case 'detour-r7': case 'detour-r8': case 'detour-r9': case 'detour-r10': case 'detour-r11': case 'detour-r12': case 'detour-r13': case 'detour-r14': case 'detour-r15': body = viewDetour(ui.view.split('-')[1]); break;
       case 'reviser': body = viewReviser(); break;
+      case 'casse': body = viewCasse(); break;
       case 'notes': body = viewNotes(); break;
       case 'coach': body = viewCoach(); break;
       default: body = viewAccueil();
@@ -7374,6 +7448,7 @@ figure.exfig svg { max-height: min(36vh, 15rem); width: auto; max-width: 100%; m
       case 'w-pk': w = ui.w.pct; w.k = Math.max(0, Math.min(20, w.k + +d.d)); render(); break;
       case 'ifc-z': ui.w.ifc = { z: +d.i }; render(); break;
       case 'atelier-open': atOpen(+d.n || 0); break;
+      case 'cs-pick': case 'cs-key': case 'cs-del': case 'cs-clear': case 'cs-hint': case 'cs-sol': case 'cs-eq': cassAct(act, d); break;
       case 'prog-m': w = ui.w.prog; w.m = +d.i; w.prog = []; render(); break;
       case 'prog-add': w = ui.w.prog; if (w.prog.length < 40) w.prog.push(d.t); render(); break;
       case 'prog-del': ui.w.prog.prog.pop(); render(); break;

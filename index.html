@@ -2202,7 +2202,7 @@ figure.exfig svg { max-height: min(36vh, 15rem); width: auto; max-width: 100%; m
     svg += '<line class="tick" x1="' + L + '" y1="' + T + '" x2="' + L + '" y2="' + Y(0) + '"/><line class="tick" x1="' + L + '" y1="' + Y(0) + '" x2="' + X(xm) + '" y2="' + Y(0) + '"/>';
     svg += '<line class="tick" style="stroke-width:3" x1="' + X(0) + '" y1="' + Y(b) + '" x2="' + X(xm) + '" y2="' + Y(a * xm + b) + '"/>';
     for (i = 0; i <= xm; i++) svg += '<circle class="seg on" cx="' + X(i) + '" cy="' + Y(a * i + b) + '" r="5"/>';
-    svg += '<text class="svgtxt" x="' + (X(xm) + 14) + '" y="' + (Y(0) + 20) + '" text-anchor="end">x</text><text class="svgtxt" x="' + (L + 6) + '" y="' + (T + 12) + '">f(x)</text></svg>';
+    svg += '<text class="svgtxt" x="' + (X(xm) + 34) + '" y="' + (Y(0) + 20) + '" text-anchor="end">x</text><text class="svgtxt" x="' + (L + 6) + '" y="' + (T + 12) + '">f(x)</text></svg>';
     return svg;
   };
 
@@ -4728,16 +4728,16 @@ figure.exfig svg { max-height: min(36vh, 15rem); width: auto; max-width: 100%; m
     return E.triSVG({ v: 3, t: 'a = 3' }, { v: 4, t: 'b = 4' }, { t: p === 0 ? '' : p === 1 ? 'c : le plus long côté' : p === 2 ? 'c² = 25' : 'c = 5' });
   };
   E.exScene.s11 = function (p) {
-    return E.thalesSVG(1 / 3, { am: 'AM = 2', mb: 'MB = 4', an: '', nc: '', mn: p >= 3 ? 'MN = 3' : 'MN = ?', bc: 'BC = 9' }).replace('</svg>', (p >= 2 ? '<text class="svgtxt a" x="300" y="60">AM / AB = 2 / 6 = 1 / 3</text>' : '') + (p >= 3 ? '<text class="svgtxt a" x="300" y="84">MN = 9 × 1/3 = 3</text>' : '') + '</svg>');
+    return E.thalesSVG(1 / 3, { am: 'AM = 2', mb: 'MB = 4', an: '', nc: '', mn: p >= 3 ? 'MN = 3' : 'MN = ?', bc: 'BC = 9' }).replace('viewBox="0 0 520 210"', 'viewBox="0 0 520 270"').replace('</svg>', (p >= 2 ? '<text class="svgtxt a" x="260" y="236" text-anchor="middle">AM / AB = 2 / 6 = 1 / 3</text>' : '') + (p >= 3 ? '<text class="svgtxt a" x="260" y="262" text-anchor="middle">MN = 9 × 1/3 = 3</text>' : '') + '</svg>');
   };
   E.exScene.s12 = function (p) {
-    return E.triSVG({ v: 3, t: p >= 1 ? 'AB = 3 (adjacent)' : 'AB = 3' }, { v: 4, t: 'AC = 4' }, { t: p >= 1 ? 'BC = 5 (hypoténuse)' : 'BC = 5' }, { angle: true }).replace('</svg>', (p >= 2 ? '<text class="svgtxt a" x="230" y="60">cos B = adjacent / hypoténuse</text>' : '') + (p >= 3 ? '<text class="svgtxt a" x="230" y="88">cos B = 3 / 5 = 0,6</text>' : '') + '</svg>');
+    return E.triSVG({ v: 3, t: p >= 1 ? 'AB = 3 (adjacent)' : 'AB = 3' }, { v: 4, t: 'AC = 4' }, { t: p >= 1 ? 'BC = 5 (hypoténuse)' : 'BC = 5' }, { angle: true }).replace(/viewBox="0 0 [\d.]+ ([\d.]+)"/, 'viewBox="0 0 600 $1"').replace('</svg>', (p >= 2 ? '<text class="svgtxt a" x="250" y="60">cos B = adjacent / hypoténuse</text>' : '') + (p >= 3 ? '<text class="svgtxt a" x="250" y="88">cos B = 3 / 5 = 0,6</text>' : '') + '</svg>');
   };
   E.exScene.s13 = function (p) {
     var v = [4, 6, 8, 10, 12], s = open(600, 210, 'Cinq valeurs : 4, 6, 8, 10, 12. Leur somme est 40, la moyenne est 8.'), i;
     for (i = 0; i < 5; i++) s += Rc(70 + i * 100, 186 - v[i] * 12, 70, v[i] * 12, p >= 3 ? '' : 'on') + T(105 + i * 100, 180 - v[i] * 12, v[i], '', 'middle');
     if (p >= 2) s += T(300, 24, 'Somme : 4 + 6 + 8 + 10 + 12 = 40', 'a', 'middle');
-    if (p >= 3) s += '<line x1="50" y1="' + (186 - 8 * 12) + '" x2="570" y2="' + (186 - 8 * 12) + '" stroke="var(--warn)" stroke-width="3" stroke-dasharray="8 5"/>' + T(572, 186 - 8 * 12 - 6, 'moyenne 8', 'a sm', 'end');
+    if (p >= 3) s += '<line x1="50" y1="' + (186 - 8 * 12) + '" x2="570" y2="' + (186 - 8 * 12) + '" stroke="var(--warn)" stroke-width="3" stroke-dasharray="8 5"/>' + T(52, 186 - 8 * 12 - 8, 'moyenne 8', 'a sm');
     return s + '</svg>';
   };
   E.exScene.s14 = function (p) {
@@ -4749,7 +4749,7 @@ figure.exfig svg { max-height: min(36vh, 15rem); width: auto; max-width: 100%; m
     return s + '</svg>';
   };
   E.exScene.s15 = function (p) {
-    return (p <= 1 ? E.pieSVG([{ l: 'Tous les élèves', deg: 360 }]) : E.pieSVG([{ l: 'Vélo', deg: 90 }, { l: 'Autres', deg: 270 }])).replace('</svg>', (p >= 2 ? '<text class="svgtxt a" x="280" y="220">90 / 360 = 1 / 4</text>' : '') + (p >= 3 ? '<text class="svgtxt a" x="280" y="244">1 / 4 = 25 %</text>' : '') + '</svg>');
+    return (p <= 1 ? E.pieSVG([{ l: 'Tous les élèves', deg: 360 }]) : E.pieSVG([{ l: 'Vélo', deg: 90 }, { l: 'Autres', deg: 270 }])).replace('viewBox="0 0 520 236"', 'viewBox="0 0 520 262"').replace('</svg>', (p >= 2 ? '<text class="svgtxt a" x="280" y="220">90 / 360 = 1 / 4</text>' : '') + (p >= 3 ? '<text class="svgtxt a" x="280" y="244">1 / 4 = 25 %</text>' : '') + '</svg>');
   };
 
   /* Scènes des exemples de révision */
@@ -4819,7 +4819,7 @@ figure.exfig svg { max-height: min(36vh, 15rem); width: auto; max-width: 100%; m
     for (k = 0; k < n; k++) {
       var x = 24 + k * 114, lay = Math.min(L[k], 8), step = (L[k] > 8 ? 128 : 8 * L[k]) / lay;
       for (i = 0; i < lay; i++) s += Rc(x, 138 - (i + 1) * step, 78, step - 1, k === 4 ? 'on' : '', 2);
-      s += T(x + 39, 160, k + (k > 1 ? ' plis' : ' pli'), '', 'middle') + T(x + 39, 180, L[k] + ' couche' + (L[k] > 1 ? 's' : ''), k === 4 ? 'a' : 'a sm', 'middle');
+      s += T(x + 39, 160, k + (k > 1 ? ' plis' : ' pli'), '', 'middle') + T(x + 39, 180, L[k] + ' couche' + (L[k] > 1 ? 's' : ''), 'a sm', 'middle');
     }
     if (p >= 3) s += T(300, 20, '2 × 2 × 2 × 2 = 2⁴ = 16', 'a', 'middle');
     return s + '</svg>';
@@ -4889,8 +4889,8 @@ figure.exfig svg { max-height: min(36vh, 15rem); width: auto; max-width: 100%; m
   E.exScene.s21 = function (p) {
     var s = open(600, 220, 'Un robot trace un carré : avancer, tourner à droite, répété quatre fois.'), x0 = 70, y0 = 170, u = 90, i, pts = [[x0, y0], [x0 + u, y0], [x0 + u, y0 - u], [x0, y0 - u], [x0, y0]];
     for (i = 0; i < 4; i++) if (p >= 1 && (p >= 2 || i === 0)) s += '<line class="tick" style="stroke-width:4;stroke:var(--accent)" x1="' + pts[i][0] + '" y1="' + pts[i][1] + '" x2="' + pts[i + 1][0] + '" y2="' + pts[i + 1][1] + '"/>';
-    s += '<circle class="seg on" cx="' + x0 + '" cy="' + y0 + '" r="8"/>' + T(x0 - 10, y0 + 24, 'départ', 'sm');
-    if (p >= 1) s += T(x0 + u / 2, y0 + 22, '2 m', 'a sm', 'middle');
+    s += '<circle class="seg on" cx="' + x0 + '" cy="' + y0 + '" r="8"/>' + T(x0 + 6, y0 + 26, 'départ', 'sm', 'end');
+    if (p >= 1) s += T(x0 + u / 2 + 14, y0 + 24, '2 m', 'a sm', 'middle');
     s += T(300, 60, 'répéter 4 fois', 'a') + T(300, 90, '[ avancer de 2 m ;', '') + T(300, 120, '  tourner à droite de 90° ]', '');
     if (p >= 3) s += T(300, 170, 'Carré de côté 2 m', 'w');
     return s + '</svg>';
@@ -4970,10 +4970,10 @@ figure.exfig svg { max-height: min(36vh, 15rem); width: auto; max-width: 100%; m
     return s + '</svg>';
   };
   F.r1 = function () {
-    var s = open(560, 200, 'Tableau de numération : 0,5 a 5 dixièmes et 0,45 a 4 dixièmes et 5 centièmes. 5 dixièmes est plus grand que 4 dixièmes, donc 0,5 est plus grand que 0,45.'), cols = ['unités', 'dixièmes', 'centièmes'], rows = [['0', '5', ''], ['0', '4', '5']], i, j;
+    var s = open(560, 214, 'Tableau de numération : 0,5 a 5 dixièmes et 0,45 a 4 dixièmes et 5 centièmes. 5 dixièmes est plus grand que 4 dixièmes, donc 0,5 est plus grand que 0,45.'), cols = ['unités', 'dixièmes', 'centièmes'], rows = [['0', '5', ''], ['0', '4', '5']], i, j;
     for (j = 0; j < 3; j++) s += T(150 + j * 120 + 50, 30, cols[j], 'sm', 'middle');
     for (i = 0; i < 2; i++) { s += T(20, 90 + i * 60, i ? '0,45' : '0,5', ''); for (j = 0; j < 3; j++) s += Rc(150 + j * 120, 60 + i * 60, 100, 50, j === 1 ? 'on' : '') + T(200 + j * 120, 94 + i * 60, rows[i][j], j === 1 ? 'on' : '', 'middle'); }
-    return s + T(280, 190, 'On compare d’abord les dixièmes : 5 est plus grand que 4', 'a', 'middle') + '</svg>';
+    return s + T(280, 202, 'On compare d’abord les dixièmes : 5 est plus grand que 4', 'a', 'middle') + '</svg>';
   };
   F.r2 = function () {
     var s = open(600, 170, 'Pour calculer 7 fois 8, on peut faire 7 fois 10 moins 7 fois 2, c’est-à-dire 70 moins 14, soit 56.'), b = [['7 × 8', 20], ['7 × 10 − 7 × 2', 215], ['70 − 14 = 56', 440]], i;
@@ -4983,9 +4983,11 @@ figure.exfig svg { max-height: min(36vh, 15rem); width: auto; max-width: 100%; m
   };
   F.r3 = function () {
     var s = open(560, 270, 'Deux calculs. Sans parenthèses : 3 plus 4 fois 5, on calcule d’abord 4 fois 5 égale 20, puis 3 plus 20 égale 23. Avec parenthèses : 3 plus 4 entre parenthèses fois 5, on calcule d’abord 3 plus 4 égale 7, puis 7 fois 5 égale 35.');
-    s += T(280, 40, 'Léa : 3 + 4 × 5', 'a', 'middle') + '<path class="tick" fill="none" d="M 296 54 V 62 H 348 V 54"/>' + T(322, 82, '① d’abord', 'a sm', 'middle') + T(280, 112, '= 3 + 20 = 23', '', 'middle');
-    s += '<line x1="40" y1="132" x2="520" y2="132" stroke="var(--line)" stroke-width="1.5"/>';
-    s += T(280, 172, 'Tom : (3 + 4) × 5', 'a', 'middle') + '<path class="tick" fill="none" d="M 238 186 V 194 H 318 V 186"/>' + T(278, 214, '① d’abord', 'a sm', 'middle') + T(280, 250, '= 7 × 5 = 35', '', 'middle');
+    function toks(list, cx, step, y) { var o = '', k0 = (list.length - 1) / 2, k; for (k = 0; k < list.length; k++) o += T(cx + (k - k0) * step, y, list[k], 'a', 'middle'); return o; }
+    function under(x1, x2, y) { return '<path class="tick" fill="none" d="M ' + x1 + ' ' + y + ' V ' + (y + 8) + ' H ' + x2 + ' V ' + y + '"/>'; }
+    s += T(40, 40, 'Léa', 'a') + toks(['3', '+', '4', '×', '5'], 290, 30, 40) + under(266, 354, 54) + T(310, 86, '① d’abord', 'a sm', 'middle') + T(290, 116, '= 3 + 20 = 23', '', 'middle');
+    s += '<line x1="40" y1="134" x2="520" y2="134" stroke="var(--line)" stroke-width="1.5"/>';
+    s += T(40, 172, 'Tom', 'a') + toks(['(', '3', '+', '4', ')', '×', '5'], 290, 28, 172) + under(190, 330, 186) + T(260, 218, '① d’abord', 'a sm', 'middle') + T(290, 252, '= 7 × 5 = 35', '', 'middle');
     return s + '</svg>';
   };
   F.r4 = function () {
@@ -5031,7 +5033,7 @@ figure.exfig svg { max-height: min(36vh, 15rem); width: auto; max-width: 100%; m
       var x = 24 + k * 114, h = 8 * L[k] + 6 > 128 ? 128 : 8 * L[k] + 6;
       var lay = Math.min(L[k], 8), step = (L[k] > 8 ? 128 : 8 * L[k]) / lay;
       for (i = 0; i < lay; i++) s += Rc(x, 138 - (i + 1) * step, 78, step - 1, k === 4 ? 'on' : '', 2);
-      s += T(x + 39, 160, k + (k > 1 ? ' plis' : ' pli'), '', 'middle') + T(x + 39, 180, L[k] + ' couche' + (L[k] > 1 ? 's' : ''), k === 4 ? 'a' : 'a sm', 'middle');
+      s += T(x + 39, 160, k + (k > 1 ? ' plis' : ' pli'), '', 'middle') + T(x + 39, 180, L[k] + ' couche' + (L[k] > 1 ? 's' : ''), 'a sm', 'middle');
     }
     return s + '</svg>';
   };
@@ -5049,12 +5051,12 @@ figure.exfig svg { max-height: min(36vh, 15rem); width: auto; max-width: 100%; m
     s += '<ellipse class="seg' + (h >= 1 ? ' on' : '') + '" cx="' + cx + '" cy="' + top + '" rx="' + rx + '" ry="' + ry + '"/>';
     s += '<line class="tick" x1="' + cx + '" y1="' + top + '" x2="' + (cx + rx) + '" y2="' + top + '"/>' + T(cx + rx / 2, top - ry - 6, 'r = 2 m', 'sm', 'middle');
     s += '<line class="tick" x1="' + (cx + rx + 20) + '" y1="' + top + '" x2="' + (cx + rx + 20) + '" y2="' + bot + '"/>' + T(cx + rx + 30, 110, 'h = 5 m', 'sm');
-    if (h >= 1) s += T(330, 60, 'Aire de la base : π × 2² = 4π', 'a');
-    if (h >= 2) s += T(330, 100, 'Volume : 4π × 5', 'a');
-    if (h >= 3) s += T(330, 140, 'V = 20π ≈ 62,8 m³', 'a');
+    if (h >= 1) s += T(345, 60, 'Aire de la base : π × 2² = 4π', 'a');
+    if (h >= 2) s += T(345, 100, 'Volume : 4π × 5', 'a');
+    if (h >= 3) s += T(345, 140, 'V = 20π ≈ 62,8 m³', 'a');
     return s + '</svg>';
   }
-  F.s18 = function () { return cylSVG(3).replace('</svg>', T(330, 190, 'Modèle 2 fois plus petit : volume ÷ 8', 'w') + '</svg>'); };
+  F.s18 = function () { return cylSVG(3).replace('</svg>', T(345, 190, 'Modèle 2 fois plus petit :', 'w') + T(345, 218, 'volume ÷ 8', 'w') + '</svg>'); };
   F.s19 = function () {
     var s = open(600, 240, 'Le globe : équateur de latitude 0 degré et méridien de Greenwich de longitude 0 degré. Un point repéré par ses deux angles.');
     s += '<circle class="seg" cx="170" cy="120" r="95"/><ellipse cx="170" cy="120" rx="95" ry="26" fill="none" stroke="var(--accent)" stroke-width="4"/><ellipse cx="170" cy="120" rx="26" ry="95" fill="none" stroke="currentColor" stroke-width="3"/>';

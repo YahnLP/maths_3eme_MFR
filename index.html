@@ -440,6 +440,10 @@ ol.small > li::before { content: counter(ht); position: absolute; left: 0; top: 
 /* Téléphone : l'en-tête ne reste plus collé en haut (il prenait un quart de l'écran) */
 @media (max-width: 40rem) { .top { position: static; } }
 
+/* Exemple pas à pas : dessin de taille raisonnable, boutons toujours au même endroit */
+figure.exfig svg { max-height: min(36vh, 15rem); width: auto; max-width: 100%; margin-inline: auto; }
+.exnav { position: sticky; bottom: .5rem; z-index: 5; background: var(--card); padding: .4rem 0; }
+
 </style>
 </head>
 <body>
@@ -4754,9 +4758,9 @@ ol.small > li::before { content: counter(ht); position: absolute; left: 0; top: 
     var s = open(600, 210, 'Sans parenthèses, 3 plus 4 fois 5 vaut 23. Avec parenthèses, 3 plus 4 entre parenthèses fois 5 vaut 35.');
     s += T(150, 34, '3 + 4 × 5', 'a', 'middle');
     if (p >= 1) s += '<path class="tick" fill="none" d="M 150 48 V 56 H 190 V 48"/>' + T(170, 78, '① d’abord : 4 × 5 = 20', 'sm', 'middle');
-    if (p >= 2) s += T(150, 118, '= 3 + 20 = 23', 'on', 'middle');
+    if (p >= 2) s += T(150, 118, '= 3 + 20 = 23', 'a', 'middle');
     s += '<line x1="300" y1="14" x2="300" y2="196" stroke="var(--line)" stroke-width="1.5"/>';
-    if (p >= 3) s += T(450, 34, '(3 + 4) × 5', 'a', 'middle') + '<path class="tick" fill="none" d="M 420 48 V 56 H 470 V 48"/>' + T(445, 78, '① d’abord : 3 + 4 = 7', 'sm', 'middle') + T(450, 118, '= 7 × 5 = 35', 'on', 'middle') + T(450, 170, 'Les parenthèses changent le résultat', 'sm', 'middle');
+    if (p >= 3) s += T(450, 34, '(3 + 4) × 5', 'a', 'middle') + '<path class="tick" fill="none" d="M 420 48 V 56 H 470 V 48"/>' + T(445, 78, '① d’abord : 3 + 4 = 7', 'sm', 'middle') + T(450, 118, '= 7 × 5 = 35', 'a', 'middle') + T(450, 170, 'Les parenthèses changent le résultat', 'sm', 'middle');
     return s + '</svg>';
   };
   E.exScene.r4 = function (p) {
@@ -6788,7 +6792,10 @@ ol.small > li::before { content: counter(ht); position: absolute; left: 0; top: 
     seen = seen && !st.exReplay; var lines = ex ? ex.lines : exo.solution, tot = lines.length, p = seen ? tot : Math.min(tot, st.exStep || 0);
     var h = '<section class="card" aria-labelledby="ex-t"><div class="row"><h2 id="ex-t" class="grow" style="margin:0">' + letter + '. Un exemple, étape par étape</h2>' + (seen ? pill('good', 'Lu') : pill('off', p + ' sur ' + tot)) + '</div><p class="muted" style="margin:0">' + (seen ? 'Tu as déjà vu cet exemple. Tu peux le revoir étape par étape.' : (ex ? 'Appuie sur « Étape suivante » : le dessin change à chaque étape.' : 'Appuie sur « Étape suivante » : la solution s’écrit ligne par ligne.')) + '</p>';
     h += '<div class="prompt cahier"><p style="margin:0">' + rich(ex ? ex.prompt : exo.prompt) + '</p></div>';
-    h += ex ? '<figure class="fig">' + ex.scene(p) + '</figure>' : (exo.fig ? '<figure class="fig">' + exo.fig + '</figure>' : '') + tableHTML(exo);
+    h += ex ? '<figure class="fig exfig">' + ex.scene(p) + '</figure>' : (exo.fig ? '<figure class="fig exfig">' + exo.fig + '</figure>' : '') + tableHTML(exo);
+    var navRow = '';
+    if (!seen) navRow = '<div class="row end exnav">' + (p ? '<button type="button" class="btn quiet" data-act="ex-prev">Étape précédente</button>' : '') + (p < tot ? '<button type="button" class="btn" data-act="ex-next">' + (p ? 'Étape suivante' : 'Commencer') + '</button>' : '') + '</div>';
+    h += navRow;
     if (p) h += '<ol class="exlines" aria-live="polite">' + lines.slice(0, p).map(function (l, k) { return '<li' + (k === p - 1 && !seen ? ' class="last"' : '') + '>' + rich(l) + '</li>'; }).join('') + '</ol>';
     if (!seen && p) {
       var why = ex && ex.why ? ex.why[p - 1] : ['Relis la ligne à voix haute, puis regarde le dessin : repère ce qui a changé depuis l’étape d’avant.', 'Reviens à l’étape précédente et regarde-la encore. Tu peux aussi noter ta question pour ton coach.'],
@@ -6799,7 +6806,7 @@ ol.small > li::before { content: counter(ht); position: absolute; left: 0; top: 
       if (lvl >= 1) h += '<div class="callout info" role="status"><p style="margin:0"><strong>' + (lvl >= 2 ? 'Autrement dit :' : 'Pourquoi on fait ça :') + '</strong> ' + rich(why[Math.min(lvl, 2) - 1]) + '</p>' + (lvl >= 2 ? '<p class="small muted" style="margin:.4rem 0 0">Toujours pas clair ? Revois l’étape d’avant, ou écris ta question à ton coach (page Mon coach). Ce n’est pas grave de ne pas comprendre du premier coup.</p>' : '') + '</div>';
     }
     if (seen) h += '<div class="row end"><button type="button" class="btn quiet" data-act="ex-replay">Revoir pas à pas</button></div>';
-    if (!seen) h += '<div class="row end">' + (p ? '<button type="button" class="btn quiet" data-act="ex-prev">Étape précédente</button>' : '') + (p < tot ? '<button type="button" class="btn" data-act="ex-next">' + (p ? 'Étape suivante' : 'Commencer') + '</button>' : '<button type="button" class="btn" data-act="ex-read">J’ai compris l’exemple</button>') + '</div>';
+    if (!seen && p >= tot) h += '<div class="row end"><button type="button" class="btn" data-act="ex-read">J’ai compris l’exemple</button></div>';
     return h + '</section>';
   }
   function stepComprendre(sq, st) {
@@ -7085,15 +7092,15 @@ ol.small > li::before { content: counter(ht); position: absolute; left: 0; top: 
     var ex = E.EXAMPLES && E.EXAMPLES[id]; if (!ex) return '';
     var d = (ui.dex || (ui.dex = {}))[id] || (ui.dex[id] = { p: 0, w: 0 }), tot = ex.lines.length, p = Math.min(d.p, tot);
     var h = '<section class="card" aria-labelledby="dx-t"><div class="row"><h2 id="dx-t" class="grow" style="margin:0">Un exemple, étape par étape</h2>' + pill('off', p + ' sur ' + tot) + '</div><p class="muted" style="margin:0">Appuie sur « Étape suivante » : le dessin change à chaque étape.</p>';
-    h += '<div class="prompt cahier"><p style="margin:0">' + rich(ex.prompt) + '</p></div><figure class="fig">' + ex.scene(p) + '</figure>';
+    h += '<div class="prompt cahier"><p style="margin:0">' + rich(ex.prompt) + '</p></div><figure class="fig exfig">' + ex.scene(p) + '</figure>';
+    h += '<div class="row end exnav">' + (p ? '<button type="button" class="btn quiet" data-act="dex-go" data-id="' + id + '" data-d="-1">Étape précédente</button>' : '') + (p < tot ? '<button type="button" class="btn" data-act="dex-go" data-id="' + id + '" data-d="1">' + (p ? 'Étape suivante' : 'Commencer') + '</button>' : '<button type="button" class="btn quiet" data-act="dex-go" data-id="' + id + '" data-d="-9">Recommencer</button>') + '</div>';
     if (p) h += '<ol class="exlines" aria-live="polite">' + ex.lines.slice(0, p).map(function (l, k) { return '<li' + (k === p - 1 ? ' class="last"' : '') + '>' + rich(l) + '</li>'; }).join('') + '</ol>';
     if (p) {
       var lvl = Math.max(d.w, variant() === 'easy' ? 1 : 0), why = ex.why[p - 1];
       if (lvl < 2) h += '<div class="row"><button type="button" class="btn quiet small" data-act="dex-why" data-id="' + id + '">' + (lvl ? 'Explique-moi autrement' : 'Je n’ai pas compris cette étape') + '</button></div>';
       if (lvl >= 1) h += '<div class="callout info" role="status"><p style="margin:0"><strong>' + (lvl >= 2 ? 'Autrement dit :' : 'Pourquoi on fait ça :') + '</strong> ' + rich(why[Math.min(lvl, 2) - 1]) + '</p></div>';
     }
-    h += '<div class="row end">' + (p ? '<button type="button" class="btn quiet" data-act="dex-go" data-id="' + id + '" data-d="-1">Étape précédente</button>' : '') + (p < tot ? '<button type="button" class="btn" data-act="dex-go" data-id="' + id + '" data-d="1">' + (p ? 'Étape suivante' : 'Commencer') + '</button>' : '<button type="button" class="btn quiet" data-act="dex-go" data-id="' + id + '" data-d="-9">Recommencer</button>') + '</div></section>';
-    return h;
+    return h + '</section>';
   }
   function viewDetour(id) {
     var det = detOf(id), ds = dstate(det), d = E.DIALOGUES[id];

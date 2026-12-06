@@ -7295,7 +7295,7 @@ figure.exfig svg { max-height: min(36vh, 15rem); width: auto; max-width: 100%; m
   var JX = {
     compte: { t: 'Le compte est bon', n: 6, max: 180, d: 'Atteins la cible en utilisant chaque nombre au plus une fois, avec + − × ÷.' },
     droite: { t: 'La droite mystère', n: 6, max: 120, d: 'Place le point au bon endroit sur la droite graduée : décimaux, fractions, négatifs.' },
-    cache: { t: 'Le nombre caché', n: 5, max: 150, d: 'Un nombre entre 1 et 100 est caché. Pose peu de questions (oui ou non) pour le retrouver.' },
+    cache: { t: 'Le nombre caché', n: 5, max: 150, d: 'Un nombre entre 1 et 100 est caché. Utilise les règles de divisibilité, les nombres premiers, les carrés… pour le trouver avec le moins de questions possible.' },
     paires: { t: 'Mêmes nombres', n: 8, max: 80, d: 'Retrouve l’écriture qui désigne le même nombre : décimal, fraction ou pourcentage.' }
   };
   var JXF = [['0,5', '1/2', '50 %'], ['0,25', '1/4', '25 %'], ['0,75', '3/4', '75 %'], ['0,1', '1/10', '10 %'], ['0,2', '1/5', '20 %'], ['0,4', '2/5', '40 %'], ['0,6', '3/5', '60 %'], ['0,8', '4/5', '80 %'], ['1,5', '3/2', '150 %'], ['0,01', '1/100', '1 %'], ['0,125', '1/8', '12,5 %'], ['0,05', '1/20', '5 %'], ['2,5', '5/2', '250 %'], ['0,3', '3/10', '30 %'], ['0,7', '7/10', '70 %'], ['0,9', '9/10', '90 %'], ['0,35', '7/20', '35 %'], ['1,25', '5/4', '125 %']];
@@ -7332,22 +7332,37 @@ figure.exfig svg { max-height: min(36vh, 15rem); width: auto; max-width: 100%; m
     return { src: f[src], sk: src, dk: dst, opts: opts, ok: at, bad: [], fails: 0, done: false };
   }
   var JXQ = [
-    ['pair', 'est pair', function (n) { return n % 2 === 0; }],
-    ['m3', 'est un multiple de 3', function (n) { return n % 3 === 0; }],
-    ['m4', 'est un multiple de 4', function (n) { return n % 4 === 0; }],
-    ['m5', 'est un multiple de 5', function (n) { return n % 5 === 0; }],
-    ['m7', 'est un multiple de 7', function (n) { return n % 7 === 0; }],
-    ['m10', 'est un multiple de 10', function (n) { return n % 10 === 0; }],
-    ['prem', 'est un nombre premier', function (n) { return n > 1 && [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97].indexOf(n) >= 0; }],
-    ['carre', 'est un carré parfait', function (n) { return Math.sqrt(n) === Math.floor(Math.sqrt(n)); }],
-    ['div100', 'est un diviseur de 100', function (n) { return 100 % n === 0; }],
-    ['g25', 'est supérieur à 25', function (n) { return n > 25; }],
-    ['g50', 'est supérieur à 50', function (n) { return n > 50; }],
-    ['g75', 'est supérieur à 75', function (n) { return n > 75; }]
+    ['pair', 'est pair', function (n) { return n % 2 === 0; }, 'Un nombre est pair s’il se termine par 0, 2, 4, 6 ou 8.'],
+    ['m3', 'est un multiple de 3', function (n) { return n % 3 === 0; }, 'Un nombre est divisible par 3 si la somme de ses chiffres est un multiple de 3 (exemple : 51, car 5 + 1 = 6).'],
+    ['m4', 'est un multiple de 4', function (n) { return n % 4 === 0; }, 'Un nombre est divisible par 4 si le nombre formé par ses deux derniers chiffres l’est.'],
+    ['m5', 'est un multiple de 5', function (n) { return n % 5 === 0; }, 'Un nombre est divisible par 5 s’il se termine par 0 ou 5.'],
+    ['m9', 'est un multiple de 9', function (n) { return n % 9 === 0; }, 'Un nombre est divisible par 9 si la somme de ses chiffres est un multiple de 9.'],
+    ['m10', 'est un multiple de 10', function (n) { return n % 10 === 0; }, 'Un nombre est divisible par 10 s’il se termine par 0.'],
+    ['m25', 'est un multiple de 25', function (n) { return n % 25 === 0; }, 'Les multiples de 25 se terminent par 00, 25, 50 ou 75.'],
+    ['m7', 'est un multiple de 7', function (n) { return n % 7 === 0; }, 'Pas de règle simple : on utilise la table de 7 (7, 14, 21, 28, 35…).'],
+    ['prem', 'est un nombre premier', function (n) { return n > 1 && [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97].indexOf(n) >= 0; }, 'Un nombre premier a exactement deux diviseurs : 1 et lui-même (2, 3, 5, 7, 11, 13…).'],
+    ['carre', 'est un carré parfait', function (n) { return Math.sqrt(n) === Math.floor(Math.sqrt(n)); }, 'Un carré parfait est le carré d’un nombre entier (1, 4, 9, 16, 25…) : sa racine carrée est un nombre entier.'],
+    ['rac', 'a une racine carrée comprise entre 5 et 8', function (n) { return n >= 25 && n <= 64; }, 'Comme √25 = 5 et √64 = 8, la racine carrée d’un nombre compris entre 25 et 64 est comprise entre 5 et 8.'],
+    ['pow2', 'est une puissance de 2', function (n) { return [2, 4, 8, 16, 32, 64].indexOf(n) >= 0; }, 'Les puissances de 2 : 2, 4, 8, 16, 32, 64… On double à chaque fois.'],
+    ['div100', 'est un diviseur de 100', function (n) { return 100 % n === 0; }, 'Les diviseurs de 100 sont 1, 2, 4, 5, 10, 20, 25, 50 et 100.'],
+    ['un', 's’écrit avec un seul chiffre', function (n) { return n < 10; }, 'Les nombres inférieurs à 10 s’écrivent avec un seul chiffre.'],
+    ['dbl', 'a deux chiffres identiques', function (n) { return n >= 11 && n % 11 === 0; }, 'Les nombres à deux chiffres identiques (11, 22… 99) sont des multiples de 11.'],
+    ['g25', 'est supérieur à 25', function (n) { return n > 25; }, 'On compare le nombre à 25 : « supérieur » veut dire « plus grand ».'],
+    ['g50', 'est supérieur à 50', function (n) { return n > 50; }, 'On compare le nombre à 50 : cela coupe l’intervalle de 1 à 100 en deux parties égales.'],
+    ['g75', 'est supérieur à 75', function (n) { return n > 75; }, 'On compare le nombre à 75 : cela isole le dernier quart.']
   ];
+  function jxMin(v) {
+    var N = JXQ.length, vec = [], n, k;
+    for (n = 1; n <= 100; n++) vec[n] = JXQ.map(function (q) { return q[2](n) ? 1 : 0; });
+    function ok(sub) { for (var m = 1; m <= 100; m++) { if (m === v) continue; var same = true; for (var j = 0; j < sub.length; j++) if (vec[m][sub[j]] !== vec[v][sub[j]]) { same = false; break; } if (same) return false; } return true; }
+    function rec(start, left, sub) { if (!left) return ok(sub); for (var i = start; i < N; i++) { sub.push(i); if (rec(i + 1, left - 1, sub)) return true; sub.pop(); } return false; }
+    for (k = 1; k <= 6; k++) if (rec(0, k, [])) return k;
+    return 7;
+  }
   function jxCandidates(r) { var out = []; for (var n = 1; n <= 100; n++) { var ok = true; r.asked.forEach(function (a) { if (JXQ[a.q][2](n) !== a.yes) ok = false; }); if (ok) out.push(n); } return out; }
   function jxTex(s) { return /\//.test(s) ? '$\\frac{' + s.split('/')[0] + '}{' + s.split('/')[1] + '}$' : s; }
-  function jxRound(g, prev) { return g === 'compte' ? jxCompteRound() : g === 'droite' ? jxDroiteRound(prev) : g === 'cache' ? { v: 2 + Math.floor(Math.random() * 98), asked: [], bad: [], fails: 0, done: false } : jxPairesRound(); }
+  function jxRound(g, prev) { return g === 'compte' ? jxCompteRound() : g === 'droite' ? jxDroiteRound(prev) : g === 'cache' ? jxCache() : jxPairesRound(); }
+  function jxCache() { var v = 2 + Math.floor(Math.random() * 98); return { v: v, min: jxMin(v), asked: [], bad: [], fails: 0, done: false }; }
   function jxNew(g) {
     var w = { n: 0, score: 0, over: false, msg: '' };
     w.r = jxRound(g);
@@ -7377,8 +7392,8 @@ figure.exfig svg { max-height: min(36vh, 15rem); width: auto; max-width: 100%; m
     } else if (g === 'cache') {
       var cand = jxCandidates(r), grid = '';
       for (var nn = 1; nn <= 100; nn++) { var on = cand.indexOf(nn) >= 0 && r.bad.indexOf(nn) < 0; grid += '<button type="button" class="cass-k jxcell' + (on ? '' : ' broken') + (r.done && nn === r.v ? ' eq' : '') + '" data-act="jx-guess" data-n="' + nn + '"' + (on && !r.done ? '' : ' disabled') + ' aria-label="' + nn + (on ? '' : ', éliminé') + '">' + nn + '</button>'; }
-      h += '<section class="card"><p style="margin:0"><strong>Pose des questions, puis choisis ton nombre.</strong> ' + (r.asked.length ? r.asked.length + ' question' + (r.asked.length > 1 ? 's' : '') + ' posée' + (r.asked.length > 1 ? 's' : '') : 'Pense à poser peu de questions : les trois premières sont gratuites.') + '</p>';
-      if (r.asked.length) h += '<ul class="small" style="margin:0">' + r.asked.map(function (a) { return '<li>Le nombre ' + JXQ[a.q][1] + ' ? <strong>' + (a.yes ? 'Oui' : 'Non') + '</strong></li>'; }).join('') + '</ul>';
+      h += '<section class="card"><p style="margin:0"><strong>Pose des questions, puis choisis ton nombre.</strong> ' + (r.asked.length ? r.asked.length + ' question' + (r.asked.length > 1 ? 's' : '') + ' posée' + (r.asked.length > 1 ? 's' : '') : 'Chaque question inutile te coûte 5 points : cherche celles qui éliminent le plus de nombres.') + '</p>';
+      if (r.asked.length) h += '<ul class="small" style="margin:0">' + r.asked.map(function (a) { return '<li>Le nombre ' + JXQ[a.q][1] + ' ? <strong>' + (a.yes ? 'Oui' : 'Non') + '</strong><br><span class="muted">Règle : ' + esc(JXQ[a.q][3]) + '</span></li>'; }).join('') + '</ul>';
       h += '<div class="row">' + JXQ.map(function (q, i) { var d0 = r.asked.some(function (a) { return a.q === i; }); return '<button type="button" class="btn alt small" data-act="jx-ask" data-q="' + i + '"' + (d0 || r.done ? ' disabled' : '') + '>' + esc(q[1]) + ' ?</button>'; }).join('') + '</div>';
       h += '<p class="small muted" style="margin:0" aria-live="polite">Il reste ' + cand.length + ' nombre' + (cand.length > 1 ? 's' : '') + ' possible' + (cand.length > 1 ? 's' : '') + ' (les autres sont grisés).</p><div class="jxgrid">' + grid + '</div></section>';
     } else if (g === 'droite') {
@@ -7415,8 +7430,8 @@ figure.exfig svg { max-height: min(36vh, 15rem); width: auto; max-width: 100%; m
       if (a === 'jx-ask') { var qi = +d.q; r.asked.push({ q: qi, yes: JXQ[qi][2](r.v) }); w.msg = ''; ui.focus = null; }
       else if (a === 'jx-guess') {
         var gn = +d.n;
-        if (gn === r.v) { var ex = Math.max(0, r.asked.length - 3); jxCallout(g, w, Math.max(5, 30 - 5 * ex - 10 * r.fails), 'Le nombre caché était bien ' + r.v + ' (' + r.asked.length + ' question' + (r.asked.length > 1 ? 's' : '') + ').'); }
-        else { r.fails++; r.bad.push(gn); if (r.fails >= 3) jxCallout(g, w, 0, 'Le nombre caché était ' + r.v + '. Observe quelles questions t’auraient aidé.'); else w.msg = callout('info', 'Raté', '<p>Ce n’est pas ' + gn + '. Tu peux poser d’autres questions ou essayer un autre nombre.</p>'); ui.focus = '#fb'; }
+        if (gn === r.v) { var ex = Math.max(0, r.asked.length - r.min); jxCallout(g, w, Math.max(5, 30 - 5 * ex - 10 * r.fails), 'Le nombre caché était bien ' + r.v + '. Tu as posé ' + r.asked.length + ' question' + (r.asked.length > 1 ? 's' : '') + ' ; le minimum possible était ' + r.min + '.'); }
+        else { r.fails++; r.bad.push(gn); if (r.fails >= 3) jxCallout(g, w, 0, 'Le nombre caché était ' + r.v + '. Il pouvait se trouver avec ' + r.min + ' question' + (r.min > 1 ? 's' : '') + '.'); else w.msg = callout('info', 'Raté', '<p>Ce n’est pas ' + gn + '. Tu peux poser d’autres questions ou essayer un autre nombre.</p>'); ui.focus = '#fb'; }
       }
     } else if (g === 'compte') {
       if (a === 'jx-num') { r.tok.push(+d.i); w.msg = ''; ui.focus = null; }

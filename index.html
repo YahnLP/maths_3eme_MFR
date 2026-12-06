@@ -453,6 +453,12 @@ figure.exfig svg { max-height: min(36vh, 15rem); width: auto; max-width: 100%; m
   section.card:has(> .exfig) > .exlines { grid-column: 2; grid-row: 4 / span 2; margin: 0; }
 }
 
+@media (min-width: 60rem) {
+  section.card:has(> .exfig) > .exlines { grid-row: 4 / span 5; }
+  section.card:has(> .exfig) > .row:not(.exnav), section.card:has(> .exfig) > .callout { grid-column: 1; }
+  section.card:has(> .exfig) > .callout { max-width: none; }
+}
+
 </style>
 </head>
 <body>
@@ -729,8 +735,11 @@ figure.exfig svg { max-height: min(36vh, 15rem); width: auto; max-width: 100%; m
     function txt(s) { return esc(s).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>'); }
     while ((m = re.exec(str))) {
       out += txt(str.slice(last, m.index));
-      out += m[1] !== undefined ? ml(m[1], true) : ml(m[2], false);
+      var piece = m[1] !== undefined ? ml(m[1], true) : ml(m[2], false);
+      out += piece;
       last = m.index + m[0].length;
+      /* Un point seul après une formule affichée en bloc se retrouverait sur sa propre ligne : on le retire. */
+      if (piece.indexOf('<math display="block"') === 0 && /^\.(\s|$)/.test(str.slice(last))) last += 1;
     }
     return out + txt(str.slice(last));
   }

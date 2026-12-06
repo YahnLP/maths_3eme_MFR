@@ -6369,7 +6369,7 @@ figure.exfig svg { max-height: min(36vh, 15rem); width: auto; max-width: 100%; m
   }
 
   /* ---------- Navigation ---------- */
-  var VIEWS = ['referentiel', 'casse', 'sequence-s13', 'sequence-s14', 'sequence-s15', 'sequence-s16', 'sequence-s17', 'sequence-s18', 'sequence-s19', 'sequence-s20', 'sequence-s21', 'controle5', 'sequence-s10', 'sequence-s11', 'sequence-s12', 'controle4', 'examen', 'auto-A', 'auto-B', 'auto-C', 'auto-D', 'auto-E', 'auto-F', 'auto-G', 'auto-H', 'auto-I', 'auto-J', 'auto-K', 'auto-L', 'auto-M', 'sequence-s7', 'sequence-s8', 'sequence-s9', 'controle3', 'sonde', 'detour-r1', 'detour-r2', 'detour-r3', 'detour-r4', 'detour-r5', 'detour-r6', 'detour-r7', 'detour-r8', 'detour-r9', 'detour-r10', 'detour-r11', 'detour-r12', 'detour-r13', 'detour-r14', 'detour-r15', 'reviser', 'accueil', 'contrat', 'diagnostic', 'parcours', 'sequence-s1', 'sequence-s2', 'sequence-s3', 'sequence-s4', 'sequence-s5', 'sequence-s6', 'controle', 'controle2', 'notes', 'coach'];
+  var VIEWS = ['referentiel', 'casse', 'jeu-compte', 'jeu-droite', 'jeu-paires', 'sequence-s13', 'sequence-s14', 'sequence-s15', 'sequence-s16', 'sequence-s17', 'sequence-s18', 'sequence-s19', 'sequence-s20', 'sequence-s21', 'controle5', 'sequence-s10', 'sequence-s11', 'sequence-s12', 'controle4', 'examen', 'auto-A', 'auto-B', 'auto-C', 'auto-D', 'auto-E', 'auto-F', 'auto-G', 'auto-H', 'auto-I', 'auto-J', 'auto-K', 'auto-L', 'auto-M', 'sequence-s7', 'sequence-s8', 'sequence-s9', 'controle3', 'sonde', 'detour-r1', 'detour-r2', 'detour-r3', 'detour-r4', 'detour-r5', 'detour-r6', 'detour-r7', 'detour-r8', 'detour-r9', 'detour-r10', 'detour-r11', 'detour-r12', 'detour-r13', 'detour-r14', 'detour-r15', 'reviser', 'accueil', 'contrat', 'diagnostic', 'parcours', 'sequence-s1', 'sequence-s2', 'sequence-s3', 'sequence-s4', 'sequence-s5', 'sequence-s6', 'controle', 'controle2', 'notes', 'coach'];
   function go(v, keepScroll) {
     if (VIEWS.indexOf(v) < 0) v = 'accueil';
     ui.view = v; ui.focus = '#h1'; ui.dlgFb = null;
@@ -7287,6 +7287,128 @@ figure.exfig svg { max-height: min(36vh, 15rem); width: auto; max-width: 100%; m
     }
     render();
   }
+  /* ---------- Jeux de nombres ---------- */
+  var JX = {
+    compte: { t: 'Le compte est bon', n: 6, max: 180, d: 'Atteins la cible en utilisant chaque nombre au plus une fois, avec + − × ÷.' },
+    droite: { t: 'La droite mystère', n: 6, max: 120, d: 'Place le point au bon endroit sur la droite graduée : décimaux, fractions, négatifs.' },
+    paires: { t: 'Mêmes nombres', n: 8, max: 80, d: 'Retrouve l’écriture qui désigne le même nombre : décimal, fraction ou pourcentage.' }
+  };
+  var JXF = [['0,5', '1/2', '50 %'], ['0,25', '1/4', '25 %'], ['0,75', '3/4', '75 %'], ['0,1', '1/10', '10 %'], ['0,2', '1/5', '20 %'], ['0,4', '2/5', '40 %'], ['0,6', '3/5', '60 %'], ['0,8', '4/5', '80 %'], ['1,5', '3/2', '150 %'], ['0,01', '1/100', '1 %'], ['0,125', '1/8', '12,5 %'], ['0,05', '1/20', '5 %'], ['2,5', '5/2', '250 %'], ['0,3', '3/10', '30 %'], ['0,7', '7/10', '70 %'], ['0,9', '9/10', '90 %'], ['0,35', '7/20', '35 %'], ['1,25', '5/4', '125 %']];
+  var JXD = [
+    { min: 0, max: 1, big: 0.1, small: 0.01, lab: [0, 0.5, 1], T: [[0.3, '0,3'], [0.7, '0,7'], [0.45, '0,45'], [0.05, '0,05'], [0.8, '$\\frac{4}{5}$'], [0.25, '$\\frac{1}{4}$'], [0.5, '$\\frac{1}{2}$'], [0.75, '$\\frac{3}{4}$'], [0.2, '$\\frac{1}{5}$'], [0.9, '$\\frac{9}{10}$'], [0.6, '60 %']] },
+    { min: -5, max: 5, big: 1, small: 0.5, lab: [-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5], T: [[-3, '−3'], [-2.5, '−2,5'], [1.5, '1,5'], [-4.5, '−4,5'], [3.5, '3,5'], [-1, '−1'], [4, '4'], [-0.5, '−0,5'], [2.5, '$\\frac{5}{2}$'], [-2, '−2']] },
+    { min: 0, max: 10, big: 1, small: 0.1, lab: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], T: [[3.7, '3,7'], [6.4, '6,4'], [2.5, '$\\frac{5}{2}$'], [7.5, '$\\frac{15}{2}$'], [9.1, '9,1'], [2.1, '$\\frac{21}{10}$'], [4.3, '4,3'], [8.9, '8,9'], [0.6, '0,6']] }
+  ];
+  function jxRec(g) { return (S.jeux && S.jeux[g] && S.jeux[g].best) || 0; }
+  function jxTotal() { var t = 0; Object.keys(JX).forEach(function (g) { t += jxRec(g); }); return t + cTotal(); }
+  function jxPick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function jxShuf(a) { var b = a.slice(), i, j, t; for (i = b.length - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); t = b[i]; b[i] = b[j]; b[j] = t; } return b; }
+  function jxCompteRound() {
+    var tries = 0, nums, ex, r;
+    while (tries++ < 500) {
+      nums = []; for (var i = 0; i < 4; i++) nums.push(jxPick([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 25]));
+      var k = 2 + Math.floor(Math.random() * 3), idx = jxShuf([0, 1, 2, 3]).slice(0, k), ops = ['+', '−', '×', '÷'];
+      ex = idx.map(function (q, p) { return (p ? jxPick(ops) : '') + nums[q]; }).join('');
+      r = cEval(ex);
+      if (r !== null && r === Math.round(r) && r >= 8 && r <= 150 && nums.indexOf(r) < 0 && ex.replace(/(\d)([+−×÷])/g, '$1 $2 ').replace(/([+−×÷])(\d)/g, '$1 $2').length > 4) {
+        return { nums: nums, target: r, sol: ex.replace(/([+−×÷])/g, ' $1 ') + ' = ' + r, tok: [], fails: 0, done: false };
+      }
+    }
+    return { nums: [3, 5, 7, 2], target: 17, sol: '3 + 7 × 2 = 17', tok: [], fails: 0, done: false };
+  }
+  function jxDroiteRound(prev) {
+    var lv = jxPick(JXD), t = jxPick(lv.T), g = 0; while (prev && prev.lab === t[1] && g++ < 9) t = jxPick(lv.T);
+    return { lv: lv, v: t[0], lab: t[1], pos: lv.min, fails: 0, done: false };
+  }
+  function jxPairesRound() {
+    var f = jxPick(JXF), kinds = [0, 1, 2], src = jxPick(kinds), dst = jxPick(kinds.filter(function (k) { return k !== src; }));
+    var others = jxShuf(JXF.filter(function (x) { return x !== f; })).slice(0, 3), opts = others.map(function (x) { return x[dst]; });
+    var at = Math.floor(Math.random() * 4); opts.splice(at, 0, f[dst]);
+    return { src: f[src], sk: src, dk: dst, opts: opts, ok: at, bad: [], fails: 0, done: false };
+  }
+  function jxTex(s) { return /\//.test(s) ? '$\\frac{' + s.split('/')[0] + '}{' + s.split('/')[1] + '}$' : s; }
+  function jxNew(g) {
+    var w = { n: 0, score: 0, over: false, msg: '' };
+    w.r = g === 'compte' ? jxCompteRound() : g === 'droite' ? jxDroiteRound() : jxPairesRound();
+    ui.w['jx-' + g] = w; return w;
+  }
+  function jxFinish(g, w) {
+    if (!S.jeux) S.jeux = {};
+    var o = S.jeux[g] || (S.jeux[g] = { best: 0, played: 0 }); o.played++;
+    w.newRec = w.score > o.best; if (w.newRec) o.best = w.score; save();
+  }
+  function jxCallout(g, w, pts, extra) {
+    w.score += pts; w.r.done = true;
+    w.msg = callout(pts > 0 ? 'good' : 'info', pts > 0 ? 'Bravo ! +' + pts + ' point' + (pts > 1 ? 's' : '') : 'C’est noté', '<p>' + extra + '</p>');
+  }
+  function viewJeu(g) {
+    var J = JX[g], w = ui.w['jx-' + g] || jxNew(g), r = w.r, rec = jxRec(g), pc = Math.round(100 * (w.over ? J.n : w.n) / J.n);
+    var h = '<h1 id="h1" tabindex="-1">' + esc(J.t) + '</h1><p>' + esc(J.d) + '</p>';
+    h += '<section class="card cass-score"><div class="row"><strong class="grow">Score : ' + w.score + ' sur ' + J.max + '</strong><span class="small">Record : ' + rec + ' points</span></div><div class="bar" role="progressbar" aria-label="Progression" aria-valuemin="0" aria-valuemax="' + J.n + '" aria-valuenow="' + (w.over ? J.n : w.n) + '"><span style="width:' + pc + '%"></span></div><p class="small muted" style="margin:0">' + (w.over ? 'Partie terminée' : 'Question ' + (w.n + 1) + ' sur ' + J.n) + '</p></section>';
+    if (w.over) {
+      h += '<section class="card"><h2 style="margin:0;font-size:1.1rem">' + (w.newRec ? 'Nouveau record !' : 'Partie terminée') + '</h2><p style="margin:0">Tu as fait <strong>' + w.score + ' points</strong> sur ' + J.max + '. Ton record : ' + rec + ' points.</p><div class="row"><button type="button" class="btn" data-act="jx-again" data-g="' + g + '">Rejouer pour battre mon record</button></div></section>';
+    } else if (g === 'compte') {
+      var used = r.tok.filter(function (t) { return typeof t === 'number'; }), last = r.tok[r.tok.length - 1], ex = r.tok.map(function (t) { return typeof t === 'number' ? r.nums[t] : t; }).join('');
+      h += '<section class="card"><p style="margin:0"><strong>Obtiens ' + r.target + '</strong> avec ces nombres (chacun une seule fois).</p><div class="cass-screen" aria-live="polite"><span class="cass-expr">' + (ex ? esc(ex.replace(/(\d)([+−×÷])/g, '$1 $2 ').replace(/([+−×÷])(\d)/g, '$1 $2')) : '…') + '</span></div>';
+      h += '<div class="cass-pad" role="group" aria-label="Nombres">' + r.nums.map(function (n, i) { return '<button type="button" class="cass-k" data-act="jx-num" data-i="' + i + '"' + (used.indexOf(i) >= 0 || typeof last === 'number' || r.done ? ' disabled' : '') + '>' + n + '</button>'; }).join('') + '</div>';
+      h += '<div class="cass-pad" role="group" aria-label="Opérations">' + ['+', '−', '×', '÷'].map(function (o) { return '<button type="button" class="cass-k op" data-act="jx-op" data-o="' + o + '"' + (typeof last === 'number' && !r.done ? '' : ' disabled') + '>' + o + '</button>'; }).join('') + '</div>';
+      h += '<div class="cass-pad"><button type="button" class="cass-k op" data-act="jx-del"' + (r.done ? ' disabled' : '') + '>⌫</button><button type="button" class="cass-k op" data-act="jx-clr"' + (r.done ? ' disabled' : '') + '>C</button><button type="button" class="cass-k eq wide" data-act="jx-eq"' + (typeof last === 'number' && !r.done ? '' : ' disabled') + '>=</button></div></section>';
+    } else if (g === 'droite') {
+      var lv = r.lv, X = function (v) { return 30 + 540 * (v - lv.min) / (lv.max - lv.min); }, svg = '<svg viewBox="0 0 600 110" role="img" aria-label="Droite graduée de ' + cFmt(lv.min) + ' à ' + cFmt(lv.max) + ', ton point est sur ' + cFmt(r.pos) + '"><line x1="30" y1="60" x2="570" y2="60" stroke="var(--ink)" stroke-width="3"/>';
+      var tk = Math.round((lv.max - lv.min) / lv.big), q;
+      for (q = 0; q <= tk; q++) { var tv = lv.min + q * lv.big; svg += '<line x1="' + X(tv) + '" y1="52" x2="' + X(tv) + '" y2="68" stroke="var(--ink)" stroke-width="2"/>'; }
+      lv.lab.forEach(function (lb) { svg += '<text class="svgtxt" x="' + X(lb) + '" y="92" text-anchor="middle">' + cFmt(lb) + '</text>'; });
+      svg += '<circle cx="' + X(r.pos) + '" cy="60" r="11" fill="var(--accent)" stroke="var(--card)" stroke-width="3"/>' + (r.done ? '<circle cx="' + X(r.v) + '" cy="60" r="7" fill="none" stroke="#1f7a3d" stroke-width="3"/>' : '') + '</svg>';
+      var mv = function (lab, d) { return '<button type="button" class="btn alt small" data-act="jx-mv" data-d="' + d + '"' + (r.done ? ' disabled' : '') + '>' + lab + '</button>'; };
+      h += '<section class="card"><p style="margin:0"><strong>Place le point sur : </strong><span style="font-size:1.4rem;font-weight:700">' + rich(r.lab) + '</span></p><figure class="fig" style="margin:0">' + svg + '</figure><p style="margin:0" aria-live="polite">Ton point est sur <strong>' + cFmt(r.pos) + '</strong></p><div class="row">' + mv('← ' + cFmt(lv.big), -lv.big) + mv('← ' + cFmt(lv.small), -lv.small) + mv(cFmt(lv.small) + ' →', lv.small) + mv(cFmt(lv.big) + ' →', lv.big) + '</div><button type="button" class="btn" data-act="jx-val"' + (r.done ? ' disabled' : '') + '>Valider</button></section>';
+    } else {
+      var kn = ['un nombre décimal', 'une fraction', 'un pourcentage'];
+      h += '<section class="card"><p style="margin:0">Quel ' + (r.dk === 0 ? 'nombre décimal' : r.dk === 1 ? 'nombre en fraction' : 'pourcentage') + ' désigne le même nombre que</p><p style="margin:0;font-size:1.8rem;font-weight:700">' + rich(r.sk === 1 ? jxTex(r.src) : r.src) + ' ?</p><div class="choices">' + r.opts.map(function (o, i) { return '<button type="button" class="btn alt" data-act="jx-pick" data-i="' + i + '"' + (r.bad.indexOf(i) >= 0 || r.done ? ' disabled' : '') + '>' + rich(r.dk === 1 ? jxTex(o) : o) + '</button>'; }).join('') + '</div></section>';
+    }
+    if (w.msg) h += '<div id="fb" role="status" aria-live="polite" tabindex="-1">' + w.msg + '</div>';
+    if (!w.over) {
+      h += '<div class="row">' + (r.done ? '<button type="button" class="btn" data-act="jx-next" data-g="' + g + '">' + (w.n + 1 >= J.n ? 'Voir mon score' : 'Question suivante') + '</button>' : '<button type="button" class="btn quiet small" data-act="jx-skip" data-g="' + g + '">' + (g === 'compte' ? 'Passer (voir une solution)' : 'Passer') + '</button>') + '</div>';
+    }
+    return h + '<p><button type="button" class="btn quiet" data-act="go" data-v="reviser">← Retour aux révisions</button></p>';
+  }
+  function jeuAct(a, d) {
+    var g = ui.view.replace('jeu-', ''), w = ui.w['jx-' + g], r = w && w.r, J = JX[g];
+    if (a === 'jx-again') { jxNew(g); ui.focus = '#h1'; render(); return; }
+    if (!w) return;
+    if (a === 'jx-next') {
+      w.n++; w.msg = '';
+      if (w.n >= J.n) { w.over = true; jxFinish(g, w); ui.focus = '#h1'; }
+      else { w.r = g === 'compte' ? jxCompteRound() : g === 'droite' ? jxDroiteRound(r) : jxPairesRound(); ui.focus = '#h1'; }
+    } else if (a === 'jx-skip') {
+      w.msg = ''; var txt = g === 'compte' ? 'Une solution : <strong>' + esc(r.sol) + '</strong>.' : g === 'droite' ? 'Le point était sur <strong>' + cFmt(r.v) + '</strong>.' : 'La bonne réponse était <strong>' + rich(r.dk === 1 ? jxTex(r.opts[r.ok]) : r.opts[r.ok]) + '</strong>.';
+      if (g === 'droite') r.pos = r.v;
+      jxCallout(g, w, 0, txt); ui.focus = '#fb';
+    } else if (g === 'compte') {
+      if (a === 'jx-num') { r.tok.push(+d.i); w.msg = ''; ui.focus = null; }
+      else if (a === 'jx-op') { r.tok.push(d.o); w.msg = ''; ui.focus = null; }
+      else if (a === 'jx-del') { r.tok.pop(); w.msg = ''; }
+      else if (a === 'jx-clr') { r.tok = []; w.msg = ''; }
+      else if (a === 'jx-eq') {
+        var v = cEval(r.tok.map(function (t) { return typeof t === 'number' ? r.nums[t] : t; }).join(''));
+        if (v === Math.round(v) && v === r.target) jxCallout(g, w, Math.max(10, 30 - 10 * r.fails), esc(r.tok.map(function (t) { return typeof t === 'number' ? r.nums[t] : t; }).join(' ')) + ' = ' + r.target + '.');
+        else { r.fails++; w.msg = callout('info', 'Pas encore', '<p>Tu obtiens ' + cFmt(v) + ', il faut ' + r.target + '. Efface avec ⌫ et essaie autrement.</p>'); }
+        ui.focus = '#fb';
+      }
+    } else if (g === 'droite') {
+      if (a === 'jx-mv') { r.pos = Math.min(r.lv.max, Math.max(r.lv.min, Math.round((r.pos + (+d.d)) * 1000) / 1000)); w.msg = ''; ui.focus = '[data-act=jx-mv][data-d="' + d.d + '"]'; }
+      else if (a === 'jx-val') {
+        if (Math.abs(r.pos - r.v) < 1e-9) jxCallout(g, w, Math.max(5, 20 - 7 * r.fails), 'Ton point est bien sur ' + cFmt(r.v) + '.');
+        else { r.fails++; if (r.fails >= 3) { r.pos = r.v; jxCallout(g, w, 0, 'Le point était sur ' + cFmt(r.v) + '. Regarde où il est placé, tu réussiras la prochaine fois.'); } else w.msg = callout('info', 'Pas encore', '<p>Ton point est trop à ' + (r.pos > r.v ? 'droite' : 'gauche') + '. Il te reste ' + (3 - r.fails) + ' essai' + (3 - r.fails > 1 ? 's' : '') + '.</p>'); }
+        ui.focus = '#fb';
+      }
+    } else if (a === 'jx-pick') {
+      var i = +d.i;
+      if (i === r.ok) jxCallout(g, w, Math.max(0, 10 - 5 * r.fails), 'Oui : ' + rich(jxTex(r.src).replace(/^$/, r.src)) + ' et ' + rich(r.dk === 1 ? jxTex(r.opts[i]) : r.opts[i]) + ' désignent le même nombre.');
+      else { r.fails++; r.bad.push(i); w.msg = callout('info', 'Pas ce nombre', '<p>Regarde bien : ce n’est pas le même nombre. Essaie un autre choix.</p>'); }
+      ui.focus = '#fb';
+    }
+    render();
+  }
   function viewReviser() {
     var h = '<h1 id="h1" tabindex="-1">Réviser les classes précédentes</h1><p>Un trou dans les bases ralentit tout le reste. Choisis un thème, à ton rythme : chaque parcours de révision se fait en trois étapes (comprendre, s’entraîner, vérifier) et tu peux y revenir quand tu veux.</p>';
     h += '<div class="grid">' + E.DETOURS.map(function (d) {
@@ -7294,6 +7416,7 @@ figure.exfig svg { max-height: min(36vh, 15rem); width: auto; max-width: 100%; m
       return '<section class="card"><div class="row"><h2 class="grow" style="margin:0;font-size:1.1rem">' + esc(d.titre || E.GAPS[d.gap].titre) + '</h2>' + pill(n === 3 ? 'good' : 'off', n === 3 ? 'Fait' : n + ' sur 3') + '</div><p class="small muted" style="margin:0">Niveau ' + REV_NIV[d.id] + '</p><p style="margin:0">' + esc(d.intro) + '</p><div class="row end"><button type="button" class="btn' + (n ? ' quiet' : '') + '" data-act="go" data-v="detour-' + d.id + '">' + (n === 3 ? 'Revoir' : n ? 'Continuer' : 'Commencer') + '</button></div></section>';
     }).join('') + '</div>';
     h += '<section class="card"><div class="row"><h2 class="grow" style="margin:0;font-size:1.1rem">La calculatrice cassée</h2>' + (S.casse && Object.keys(S.casse).length ? pill('good', cTotal() + ' pts') : pill('off', 'Jeu')) + '</div><p style="margin:0">Des touches ne marchent plus : trouve quand même le résultat demandé. Pour manipuler les nombres, les opérations et la virgule.</p><button type="button" class="btn" data-act="go" data-v="casse">Jouer</button></section>';
+    h += '<h2 style="font-size:1.2rem">Jeux de nombres</h2><p class="small muted" style="margin-top:0">Points de jeu cumulés : ' + jxTotal() + '. Chaque jeu garde ton record.</p><div class="grid">' + Object.keys(JX).map(function (g) { return '<section class="card"><div class="row"><h3 class="grow" style="margin:0">' + esc(JX[g].t) + '</h3>' + (jxRec(g) ? pill('good', 'Record : ' + jxRec(g)) : pill('off', 'Nouveau')) + '</div><p style="margin:0">' + esc(JX[g].d) + '</p><button type="button" class="btn" data-act="go" data-v="jeu-' + g + '">Jouer</button></section>'; }).join('') + '</div>';
     var r4 = [
       ['1.1', 'Écritures d’un même nombre (décimale, fractionnaire, notation scientifique)', ['r1', 'r5', 's16']],
       ['1.2', 'Racine carrée et carrés parfaits de 1 à 144', ['r8']],
@@ -7387,6 +7510,7 @@ figure.exfig svg { max-height: min(36vh, 15rem); width: auto; max-width: 100%; m
       case 'detour-r1': case 'detour-r2': case 'detour-r3': case 'detour-r4': case 'detour-r5': case 'detour-r6': case 'detour-r7': case 'detour-r8': case 'detour-r9': case 'detour-r10': case 'detour-r11': case 'detour-r12': case 'detour-r13': case 'detour-r14': case 'detour-r15': body = viewDetour(ui.view.split('-')[1]); break;
       case 'reviser': body = viewReviser(); break;
       case 'casse': body = viewCasse(); break;
+      case 'jeu-compte': case 'jeu-droite': case 'jeu-paires': body = viewJeu(ui.view.replace('jeu-', '')); break;
       case 'notes': body = viewNotes(); break;
       case 'coach': body = viewCoach(); break;
       default: body = viewAccueil();
@@ -7460,6 +7584,7 @@ figure.exfig svg { max-height: min(36vh, 15rem); width: auto; max-width: 100%; m
       case 'ifc-z': ui.w.ifc = { z: +d.i }; render(); break;
       case 'atelier-open': atOpen(+d.n || 0); break;
       case 'cs-pick': case 'cs-key': case 'cs-del': case 'cs-clear': case 'cs-hint': case 'cs-sol': case 'cs-eq': cassAct(act, d); break;
+      case 'jx-again': case 'jx-next': case 'jx-skip': case 'jx-num': case 'jx-op': case 'jx-del': case 'jx-clr': case 'jx-eq': case 'jx-mv': case 'jx-val': case 'jx-pick': jeuAct(act, d); break;
       case 'prog-m': w = ui.w.prog; w.m = +d.i; w.prog = []; render(); break;
       case 'prog-add': w = ui.w.prog; if (w.prog.length < 40) w.prog.push(d.t); render(); break;
       case 'prog-del': ui.w.prog.prog.pop(); render(); break;

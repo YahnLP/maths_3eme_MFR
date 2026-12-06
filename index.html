@@ -474,6 +474,7 @@ figure.exfig svg { max-height: min(36vh, 15rem); width: auto; max-width: 100%; m
 .cass-k.jxcell { min-height: 2.3rem; font-size: .95rem; padding: 0; border-width: 1px; }
 .cass-k.jxcell.broken { background: var(--line); text-decoration: none; opacity: .45; }
 @media (max-width: 30rem) { .cass-k.jxcell { font-size: .78rem; min-height: 2.1rem; border-radius: .35rem; } }
+.btn.jxbest { outline: 3px solid var(--accent); outline-offset: 2px; }
 
 </style>
 </head>
@@ -7347,22 +7348,43 @@ figure.exfig svg { max-height: min(36vh, 15rem); width: auto; max-width: 100%; m
     ['div100', 'est un diviseur de 100', function (n) { return 100 % n === 0; }, 'Les diviseurs de 100 sont 1, 2, 4, 5, 10, 20, 25, 50 et 100.'],
     ['un', 's’écrit avec un seul chiffre', function (n) { return n < 10; }, 'Les nombres inférieurs à 10 s’écrivent avec un seul chiffre.'],
     ['dbl', 'a deux chiffres identiques', function (n) { return n >= 11 && n % 11 === 0; }, 'Les nombres à deux chiffres identiques (11, 22… 99) sont des multiples de 11.'],
-    ['g25', 'est supérieur à 25', function (n) { return n > 25; }, 'On compare le nombre à 25 : « supérieur » veut dire « plus grand ».'],
-    ['g50', 'est supérieur à 50', function (n) { return n > 50; }, 'On compare le nombre à 50 : cela coupe l’intervalle de 1 à 100 en deux parties égales.'],
-    ['g75', 'est supérieur à 75', function (n) { return n > 75; }, 'On compare le nombre à 75 : cela isole le dernier quart.']
+    ['u5', 'a un chiffre des unités supérieur à 5', function (n) { return n % 10 > 5; }, 'Le chiffre des unités est le dernier chiffre : 6, 7, 8 ou 9 sont supérieurs à 5.'],
+    ['u19', 'se termine par 1 ou 9', function (n) { return n % 10 === 1 || n % 10 === 9; }, 'On regarde le chiffre des unités, c’est-à-dire le dernier chiffre du nombre.'],
+    ['u37', 'se termine par 3 ou 7', function (n) { return n % 10 === 3 || n % 10 === 7; }, 'On regarde le chiffre des unités, c’est-à-dire le dernier chiffre du nombre.'],
+    ['sg9', 'a une somme de chiffres supérieure à 9', function (n) { return Math.floor(n / 10) + n % 10 > 9; }, 'On additionne les chiffres : 67 donne 6 + 7 = 13. Cette somme sert aussi aux critères de 3 et de 9.'],
+    ['g10', 'est supérieur à 10', function (n) { return n > 10; }, 'On compare le nombre à 10 : il est dans la partie de droite de la droite graduée s’il est plus grand que 10.'],
+    ['g20', 'est supérieur à 20', function (n) { return n > 20; }, 'On compare le nombre à 20 : il est dans la partie de droite de la droite graduée s’il est plus grand que 20.'],
+    ['g30', 'est supérieur à 30', function (n) { return n > 30; }, 'On compare le nombre à 30 : il est dans la partie de droite de la droite graduée s’il est plus grand que 30.'],
+    ['g40', 'est supérieur à 40', function (n) { return n > 40; }, 'On compare le nombre à 40 : il est dans la partie de droite de la droite graduée s’il est plus grand que 40.'],
+    ['g50', 'est supérieur à 50', function (n) { return n > 50; }, 'On compare le nombre à 50 : il est dans la partie de droite de la droite graduée s’il est plus grand que 50.'],
+    ['g60', 'est supérieur à 60', function (n) { return n > 60; }, 'On compare le nombre à 60 : il est dans la partie de droite de la droite graduée s’il est plus grand que 60.'],
+    ['g70', 'est supérieur à 70', function (n) { return n > 70; }, 'On compare le nombre à 70 : il est dans la partie de droite de la droite graduée s’il est plus grand que 70.'],
+    ['g80', 'est supérieur à 80', function (n) { return n > 80; }, 'On compare le nombre à 80 : il est dans la partie de droite de la droite graduée s’il est plus grand que 80.'],
+    ['g90', 'est supérieur à 90', function (n) { return n > 90; }, 'On compare le nombre à 90 : il est dans la partie de droite de la droite graduée s’il est plus grand que 90.']
   ];
+  var JXC = [['Règles de divisibilité', ['pair', 'm3', 'm4', 'm5', 'm9', 'm10', 'm25', 'm7']], ['Nombres remarquables', ['prem', 'carre', 'rac', 'pow2', 'div100', 'dbl']], ['Les chiffres', ['un', 'u5', 'u19', 'u37', 'sg9']], ['Comparer avec un nombre', ['g10', 'g20', 'g30', 'g40', 'g50', 'g60', 'g70', 'g80', 'g90']]];
+  function jxQi(id) { for (var i = 0; i < JXQ.length; i++) if (JXQ[i][0] === id) return i; return -1; }
   function jxMin(v) {
-    var N = JXQ.length, vec = [], n, k;
-    for (n = 1; n <= 100; n++) vec[n] = JXQ.map(function (q) { return q[2](n) ? 1 : 0; });
-    function ok(sub) { for (var m = 1; m <= 100; m++) { if (m === v) continue; var same = true; for (var j = 0; j < sub.length; j++) if (vec[m][sub[j]] !== vec[v][sub[j]]) { same = false; break; } if (same) return false; } return true; }
-    function rec(start, left, sub) { if (!left) return ok(sub); for (var i = start; i < N; i++) { sub.push(i); if (rec(i + 1, left - 1, sub)) return true; sub.pop(); } return false; }
-    for (k = 1; k <= 6; k++) if (rec(0, k, [])) return k;
+    var N = JXQ.length, D = [], q, m, k;
+    for (q = 0; q < N; q++) { var w4 = [0, 0, 0, 0]; for (m = 1; m <= 100; m++) if (m !== v && JXQ[q][2](m) !== JXQ[q][2](v)) w4[(m - 1) >> 5] |= 1 << ((m - 1) & 31); D.push(w4); }
+    var full = [0, 0, 0, 0]; for (m = 1; m <= 100; m++) if (m !== v) full[(m - 1) >> 5] |= 1 << ((m - 1) & 31);
+    function rec(start, left, c0, c1, c2, c3) { if (c0 === full[0] && c1 === full[1] && c2 === full[2] && c3 === full[3]) return true; if (!left) return false; for (var i = start; i < N; i++) if (rec(i + 1, left - 1, c0 | D[i][0], c1 | D[i][1], c2 | D[i][2], c3 | D[i][3])) return true; return false; }
+    for (k = 1; k <= 6; k++) if (rec(0, k, 0, 0, 0, 0)) return k;
     return 7;
   }
   function jxCandidates(r) { var out = []; for (var n = 1; n <= 100; n++) { var ok = true; r.asked.forEach(function (a) { if (JXQ[a.q][2](n) !== a.yes) ok = false; }); if (ok) out.push(n); } return out; }
   function jxTex(s) { return /\//.test(s) ? '$\\frac{' + s.split('/')[0] + '}{' + s.split('/')[1] + '}$' : s; }
   function jxRound(g, prev) { return g === 'compte' ? jxCompteRound() : g === 'droite' ? jxDroiteRound(prev) : g === 'cache' ? jxCache() : jxPairesRound(); }
-  function jxCache() { var v = 2 + Math.floor(Math.random() * 98); return { v: v, min: jxMin(v), asked: [], bad: [], fails: 0, done: false }; }
+  function jxPar(v) {
+    var asked = [], n = 0;
+    while (n++ < 12) {
+      var cc = jxCandidates({ asked: asked }); if (cc.length <= 1) break;
+      var bq = -1, bs = 1e9; JXQ.forEach(function (q, i) { if (asked.some(function (x) { return x.q === i; })) return; var y = cc.filter(q[2]).length, sc = Math.max(y, cc.length - y); if (y > 0 && y < cc.length && sc < bs) { bs = sc; bq = i; } });
+      if (bq < 0) break; asked.push({ q: bq, yes: JXQ[bq][2](v) });
+    }
+    return asked.length;
+  }
+  function jxCache() { var v = 2 + Math.floor(Math.random() * 98); return { v: v, par: jxPar(v), min: jxMin(v), asked: [], bad: [], fails: 0, hints: 0, best: -1, done: false }; }
   function jxNew(g) {
     var w = { n: 0, score: 0, over: false, msg: '' };
     w.r = jxRound(g);
@@ -7392,9 +7414,11 @@ figure.exfig svg { max-height: min(36vh, 15rem); width: auto; max-width: 100%; m
     } else if (g === 'cache') {
       var cand = jxCandidates(r), grid = '';
       for (var nn = 1; nn <= 100; nn++) { var on = cand.indexOf(nn) >= 0 && r.bad.indexOf(nn) < 0; grid += '<button type="button" class="cass-k jxcell' + (on ? '' : ' broken') + (r.done && nn === r.v ? ' eq' : '') + '" data-act="jx-guess" data-n="' + nn + '"' + (on && !r.done ? '' : ' disabled') + ' aria-label="' + nn + (on ? '' : ', éliminé') + '">' + nn + '</button>'; }
-      h += '<section class="card"><p style="margin:0"><strong>Pose des questions, puis choisis ton nombre.</strong> ' + (r.asked.length ? r.asked.length + ' question' + (r.asked.length > 1 ? 's' : '') + ' posée' + (r.asked.length > 1 ? 's' : '') : 'Chaque question inutile te coûte 5 points : cherche celles qui éliminent le plus de nombres.') + '</p>';
-      if (r.asked.length) h += '<ul class="small" style="margin:0">' + r.asked.map(function (a) { return '<li>Le nombre ' + JXQ[a.q][1] + ' ? <strong>' + (a.yes ? 'Oui' : 'Non') + '</strong><br><span class="muted">Règle : ' + esc(JXQ[a.q][3]) + '</span></li>'; }).join('') + '</ul>';
-      h += '<div class="row">' + JXQ.map(function (q, i) { var d0 = r.asked.some(function (a) { return a.q === i; }); return '<button type="button" class="btn alt small" data-act="jx-ask" data-q="' + i + '"' + (d0 || r.done ? ' disabled' : '') + '>' + esc(q[1]) + ' ?</button>'; }).join('') + '</div>';
+      h += '<section class="card"><p style="margin:0"><strong>Pose des questions, puis choisis ton nombre.</strong> ' + (r.asked.length ? r.asked.length + ' question' + (r.asked.length > 1 ? 's' : '') + ' posée' + (r.asked.length > 1 ? 's' : '') : 'Une bonne question élimine environ la moitié des nombres restants.') + '</p>';
+      if (r.asked.length) h += '<ul class="small" style="margin:0">' + r.asked.map(function (a, ai) { var sub = { asked: r.asked.slice(0, ai + 1) }; return '<li>Le nombre ' + JXQ[a.q][1] + ' ? <strong>' + (a.yes ? 'Oui' : 'Non') + '</strong> → il reste ' + jxCandidates(sub).length + ' possibles<br><span class="muted">Règle : ' + esc(JXQ[a.q][3]) + '</span></li>'; }).join('') + '</ul>';
+      h += JXC.map(function (cg) { return '<h3 class="small" style="margin:.4rem 0 0">' + esc(cg[0]) + '</h3><div class="row">' + cg[1].map(function (id) { var i = jxQi(id), d0 = r.asked.some(function (a) { return a.q === i; }); return '<button type="button" class="btn alt small' + (r.best === i && !d0 ? ' jxbest' : '') + '" data-act="jx-ask" data-q="' + i + '"' + (d0 || r.done ? ' disabled' : '') + '>' + esc(JXQ[i][1]) + ' ?</button>'; }).join('') + '</div>'; }).join('');
+      h += '<div class="row"><button type="button" class="btn quiet small" data-act="jx-hint"' + (r.done || cand.length < 2 ? ' disabled' : '') + '>Quelle question est la plus utile ? (−3 points)</button></div>';
+      if (r.hintMsg) h += '<p class="small" style="margin:0">' + r.hintMsg + '</p>';
       h += '<p class="small muted" style="margin:0" aria-live="polite">Il reste ' + cand.length + ' nombre' + (cand.length > 1 ? 's' : '') + ' possible' + (cand.length > 1 ? 's' : '') + ' (les autres sont grisés).</p><div class="jxgrid">' + grid + '</div></section>';
     } else if (g === 'droite') {
       var lv = r.lv, X = function (v) { return 30 + 540 * (v - lv.min) / (lv.max - lv.min); }, svg = '<svg viewBox="0 0 600 110" role="img" aria-label="Droite graduée de ' + cFmt(lv.min) + ' à ' + cFmt(lv.max) + ', ton point est sur ' + cFmt(r.pos) + '"><line x1="30" y1="60" x2="570" y2="60" stroke="var(--ink)" stroke-width="3"/>';
@@ -7427,11 +7451,16 @@ figure.exfig svg { max-height: min(36vh, 15rem); width: auto; max-width: 100%; m
       if (g === 'droite') r.pos = r.v;
       jxCallout(g, w, 0, txt); ui.focus = '#fb';
     } else if (g === 'cache') {
-      if (a === 'jx-ask') { var qi = +d.q; r.asked.push({ q: qi, yes: JXQ[qi][2](r.v) }); w.msg = ''; ui.focus = null; }
+      if (a === 'jx-ask') { var qi = +d.q; r.asked.push({ q: qi, yes: JXQ[qi][2](r.v) }); w.msg = ''; r.best = -1; r.hintMsg = ''; ui.focus = null; }
+      else if (a === 'jx-hint') {
+        var cc = jxCandidates(r), bq = -1, bs = 1e9, bY = 0;
+        JXQ.forEach(function (q, i) { if (r.asked.some(function (x) { return x.q === i; })) return; var y = cc.filter(q[2]).length, sc = Math.max(y, cc.length - y); if (y > 0 && y < cc.length && sc < bs) { bs = sc; bq = i; bY = y; } });
+        r.hints++; r.best = bq; r.hintMsg = bq >= 0 ? 'Question conseillée : « le nombre ' + esc(JXQ[bq][1]) + ' ? » Elle partage les ' + cc.length + ' nombres restants en ' + bY + ' (oui) et ' + (cc.length - bY) + ' (non).' : 'Aucune question ne départage ces nombres : choisis-en un.'; ui.focus = null;
+      }
       else if (a === 'jx-guess') {
         var gn = +d.n;
-        if (gn === r.v) { var ex = Math.max(0, r.asked.length - r.min); jxCallout(g, w, Math.max(5, 30 - 5 * ex - 10 * r.fails), 'Le nombre caché était bien ' + r.v + '. Tu as posé ' + r.asked.length + ' question' + (r.asked.length > 1 ? 's' : '') + ' ; le minimum possible était ' + r.min + '.'); }
-        else { r.fails++; r.bad.push(gn); if (r.fails >= 3) jxCallout(g, w, 0, 'Le nombre caché était ' + r.v + '. Il pouvait se trouver avec ' + r.min + ' question' + (r.min > 1 ? 's' : '') + '.'); else w.msg = callout('info', 'Raté', '<p>Ce n’est pas ' + gn + '. Tu peux poser d’autres questions ou essayer un autre nombre.</p>'); ui.focus = '#fb'; }
+        if (gn === r.v) { var ex = Math.max(0, r.asked.length - r.par); jxCallout(g, w, Math.max(5, 30 - 5 * ex - 10 * r.fails - 3 * r.hints), 'Le nombre caché était bien ' + r.v + '. Tu as posé ' + r.asked.length + ' question' + (r.asked.length > 1 ? 's' : '') + ' ; une bonne stratégie y arrive en ' + r.par + ' (au mieux ' + r.min + ', en connaissant le nombre à l’avance).'); }
+        else { r.fails++; r.bad.push(gn); if (r.fails >= 3) jxCallout(g, w, 0, 'Le nombre caché était ' + r.v + '. Une bonne stratégie le trouve en ' + r.par + ' question' + (r.par > 1 ? 's' : '') + '.'); else w.msg = callout('info', 'Raté', '<p>Ce n’est pas ' + gn + '. Tu peux poser d’autres questions ou essayer un autre nombre.</p>'); ui.focus = '#fb'; }
       }
     } else if (g === 'compte') {
       if (a === 'jx-num') { r.tok.push(+d.i); w.msg = ''; ui.focus = null; }
@@ -7634,7 +7663,7 @@ figure.exfig svg { max-height: min(36vh, 15rem); width: auto; max-width: 100%; m
       case 'ifc-z': ui.w.ifc = { z: +d.i }; render(); break;
       case 'atelier-open': atOpen(+d.n || 0); break;
       case 'cs-pick': case 'cs-key': case 'cs-del': case 'cs-clear': case 'cs-hint': case 'cs-sol': case 'cs-eq': cassAct(act, d); break;
-      case 'jx-again': case 'jx-next': case 'jx-skip': case 'jx-num': case 'jx-op': case 'jx-del': case 'jx-clr': case 'jx-eq': case 'jx-mv': case 'jx-val': case 'jx-pick': case 'jx-ask': case 'jx-guess': jeuAct(act, d); break;
+      case 'jx-again': case 'jx-next': case 'jx-skip': case 'jx-num': case 'jx-op': case 'jx-del': case 'jx-clr': case 'jx-eq': case 'jx-mv': case 'jx-val': case 'jx-pick': case 'jx-ask': case 'jx-hint': case 'jx-guess': jeuAct(act, d); break;
       case 'prog-m': w = ui.w.prog; w.m = +d.i; w.prog = []; render(); break;
       case 'prog-add': w = ui.w.prog; if (w.prog.length < 40) w.prog.push(d.t); render(); break;
       case 'prog-del': ui.w.prog.prog.pop(); render(); break;
